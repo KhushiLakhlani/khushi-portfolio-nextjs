@@ -34,7 +34,7 @@ export default function Navbar() {
           </a>
 
           {/* Desktop */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: '32px' }} className="hidden md:flex">
+          <div style={{ alignItems: 'center', gap: '32px' }} className="hidden md:flex">
             {navLinks.map(link => (
               <a key={link.name} href={link.href} style={{ color: 'var(--text-secondary)', fontSize: '14px', fontWeight: 500, textDecoration: 'none', transition: 'color 0.3s' }}
                 onMouseEnter={e => e.target.style.color = '#c4b5fd'}
@@ -59,7 +59,7 @@ export default function Navbar() {
           </div>
 
           {/* Mobile */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }} className="flex md:hidden">
+          <div style={{ alignItems: 'center', gap: '12px' }} className="flex md:hidden">
             <button onClick={toggleTheme} style={{ width: 36, height: 36, display: 'flex', alignItems: 'center', justifyContent: 'center', borderRadius: '50%', border: '1px solid var(--glass-border)', color: 'var(--text-secondary)', background: 'transparent', cursor: 'pointer' }}>
               {theme === 'dark' ? (
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>

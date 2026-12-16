@@ -20,7 +20,7 @@ export default function Experience() {
         </ScrollReveal>
 
         <div style={{ display: 'flex', flexDirection: 'column', gap: 24 }}>
-          {experiences.map((exp, i) => (
+          {experiences.filter(exp => published(exp.description).length > 0).map((exp, i) => (
             <ScrollReveal key={i} delay={i + 1}>
               <GlassCard style={{ padding: 28, position: 'relative', overflow: 'hidden' }}>
                 <div style={{ position: 'absolute', top: 0, left: 0, right: 0, height: 2, background: `linear-gradient(90deg, ${exp.accent}, transparent)` }} />
@@ -28,6 +28,7 @@ export default function Experience() {
                   <div>
                     <h3 style={{ fontSize: 20, fontWeight: 700, color: 'var(--text-primary)', fontFamily: 'var(--font-heading)' }}>{exp.role}</h3>
                     <p style={{ marginTop: 4, ...gradientText, fontWeight: 600 }}>{exp.company}</p>
+                    {exp.summary && <p style={{ marginTop: 4, fontSize: 13, color: 'var(--text-tertiary)' }}>{exp.summary}</p>}
                   </div>
                   <div style={{ textAlign: 'right', flexShrink: 0 }}>
                     <p style={{ fontSize: 14, color: 'var(--text-tertiary)' }}>{exp.period}</p>

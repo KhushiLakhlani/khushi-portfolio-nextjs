@@ -5,6 +5,7 @@ import GlassCard from './GlassCard'
 import { tagPink, tagPurple, tagBlue } from './styles'
 
 import RichText from './RichText'
+import Education from './Education'
 import { about } from '@/content/site'
 
 export default function About() {
@@ -40,6 +41,8 @@ export default function About() {
             </ScrollReveal>
           ))}
         </div>
+
+        <Education />
 
         <ScrollReveal delay={1}>
           <GlassCard style={{ marginTop: 32, padding: 24, borderLeft: '2px solid #a855f7' }} hover={false}>

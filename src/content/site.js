@@ -25,6 +25,8 @@ export const isDraft = (text) => typeof text === 'string' && text.includes('[ADD
 /** Drops draft strings in production; keeps everything elsewhere. */
 export const published = (items) => (isProduction ? items.filter((t) => !isDraft(t)) : items)
 
+export const EY = 'Ernst & Young – Parthenon'
+
 export const links = {
   github: 'https://github.com/KhushiLakhlani',
   linkedin: 'https://linkedin.com/in/khushilakhlani',
@@ -35,8 +37,8 @@ export const links = {
 
 export const meta = {
   siteUrl: 'https://khushi-portfolio-nextjs.vercel.app',
-  title: 'Khushi Lakhlani — Data & Analytics',
-  description: 'Data analyst and engineer specializing in Python, SQL, and ML.',
+  title: 'Khushi Lakhlani — Product',
+  description: 'Product analyst who turns messy data into product decisions: start with the data, get to the user, land the decision. Open to APM, product analyst, technical PM, and product ops roles.',
 }
 
 export const hero = {
@@ -54,17 +56,17 @@ export const about = {
   // Paragraphs support **bold** (primary text) and __gradient__ emphasis.
   paragraphs: [
     'I’ve always been curious about the **why behind the technology** — not just how it works, but how it helps organizations make strategic decisions that drive real impact.',
-    'At __Intel__, I supported the deployment of 1,200+ VDI cloud instances ($3.2M value) and led automation initiatives that generated **$6.8M in additional value** while reducing manual workload by 70%.',
-    'At __EY-Parthenon__, I built Python pipelines that eliminated 10 hours of weekly manual analysis, reduced data errors by 35%, and improved forecast accuracy by **28%**.',
+    'At __Intel__, I supported the deployment of 1,200+ VDI cloud instances ($3.2M value) and led an automation initiative that generated **$2M in incremental impact** while reducing manual workload by 70% across 4 teams.',
+    `At __${EY}__, I built Python pipelines that saved 10+ hours of weekly manual analysis, reduced data quality issues by 35%, and improved forecast accuracy by **28%**.`,
     'Beyond technical work, I served as Vice President of the Women in Engineering Society — building partnerships between academia and industry to make technology careers more accessible.',
   ],
   journey: [
     { flag: '🇬🇧', title: 'United Kingdom', detail: 'BSc Computer Science (First Class Honours) · Intel Corporation · VP, Women in Engineering Society' },
-    { flag: '🇮🇳', title: 'India', detail: 'Data Analyst at EY-Parthenon · 44K+ rows processed · 28% forecast accuracy improvement' },
-    { flag: '🇺🇸', title: 'United States', detail: 'MS Information Systems at Northeastern · Instructional Assistant' },
+    { flag: '🇮🇳', title: 'India', detail: `Data Analyst Intern at ${EY} · 44K+ records · 28% forecast accuracy improvement` },
+    { flag: '🇺🇸', title: 'United States', detail: 'MS Information Systems at Northeastern · Product Analyst at Linedata · Instructional Assistant' },
   ],
-  closing: 'I’m seeking opportunities to tackle complex data challenges — engineering scalable pipelines, building analytics platforms, or turning raw data into strategic insights.',
-  roleTags: ['Data Engineering', 'Software Engineering', 'Machine Learning'],
+  closing: 'I’m looking for product roles where I can start with the data, get close to the user, and turn what I find into a clear decision about what to build next, in whatever industry the problem lives.',
+  roleTags: ['Associate / APM', 'Product Analyst', 'Technical PM', 'Product Ops'],
 }
 
 /** @type {School[]} */
@@ -75,21 +77,28 @@ export const education = [
 
 /** @type {Job[]} */
 export const experience = [
+  { company: 'Linedata', role: 'Product Analyst', period: 'Sep 2026 — Dec 2026', location: 'Boston, MA', accent: '#10b981',
+    summary: 'Fintech software for asset management and lending/leasing',
+    description: [
+      '[ADD: Linedata bullet 1 — type of problem, skills, impact; general terms only]',
+      '[ADD: Linedata bullet 2]',
+      '[ADD: Linedata bullet 3 (optional)]',
+    ] },
   { company: 'Northeastern University', role: 'Instructional Assistant', period: 'Jan 2026 — March 2026', location: 'Boston, MA', accent: '#a855f7',
     description: ['Supporting course instruction and student learning in Information Systems program'] },
-  { company: 'Ernst & Young (EY-Parthenon)', role: 'Data Analyst Intern', period: 'Jan 2025 — Apr 2025', location: 'Mumbai, India', accent: '#ec4899',
+  { company: EY, role: 'Data Analyst Intern', period: 'Jan 2025 — Apr 2025', location: 'Mumbai, India', accent: '#ec4899',
     description: [
-      'Developed Python automation scripts to process 44,000+ rows of time-series manufacturing data, eliminating 10 hours weekly of manual analysis',
-      'Engineered data validation and quality checks in Python, reducing data errors by 35%',
-      'Designed scalable data processing pipelines using Pandas and NumPy, improving process efficiency by 18%',
-      'Generated statistical forecasting models improving forecast accuracy by 28%',
+      'Automated analysis of 44K+ manufacturing time-series records, saving the team 10+ hours of manual work every week',
+      'Cut data quality issues by 35% with automated validation checks, so downstream analysis started from data the team could trust',
+      'Rebuilt data processing as reusable Pandas/NumPy pipelines, improving process efficiency by 18%',
+      'Improved forecast accuracy by 28% with statistical forecasting models, giving [ADD: who relied on these forecasts?] a more reliable basis for [ADD: which decision?]',
     ] },
   { company: 'Intel Corporation', role: 'Technical Sales Specialist Intern', period: 'Jul 2022 — Sep 2023', location: 'Swindon, UK', accent: '#3b82f6',
     description: [
-      'Supported end-to-end sales cycle deploying 1,200+ VDI cloud instances ($3.2M value)',
-      'Led automation initiative generating $2M in incremental impact and $6.8M in additional value',
-      'Launched automation program across 4 UK regional teams, reducing manual workload by 70%',
-      'Delivered technical demos of Intel vPro Technology to partner sales teams',
+      'Supported the end-to-end sales cycle for a deployment of 1,200+ cloud desktop (VDI) instances, worth $3.2M in business value',
+      'Led an automation initiative that generated $2M in incremental impact',
+      'Rolled the automation program out to 4 UK regional teams, cutting their manual workload by 70%',
+      'Turned Intel vPro technology into demos for partner sales teams, helping them [ADD: what did the demos help partners do?]',
       'Participated in Intel One Volunteering: raised funds for cancer awareness and led STEM sessions',
     ] },
 ]
@@ -109,39 +118,51 @@ export const projects = [
     tech: ['Python', 'XGBoost', 'Scikit-learn', 'PyTorch', 'NLP', 'Streamlit', 'SEC EDGAR'],
     github: 'https://github.com/KhushiLakhlani/AuditLens',
     demo: 'https://auditlens.streamlit.app' },
-  { title: 'PitWall AI', description: 'AI-powered F1 analytics platform with natural language querying across 25 seasons of race data.', accent: '#ec4899',
-    points: ['Full RAG pipeline using LangChain, ChromaDB, and Llama 3.3 70B (via Groq) over 10,289 embedded chunks from 10,500+ race results', 'Driver stats dashboard, head-to-head comparisons, and all-time leaderboard', 'FastAPI backend with React frontend enabling real-time AI-driven insights'],
-    tech: ['React', 'FastAPI', 'LangChain', 'ChromaDB', 'Llama 3.3 (Groq)', 'RAG'],
-    github: 'https://github.com/KhushiLakhlani/pitwall-ai' },
-  { title: 'HeatSink', description: 'Team hackathon project: siting tool for seawater-cooled AI data centers that shows where their waste heat does the least harm to the ocean.', accent: '#3b82f6',
-    points: ['Maps Massachusetts coastal bottom temperatures from fishing-fleet data (FIShBOT, eMOLT) and models a screening plume for any site', 'Flags habitat newly pushed past thermal limits for lobster and winter flounder, and finds the largest plant size that stays low-impact', 'Physics and scoring covered by 18 property-based tests (155 tests total); compare sites and export a plain-English report'],
-    tech: ['React', 'TypeScript', 'Vite', 'Leaflet', 'fast-check', 'Vitest', 'Climate Tech'],
-    github: 'https://github.com/KhushiLakhlani/HeatSink',
-    demo: 'https://khushilakhlani.github.io/HeatSink/' },
   { title: 'ClauseIQ', description: 'Legal contract NLP analytics platform — classify, explain, and cluster contract clauses using ML.', accent: '#10b981',
     points: ['TF-IDF + Logistic Regression pipeline achieving 90.5% accuracy and 0.86 macro F1 across 7 legal categories', 'LIME explainability layer surfacing word-level drivers behind each classification decision', 'KMeans/NMF topic clustering on the CUAD dataset (510 contracts, 13,823 clauses); deployed on Vercel + Render'],
     tech: ['Python', 'FastAPI', 'React', 'TypeScript', 'scikit-learn', 'LIME', 'NLP'],
     github: 'https://github.com/KhushiLakhlani/ClauseIQ',
     demo: 'https://clause-iq-lemon.vercel.app' },
+  { title: 'HeatSink', description: 'Hackathon product, co-created end to end with one teammate: a screening tool that shows where a seawater-cooled AI data center’s waste heat would do the least harm to the ocean.', accent: '#3b82f6',
+    points: ['Identified the need: new Massachusetts guidance means towns must evaluate data center proposals, so we shaped the tool for planners, state reviewers, and fishers', 'Turns fishing-fleet temperature data and a screening plume model into a plain-English verdict: habitat newly pushed past lobster and winter flounder limits, and the largest plant size that stays low-impact', 'Compare up to 4 sites and export a one-page report; physics and scoring covered by 18 property-based tests'],
+    tech: ['React', 'TypeScript', 'Vite', 'Leaflet', 'fast-check', 'Vitest'],
+    github: 'https://github.com/KhushiLakhlani/HeatSink',
+    demo: 'https://khushilakhlani.github.io/HeatSink/' },
+  { title: 'PitWall AI', description: 'AI-powered F1 analytics platform with natural language querying across 25 seasons of race data.', accent: '#ec4899',
+    points: ['Full RAG pipeline using LangChain, ChromaDB, and Llama 3.3 70B (via Groq) over 10,289 embedded chunks from 10,500+ race results', 'Driver stats dashboard, head-to-head comparisons, and all-time leaderboard', 'FastAPI backend with React frontend enabling real-time AI-driven insights'],
+    tech: ['React', 'FastAPI', 'LangChain', 'ChromaDB', 'Llama 3.3 (Groq)', 'RAG'],
+    github: 'https://github.com/KhushiLakhlani/pitwall-ai' },
   { title: 'Predictive Maintenance', description: 'Machine learning system for predicting aircraft engine failures using NASA C-MAPSS dataset.', accent: '#3b82f6',
     points: ['ML algorithms (Linear Regression, Random Forest, SVR) achieving 83.5% accuracy', 'Degradation pattern analysis across 21 sensor measurements from 100 engines', 'Demonstrated potential 27% reduction in unscheduled maintenance costs'],
     tech: ['Python', 'Scikit-learn', 'Pandas', 'NumPy', 'Machine Learning'],
     github: 'https://github.com/KhushiLakhlani/MachineLearning_PredictiveMaintenance' },
-  { title: 'Flight Booking System', description: 'Full-stack web application for flight reservations with role-based access control.', accent: '#a855f7',
-    points: ['Complete booking workflow with seat selection, authentication, and management', 'RESTful APIs using Spring Boot with JWT authentication', 'React frontend with MySQL database for users, flights, and bookings'],
-    tech: ['React', 'Spring Boot', 'MySQL', 'REST API', 'JWT', 'Java'],
-    github: 'https://github.com/KhushiLakhlani/flight-booking-system' },
 ]
 
-export const skills = {
-  categories: [
-    { title: 'Programming Languages', skills: ['Python', 'Java', 'JavaScript', 'C++', 'SQL', 'R', 'HTML/CSS'] },
-    { title: 'AI / ML & Data Science', skills: ['PyTorch', 'TensorFlow', 'Keras', 'Scikit-learn', 'NumPy', 'Pandas', 'LangChain', 'Deep Learning', 'NLP', 'Computer Vision'] },
-    { title: 'Web Development', skills: ['React', 'FastAPI', 'Spring Boot', 'Node.js', 'REST API', 'Express.js'] },
-    { title: 'Data & Visualization', skills: ['Tableau', 'Power BI', 'Matplotlib', 'Seaborn', 'Excel', 'Power Query', 'Statistical Analysis'] },
-    { title: 'Databases', skills: ['MySQL', 'PostgreSQL', 'MongoDB', 'ChromaDB'] },
-    { title: 'Tools & Frameworks', skills: ['Git/GitHub', 'VS Code', 'Jupyter', 'Postman', 'Jira', 'MS Office Suite'] },
+export const howIWork = {
+  heading: 'Data → user → decision',
+  intro: 'Every project starts the same way: find the data, understand who has the problem, and get to a decision someone can act on.',
+  pillars: [
+    { title: 'Discovery & user research', line: 'Start from who has the problem and what they need to decide.',
+      evidence: [
+        'HeatSink: identified that towns would need a fast, transparent way to screen data center proposals, and designed for planners, state reviewers, and fishers',
+        '[ADD: an example of talking to users or stakeholders: interviews, feedback sessions, or usability tests]',
+      ] },
+    { title: 'Metrics & experimentation', line: 'Pick the metric that matches the decision, not the easiest one to report.',
+      evidence: [
+        'AuditLens: evaluated models on PR-AUC and top-20 hit rate for a dataset with a 0.8% fraud rate',
+        '[ADD: an A/B test or experiment you designed or analyzed]',
+      ] },
+    { title: 'Data & technical depth', line: 'Comfortable going to the source myself: SQL, Python, and BI.',
+      evidence: [
+        `Built the Python pipelines and validation checks behind 44K+ records at ${EY}`,
+        'Dashboards and analysis in Tableau, Power BI, and Excel',
+      ] },
+    { title: 'AI / LLM products', line: 'Hands-on with how AI products are built, evaluated, and explained.',
+      evidence: [
+        'Built a RAG assistant (PitWall AI), an explainable NLP classifier (ClauseIQ, with LIME), and an ML risk-ranking tool (AuditLens)',
+      ] },
   ],
+  tools: ['SQL', 'Python', 'Pandas', 'Tableau', 'Power BI', 'Excel', 'Jira', 'Git', 'scikit-learn', 'LangChain', 'React', 'FastAPI'],
 }
 
 export const certifications = [
@@ -165,17 +186,17 @@ export const testimonials = [
 ]
 
 export const contact = {
-  blurb: 'Open to new opportunities, collaborations, and conversations about data, engineering, and building things that matter.',
+  blurb: 'Open to product roles and to conversations about turning data into better product decisions.',
   location: 'Based in Boston, MA · Open to relocation',
-  footerYear: 2025,
+  footerYear: 2026,
   builtWith: 'Built with Next.js & Tailwind CSS',
 }
 
 export const nav = [
-  { name: 'About', href: '#about' },
-  { name: 'Experience', href: '#experience' },
   { name: 'Projects', href: '#projects' },
+  { name: 'Experience', href: '#experience' },
+  { name: 'How I work', href: '#how-i-work' },
+  { name: 'About', href: '#about' },
   { name: 'Testimonials', href: '#testimonials' },
-  { name: 'Skills', href: '#skills' },
   { name: 'Contact', href: '#contact' },
 ]
