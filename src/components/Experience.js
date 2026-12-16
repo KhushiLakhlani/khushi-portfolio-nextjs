@@ -4,33 +4,10 @@ import ScrollReveal from './ScrollReveal'
 import GlassCard from './GlassCard'
 import { gradientText } from './styles'
 
-export default function Experience() {
-  const experiences = [
-    { company: "Northeastern University", role: "Instructional Assistant", period: "Jan 2026 — March 2026", location: "Boston, MA", accent: '#a855f7',
-      description: ["Supporting course instruction and student learning in Information Systems program"] },
-    { company: "Ernst & Young (EY-Parthenon)", role: "Data Analyst Intern", period: "Jan 2025 — Apr 2025", location: "Mumbai, India", accent: '#ec4899',
-      description: [
-        "Developed Python automation scripts to process 44,000+ rows of time-series manufacturing data, eliminating 10 hours weekly of manual analysis",
-        "Engineered data validation and quality checks in Python, reducing data errors by 35%",
-        "Designed scalable data processing pipelines using Pandas and NumPy, improving process efficiency by 18%",
-        "Generated statistical forecasting models improving forecast accuracy by 28%",
-      ] },
-    { company: "Intel Corporation", role: "Technical Sales Specialist Intern", period: "Jul 2022 — Sep 2023", location: "Swindon, UK", accent: '#3b82f6',
-      description: [
-        "Supported end-to-end sales cycle deploying 1,200+ VDI cloud instances ($3.2M value)",
-        "Led automation initiative generating $2M in incremental impact and $6.8M in additional value",
-        "Launched automation program across 4 UK regional teams, reducing manual workload by 70%",
-        "Delivered technical demos of Intel vPro Technology to partner sales teams",
-        "Participated in Intel One Volunteering: raised funds for cancer awareness and led STEM sessions",
-      ] },
-  ]
+import { experience as experiences, leadership, published } from '@/content/site'
 
-  const leadership = [
-    { role: "Vice President", org: "Women in Engineering Society", period: "Sep 2023 — Sep 2024" },
-    { role: "Student Ambassador", org: "Coventry University", period: "Oct 2023 — Jul 2024" },
-    { role: "Committee Member", org: "BCS, The Chartered Institute for IT", period: "Sep 2021 — Jul 2022" },
-    { role: "Course Representative", org: "Coventry University Students' Union", period: "Sep 2021 — Jun 2022" },
-  ]
+export default function Experience() {
+
 
   return (
     <section id="experience" style={{ padding: '112px 24px', position: 'relative' }}>
@@ -58,7 +35,7 @@ export default function Experience() {
                   </div>
                 </div>
                 <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: 12 }}>
-                  {exp.description.map((item, j) => (
+                  {published(exp.description).map((item, j) => (
                     <li key={j} style={{ fontSize: 15, lineHeight: 1.6, color: 'var(--text-secondary)', display: 'flex', alignItems: 'flex-start', gap: 12 }}>
                       <span style={{ marginTop: 8, width: 6, height: 6, borderRadius: '50%', flexShrink: 0, background: exp.accent }} />
                       <span>{item}</span>

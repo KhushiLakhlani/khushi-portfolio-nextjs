@@ -4,6 +4,8 @@ import { useState, useEffect } from 'react'
 import { useTheme } from './ThemeProvider'
 import { gradientText, btnGlow } from './styles'
 
+import { nav as navLinks, links } from '@/content/site'
+
 export default function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false)
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
@@ -15,14 +17,6 @@ export default function Navbar() {
     return () => window.removeEventListener('scroll', handleScroll)
   }, [])
 
-  const navLinks = [
-    { name: 'About', href: '#about' },
-    { name: 'Experience', href: '#experience' },
-    { name: 'Projects', href: '#projects' },
-    { name: 'Testimonials', href: '#testimonials' },
-    { name: 'Skills', href: '#skills' },
-    { name: 'Contact', href: '#contact' },
-  ]
 
   return (
     <nav style={{
@@ -58,7 +52,7 @@ export default function Navbar() {
               )}
             </button>
 
-            <a href="/resume.pdf" download="Khushi_Lakhlani_Resume.pdf"
+            <a href={links.resume} download={links.resumeFileName}
               style={{ ...btnGlow, padding: '8px 20px', fontSize: '13px', textDecoration: 'none' }}>
               Resume
             </a>
@@ -89,7 +83,7 @@ export default function Navbar() {
                 {link.name}
               </a>
             ))}
-            <a href="/resume.pdf" download="Khushi_Lakhlani_Resume.pdf"
+            <a href={links.resume} download={links.resumeFileName}
               style={{ ...btnGlow, display: 'block', textAlign: 'center', marginTop: 12, textDecoration: 'none' }}>
               Download Resume
             </a>

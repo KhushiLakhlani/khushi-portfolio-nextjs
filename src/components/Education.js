@@ -3,28 +3,9 @@
 import ScrollReveal from './ScrollReveal'
 import GlassCard from './GlassCard'
 
+import { education as schools } from '@/content/site'
+
 export default function Education() {
-  const schools = [
-    {
-      name: "Northeastern University",
-      degree: "MS · Information Systems",
-      period: "Sep 2025 – December 2027",
-      location: "Boston, MA",
-      gpa: "3.8",
-      accent: '#ec4899',
-      logo: '/neu-logo.png',
-      logoFallback: 'NEU',
-    },
-    {
-      name: "Coventry University",
-      degree: "BSc · Computer Science (First Class Honours)",
-      period: "Jan 2021 – Jul 2024",
-      location: "Coventry, UK",
-      accent: '#3b82f6',
-      logo: '/coventry-logo.png',
-      logoFallback: 'CU',
-    },
-  ]
 
   return (
     <section id="education" style={{ padding: '112px 24px', position: 'relative' }}>

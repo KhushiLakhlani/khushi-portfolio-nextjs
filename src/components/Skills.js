@@ -6,22 +6,10 @@ import { tagPink, tagPurple, tagBlue, gradientText } from './styles'
 
 const tc = [tagPink, tagPurple, tagBlue]
 
-export default function Skills() {
-  const categories = [
-    { title: "Programming Languages", skills: ["Python", "Java", "JavaScript", "C++", "SQL", "R", "HTML/CSS"] },
-    { title: "AI / ML & Data Science", skills: ["PyTorch", "TensorFlow", "Keras", "Scikit-learn", "NumPy", "Pandas", "LangChain", "Deep Learning", "NLP", "Computer Vision"] },
-    { title: "Web Development", skills: ["React", "FastAPI", "Spring Boot", "Node.js", "REST API", "Express.js"] },
-    { title: "Data & Visualization", skills: ["Tableau", "Power BI", "Matplotlib", "Seaborn", "Excel", "Power Query", "Statistical Analysis"] },
-    { title: "Databases", skills: ["MySQL", "PostgreSQL", "MongoDB", "ChromaDB"] },
-    { title: "Tools & Frameworks", skills: ["Git/GitHub", "VS Code", "Jupyter", "Postman", "Jira", "MS Office Suite"] },
-  ]
+import { skills, certifications } from '@/content/site'
 
-  const certifications = [
-    "Intel Cloud Computing — Fundamentals & Technical Professional",
-    "Intel Solutions Pro — AI Fundamentals",
-    "McKinsey Forward Program",
-    "Graduate Leadership Institute — Northeastern University",
-  ]
+export default function Skills() {
+
 
   return (
     <section id="skills" style={{ padding: '112px 24px' }}>
@@ -32,7 +20,7 @@ export default function Skills() {
         </ScrollReveal>
 
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: 20, marginBottom: 64 }}>
-          {categories.map((cat, i) => (
+          {skills.categories.map((cat, i) => (
             <ScrollReveal key={i} delay={(i % 3) + 1}>
               <GlassCard style={{ padding: 24, height: '100%' }}>
                 <p style={{ fontSize: 14, fontWeight: 600, marginBottom: 16, color: 'var(--text-primary)', fontFamily: 'var(--font-heading)' }}>{cat.title}</p>
