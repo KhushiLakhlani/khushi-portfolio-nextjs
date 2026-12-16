@@ -8,13 +8,14 @@ const tc = [tagPink, tagPurple, tagBlue]
 
 export default function Projects() {
   const projects = [
-    { title: "AuditLens", description: "ML-powered financial fraud detection using SEC EDGAR filings across 500+ companies.", accent: '#a855f7',
-      points: ["End-to-end pipeline extracting and cleaning 5,000+ financial records from SEC EDGAR API", "40+ engineered features with classification models flagging anomalous financial patterns", "Interactive dashboards visualizing fraud risk indicators across S&P companies, 2007–2026"],
-      tech: ["Python", "Scikit-learn", "Pandas", "SEC EDGAR", "ML", "Data Engineering"],
-      github: "https://github.com/KhushiLakhlani/AuditLens" },
+    { title: "AuditLens", description: "ML-powered fraud detection that flags accounting anomalies in SEC EDGAR filings for 500 S&P 500 companies, 2006–2026.", accent: '#a855f7',
+      points: ["XGBoost + SMOTE model ranked every confirmed SEC enforcement case in its top 20 most suspicious filings (0.8% fraud rate)", "13 forensic features based on the Beneish M-Score, plus a PyTorch autoencoder and NLP analysis of 10-K filing text", "Streamlit dashboard to explore fraud risk scores, history, and feature breakdowns per company"],
+      tech: ["Python", "XGBoost", "Scikit-learn", "PyTorch", "NLP", "Streamlit", "SEC EDGAR"],
+      github: "https://github.com/KhushiLakhlani/AuditLens",
+      demo: "https://auditlens.streamlit.app" },
     { title: "PitWall AI", description: "AI-powered F1 analytics platform with natural language querying across 25 seasons of race data.", accent: '#ec4899',
-      points: ["Full RAG pipeline using LangChain, ChromaDB, and Groq LLM across 10,500+ race records", "Driver stats dashboard, head-to-head comparisons, and all-time leaderboard", "FastAPI backend with React frontend enabling real-time AI-driven insights"],
-      tech: ["React", "FastAPI", "LangChain", "ChromaDB", "Groq LLM", "RAG"],
+      points: ["Full RAG pipeline using LangChain, ChromaDB, and Llama 3.3 70B (via Groq) over 10,289 embedded chunks from 10,500+ race results", "Driver stats dashboard, head-to-head comparisons, and all-time leaderboard", "FastAPI backend with React frontend enabling real-time AI-driven insights"],
+      tech: ["React", "FastAPI", "LangChain", "ChromaDB", "Llama 3.3 (Groq)", "RAG"],
       github: "https://github.com/KhushiLakhlani/pitwall-ai" },
     { title: "ClauseIQ", description: "Legal contract NLP analytics platform — classify, explain, and cluster contract clauses using ML.", accent: '#10b981',
       points: ["TF-IDF + Logistic Regression pipeline achieving 90.5% accuracy and 0.86 macro F1 across 7 legal categories", "LIME explainability layer surfacing word-level drivers behind each classification decision", "KMeans/NMF topic clustering on the CUAD dataset (510 contracts, 13,823 clauses); deployed on Vercel + Render"],
@@ -70,11 +71,13 @@ export default function Projects() {
                     <span style={{ fontSize: 12, fontWeight: 600, color: '#10b981', background: 'rgba(16,185,129,0.1)', padding: '3px 10px', borderRadius: 20, border: '1px solid rgba(16,185,129,0.3)' }}>
                       ● Live Demo
                     </span>
-                    <a href={p.github} target="_blank" rel="noopener noreferrer" onClick={e => e.stopPropagation()}
-                      style={{ fontSize: 12, color: 'var(--text-tertiary)', textDecoration: 'none', display: 'flex', alignItems: 'center', gap: 4 }}>
+                    <span role="link" tabIndex={0}
+                      onClick={e => { e.preventDefault(); e.stopPropagation(); window.open(p.github, '_blank', 'noopener,noreferrer') }}
+                      onKeyDown={e => { if (e.key === 'Enter') { e.preventDefault(); e.stopPropagation(); window.open(p.github, '_blank', 'noopener,noreferrer') } }}
+                      style={{ fontSize: 12, color: 'var(--text-tertiary)', textDecoration: 'none', display: 'flex', alignItems: 'center', gap: 4, cursor: 'pointer' }}>
                       <svg width="13" height="13" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
                       GitHub
-                    </a>
+                    </span>
                   </div>
                 )}
               </GlassCard>
