@@ -92,19 +92,18 @@
 }
 .now p { margin: 0; }
 
-/* The avatar sits in the right column, bottom-aligned, and is pushed down so
-   it bleeds off the fold. Its cream background is faded out at the top and
-   sides so no rectangle shows against --bg. */
+/* The avatar sits in the right column with its bottom edge on the fold, so
+   the whole figure, laptop included, shows and rests on the hairline. Its
+   height leaves room for the nav above. Its cream background is faded out at
+   the top and sides so no rectangle shows against --bg. */
 .avatar {
   align-self: end;
   justify-self: end;
-  width: min(100%, calc(94svh * 1040 / 1512), 40rem);
+  width: min(100%, calc((100svh - var(--space-10)) * 1040 / 1512), 40rem);
   aspect-ratio: 1040 / 1512;
-  transform: translateY(10%);
   pointer-events: none;
   /* The image's cream backdrop is a touch lighter than --bg; darken keeps the
-     darker of the two per channel, so the backdrop becomes the page colour.
-     Set here, not on the image: the transform above isolates this box. */
+     darker of the two per channel, so the backdrop becomes the page colour. */
   mix-blend-mode: darken;
 }
 
@@ -119,21 +118,22 @@
   mask-composite: intersect;
 }
 
-/* Phones and narrow tablets: text first, then the avatar, still one screen,
-   the avatar cut by the fold. */
+/* Phones and narrow tablets: text first, then the whole avatar resting on
+   the hairline. The hero grows past one screen here so the figure is never
+   cut. */
 @media (max-width: 56rem) {
+  .hero { height: auto; min-height: 100svh; }
   .inner {
     grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: auto minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
     align-items: start;
   }
   .text { padding-top: calc(var(--space-9) - var(--space-2)); }
   .avatar {
-    align-self: start;
+    align-self: end;
     justify-self: center;
-    width: min(100%, 24rem);
+    width: min(100%, 22rem);
     margin-top: var(--space-6);
-    transform: none;
   }
 }
 
