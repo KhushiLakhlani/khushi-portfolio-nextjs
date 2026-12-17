@@ -1,11 +1,12 @@
 import fs from 'node:fs'
 import path from 'node:path'
-import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import StarBackground from '@/components/StarBackground'
-import GlassCard from '@/components/GlassCard'
-import { gradientText, tagColors } from '@/components/styles'
+import Navbar from '@/components/Navbar'
+import Closing from '@/components/Closing'
+import LinkList from '@/components/LinkList'
+import Tags from '@/components/Tags'
 import { LINEDATA_APPROVED, showLinedataCaseStudy } from '@/content/site'
+import styles from '@/components/Page.module.css'
 
 // The approved wording lives in content/linedata.md; this page only lays it out.
 
@@ -47,50 +48,40 @@ export const metadata = {
   robots: LINEDATA_APPROVED ? undefined : { index: false, follow: false },
 }
 
-const eyebrow = { color: '#a855f7', fontSize: 13, fontWeight: 500, letterSpacing: 2, textTransform: 'uppercase', marginBottom: 16 }
-const h2Style = { fontSize: 'clamp(1.5rem, 3vw, 2rem)', fontWeight: 700, fontFamily: 'var(--font-heading)', color: 'var(--text-primary)', marginBottom: 20 }
-const body = { fontSize: 16, lineHeight: 1.75, color: 'var(--text-secondary)' }
-const backLink = { fontSize: 14, fontWeight: 600, color: '#c4b5fd', textDecoration: 'none' }
-
 function Blocks({ blocks }) {
   return blocks.map((b, i) =>
     b.type === 'ul' ? (
-      <ul key={i} style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: 12 }}>
-        {b.items.map((item, j) => (
-          <li key={j} style={{ ...body, display: 'flex', alignItems: 'flex-start', gap: 12 }}>
-            <span style={{ marginTop: 11, width: 6, height: 6, borderRadius: '50%', flexShrink: 0, background: '#10b981' }} />
-            <span>{item}</span>
-          </li>
-        ))}
+      <ul key={i} className={styles.points}>
+        {b.items.map((item) => <li key={item}>{item}</li>)}
       </ul>
     ) : (
-      <p key={i} style={body}>{b.text}</p>
+      <p key={i} className={styles.text}>{b.text}</p>
     )
   )
 }
 
 function Section({ section }) {
   const { heading, blocks } = section
+  const id = heading.toLowerCase().replace(/[^a-z]+/g, '-')
 
-  // "What I worked on": one card per ### workstream.
+  // "What I worked on": one hairline entry per ### workstream.
   if (blocks.some((b) => b.type === 'h3')) {
-    const cards = []
+    const items = []
     for (const b of blocks) {
-      if (b.type === 'h3') cards.push({ title: b.text, blocks: [] })
-      else cards.at(-1)?.blocks.push(b)
+      if (b.type === 'h3') items.push({ title: b.text, blocks: [] })
+      else items.at(-1)?.blocks.push(b)
     }
     return (
-      <section style={{ marginTop: 64 }}>
-        <h2 style={h2Style}>{heading}</h2>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 380px), 1fr))', gap: 20 }}>
-          {cards.map((c) => (
-            <GlassCard key={c.title} style={{ padding: 28, position: 'relative', overflow: 'hidden' }}>
-              <div style={{ position: 'absolute', top: 0, left: 0, right: 0, height: 2, background: 'linear-gradient(90deg, #10b981, transparent)' }} />
-              <h3 style={{ fontSize: 18, fontWeight: 700, fontFamily: 'var(--font-heading)', color: 'var(--text-primary)', marginBottom: 12 }}>{c.title}</h3>
-              <Blocks blocks={c.blocks} />
-            </GlassCard>
+      <section className={styles.section} aria-labelledby={id}>
+        <h2 id={id} className={styles.sectionHeading}>{heading}</h2>
+        <ul className={styles.list}>
+          {items.map((item) => (
+            <li key={item.title} className={styles.entry}>
+              <h3 className={styles.entryTitle}>{item.title}</h3>
+              <div className={styles.body}><Blocks blocks={item.blocks} /></div>
+            </li>
           ))}
-        </div>
+        </ul>
       </section>
     )
   }
@@ -99,21 +90,17 @@ function Section({ section }) {
   if (heading === 'Skills and tools') {
     const skills = blocks.map((b) => b.text).join(' · ').split(' · ')
     return (
-      <section style={{ marginTop: 64 }}>
-        <h2 style={h2Style}>{heading}</h2>
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
-          {skills.map((s, i) => <span key={s} style={tagColors[i % tagColors.length]}>{s}</span>)}
-        </div>
+      <section className={styles.section} aria-labelledby={id}>
+        <h2 id={id} className={styles.sectionHeading}>{heading}</h2>
+        <div className={styles.offset}><Tags items={skills} label="Skills and tools" /></div>
       </section>
     )
   }
 
   return (
-    <section style={{ marginTop: 64 }}>
-      <h2 style={h2Style}>{heading}</h2>
-      <GlassCard hover={false} style={{ padding: 28, display: 'flex', flexDirection: 'column', gap: 16 }}>
-        <Blocks blocks={blocks} />
-      </GlassCard>
+    <section className={styles.section} aria-labelledby={id}>
+      <h2 id={id} className={styles.sectionHeading}>{heading}</h2>
+      <div className={`${styles.body} ${styles.offset}`}><Blocks blocks={blocks} /></div>
     </section>
   )
 }
@@ -126,27 +113,19 @@ export default function LinedataPage() {
 
   return (
     <>
-      <StarBackground />
-      <main style={{ position: 'relative', zIndex: 1, overflowX: 'clip', padding: '64px 24px 112px' }}>
-        <div style={{ position: 'absolute', top: -200, right: -150, width: 500, height: 500, borderRadius: '50%', background: 'radial-gradient(circle, rgba(16,185,129,0.18) 0%, transparent 70%)', pointerEvents: 'none' }} />
-        <div style={{ maxWidth: '56rem', margin: '0 auto', position: 'relative' }}>
-          <Link href="/#experience" style={backLink}>← Back to home</Link>
+      <Navbar current="/work" />
+      <main className={`page-width ${styles.main}`}>
+        <header className={styles.header}>
+          <p className={styles.meta}>{location}</p>
+          <h1 className={styles.title}>{role} · {company}</h1>
+          {about.map((t) => <p key={t} className={styles.lede}>{t}</p>)}
+        </header>
 
-          <header style={{ marginTop: 48 }}>
-            <p style={eyebrow}>{location}</p>
-            <h1 style={{ fontSize: 'clamp(2.25rem, 5vw, 3.5rem)', fontWeight: 700, lineHeight: 1.1, fontFamily: 'var(--font-heading)', color: 'var(--text-primary)' }}>
-              {role} <span style={{ color: 'var(--text-tertiary)' }}>·</span> <span style={gradientText}>{company}</span>
-            </h1>
-            {about.map((t) => <p key={t} style={{ ...body, marginTop: 20, maxWidth: 640 }}>{t}</p>)}
-          </header>
+        {sections.map((s) => <Section key={s.heading} section={s} />)}
 
-          {sections.map((s) => <Section key={s.heading} section={s} />)}
-
-          <div style={{ marginTop: 64 }}>
-            <Link href="/#experience" style={backLink}>← Back to home</Link>
-          </div>
-        </div>
+        <div className={styles.offset}><LinkList links={[{ label: 'All work experience', href: '/work' }]} /></div>
       </main>
+      <Closing />
     </>
   )
 }

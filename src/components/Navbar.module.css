@@ -1,7 +1,13 @@
 .bar {
-  position: absolute;
-  inset: 0 0 auto;
+  position: relative;
   z-index: 10;
+}
+/* Homepage: over the hero on wide screens; in the flow once the hero stacks. */
+@media (min-width: 56.0625rem) {
+  .overlay {
+    position: absolute;
+    inset: 0 0 auto;
+  }
 }
 
 /* Also .page-width (globals.css). */
@@ -42,11 +48,21 @@
   font-size: var(--text-small);
   white-space: nowrap;
 }
+.link[aria-current="page"] { color: var(--ink); }
+.link[aria-current="page"]:hover { color: var(--accent); }
 
-@media (max-width: 30rem) {
-  .surname { display: none; }
-  .links { gap: var(--space-4); }
+/* Five links don't fit beside the name on a phone: they move to their own row. */
+@media (max-width: 40rem) {
+  .inner {
+    flex-wrap: wrap;
+    row-gap: var(--space-1);
+  }
+  .links {
+    flex-wrap: wrap;
+    column-gap: var(--space-4);
+  }
 }
+
 
 @media (prefers-reduced-motion: reduce) {
   .name { transition: none; }

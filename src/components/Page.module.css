@@ -1,0 +1,156 @@
+/* Shared layout for the inner pages (/work, /projects, /about, case studies):
+   a page heading, then entries separated by hairlines. No cards. */
+
+.main {
+  padding-block: var(--space-9) 0; /* Closing follows with its own space */
+}
+
+.header {
+  padding-bottom: var(--space-9);
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--text-display);
+  font-weight: var(--weight-medium);
+  line-height: var(--leading-display);
+  letter-spacing: var(--tracking-display);
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+.lede {
+  margin: var(--space-5) 0 0;
+  max-width: var(--measure);
+  font-size: var(--text-lede);
+  line-height: var(--leading-body);
+  color: var(--muted);
+}
+.lede + .lede { margin-top: var(--space-4); }
+
+/* A titled block of the page; hairline above. */
+.section {
+  padding-block: var(--space-9);
+  border-top: var(--hairline);
+}
+
+.sectionHeading {
+  margin: 0 0 var(--space-7);
+  font-family: var(--font-display);
+  font-size: var(--text-h2);
+  font-weight: var(--weight-medium);
+  line-height: var(--leading-heading);
+  letter-spacing: var(--tracking-heading);
+  color: var(--ink);
+}
+
+/* One role, project or step: a narrow meta column, then the text. */
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.entry {
+  display: grid;
+  grid-template-columns: 12rem minmax(0, 1fr);
+  column-gap: var(--gap-columns);
+  padding-block: var(--space-8);
+  border-top: var(--hairline);
+}
+.entry:last-child { border-bottom: var(--hairline); }
+.section .entry:first-child { border-top: 0; padding-top: 0; }
+.section .entry:last-child { border-bottom: 0; padding-bottom: 0; }
+
+.meta {
+  margin: 0;
+  font-size: var(--text-small);
+  line-height: var(--leading-loose);
+  color: var(--muted);
+}
+
+.body {
+  min-width: 0;
+  max-width: var(--measure);
+}
+.body > :first-child { margin-top: 0; }
+
+/* Short entries (one title, one line) need less air. */
+.compact { padding-block: var(--space-6); }
+
+/* Blocks without a meta column still start where the entry text does. */
+.offset { margin-left: calc(12rem + var(--gap-columns)); }
+
+.entryTitle {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--text-h3);
+  font-weight: var(--weight-medium);
+  line-height: var(--leading-heading);
+  letter-spacing: var(--tracking-heading);
+  color: var(--ink);
+}
+
+.entrySub {
+  margin: var(--space-1) 0 0;
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+  color: var(--muted);
+}
+
+.text {
+  margin: var(--space-4) 0 0;
+  font-size: var(--text-body);
+  line-height: var(--leading-loose);
+  color: var(--ink);
+}
+
+.points {
+  margin: var(--space-4) 0 0;
+  padding-left: 1.1em;
+  font-size: var(--text-body);
+  line-height: var(--leading-loose);
+  color: var(--ink);
+}
+.points li + li { margin-top: var(--space-2); }
+.points li::marker { color: var(--muted); }
+
+/* Tags read as a quiet line of text, separated by middots. */
+.tags {
+  margin: var(--space-4) 0 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  font-size: var(--text-small);
+  line-height: var(--leading-loose);
+  color: var(--muted);
+}
+.tags li:not(:last-child)::after {
+  content: "·";
+  padding-inline: var(--space-2);
+}
+
+.links {
+  margin: var(--space-5) 0 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3) var(--space-6);
+}
+
+/* Visible only off production: marks text still to be written. */
+.draft {
+  background: var(--blush);
+  font-style: italic;
+}
+
+@media (max-width: 56rem) {
+  .offset { margin-left: 0; }
+  .entry {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: var(--space-3);
+  }
+}

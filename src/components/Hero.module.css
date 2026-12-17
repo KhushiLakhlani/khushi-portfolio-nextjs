@@ -90,7 +90,7 @@
     grid-template-rows: auto 1fr;
     align-items: start;
   }
-  .text { padding-top: calc(var(--space-9) - var(--space-2)); }
+  .text { padding-top: var(--space-6); } /* the nav sits above, in the flow */
   .avatar {
     align-self: end;
     justify-self: center;

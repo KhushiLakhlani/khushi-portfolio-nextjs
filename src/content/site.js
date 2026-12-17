@@ -7,7 +7,8 @@
 /**
  * @typedef {{ label: string, href: string }} Link
  * @typedef {{ company: string, role: string, period: string, location: string,
- *   accent: string, summary?: string, readMore?: string, description: string[] }} Job
+ *   accent: string, summary?: string, highlights?: number[], readMore?: string,
+ *   description: string[] }} Job
  * @typedef {{ role: string, org: string, period: string }} LeadershipRole
  * @typedef {{ title: string, description: string, accent: string, points: string[],
  *   tech: string[], github: string, demo?: string }} Project
@@ -85,6 +86,8 @@ export const education = [
 /** @type {Job[]} */
 export const experience = [
   { company: 'Linedata', role: 'Product Analyst Co-op', period: 'Sep 2026 — Dec 2026', location: 'Boston, MA', accent: '#10b981',
+    summary: 'Evaluation, issue analysis and reporting for an AI portfolio assistant.',
+    highlights: [0, 1, 2],
     readMore: showLinedataCaseStudy ? '/work/linedata' : undefined,
     description: [
       'Built the evaluation framework for an AI portfolio assistant, covering accuracy, grounding, hallucinations, entitlements, and write safety across 47+ real use cases, and cut retest time per build roughly in half.',
@@ -93,8 +96,12 @@ export const experience = [
       'Turned a single-owner Python reporting pipeline into a team-run process: automated its AI steps, halved weekly refresh time, and trained teammates to run it.',
     ] },
   { company: 'Northeastern University', role: 'Instructional Assistant', period: 'Jan 2026 — March 2026', location: 'Boston, MA', accent: '#a855f7',
-    description: ['Supporting course instruction and student learning in Information Systems program'] },
+    summary: 'Supporting course instruction and student learning in Information Systems program',
+    highlights: [1],
+    description: ['Supporting course instruction and student learning in Information Systems program', '[ADD: one or two things you did or achieved as an Instructional Assistant]'] },
   { company: EY, role: 'Data Analyst Intern', period: 'Jan 2025 — Apr 2025', location: 'Mumbai, India', accent: '#ec4899',
+    summary: 'Data analysis and forecasting on 44K+ manufacturing time-series records.',
+    highlights: [0, 1, 3],
     description: [
       'Automated analysis of 44K+ manufacturing time-series records, saving the team 10+ hours of manual work every week',
       'Cut data quality issues by 35% with automated validation checks, so downstream analysis started from data the team could trust',
@@ -102,6 +109,8 @@ export const experience = [
       'Improved forecast accuracy by 28% with statistical forecasting models, giving [ADD: who relied on these forecasts?] a more reliable basis for [ADD: which decision?]',
     ] },
   { company: 'Intel Corporation', role: 'Technical Sales Specialist Intern', period: 'Jul 2022 — Sep 2023', location: 'Swindon, UK', accent: '#3b82f6',
+    summary: 'Technical sales for cloud desktop (VDI) deployments, and automation for UK regional teams.',
+    highlights: [0, 1, 2],
     description: [
       'Supported the end-to-end sales cycle for a deployment of 1,200+ cloud desktop (VDI) instances, worth $3.2M in business value',
       'Led an automation initiative that generated $2M in incremental impact',
@@ -217,9 +226,9 @@ export const contact = {
   builtWith: 'Built with Next.js & Tailwind CSS',
 }
 
-// Work points at the homepage chapters until the /work page exists (Step C).
 export const nav = [
-  { name: 'Work', href: '/#work' },
+  { name: 'Work', href: '/work' },
+  { name: 'Projects', href: '/projects' },
   { name: 'About', href: '/about' },
   { name: 'Resume', href: links.resume, download: links.resumeFileName },
   { name: 'Get in touch', href: `mailto:${links.email}` },
@@ -283,4 +292,76 @@ export const closing = {
     { label: 'GitHub', href: links.github, external: true },
     { label: 'Resume', href: links.resume, download: links.resumeFileName },
   ],
+}
+
+// ---- Inner pages (Step C) ----
+
+// /projects: one list, newest and most relevant first. Linedata has no public
+// code or demo, so it links to the case study only while that page is shown.
+export const projectList = [
+  { title: 'Linedata', subtitle: 'AI evaluation',
+    description: 'Built the evaluation framework for an AI portfolio assistant: accuracy, grounding, hallucinations, entitlements and write safety, across 47+ real use cases.',
+    tech: ['AI evaluation', 'Failure-pattern analysis', 'Python'],
+    links: showLinedataCaseStudy ? [{ label: 'Read the case study', href: '/work/linedata' }] : [] },
+  ...['AuditLens', 'ClauseIQ', 'HeatSink', 'PitWall AI', 'Predictive Maintenance'].map((title) => {
+    const p = projects.find((x) => x.title === title)
+    return {
+      title: p.title, description: p.description, points: p.points, tech: p.tech,
+      links: [
+        ...(p.demo ? [{ label: 'Live demo', href: p.demo, external: true }] : []),
+        { label: 'Code', href: p.github, external: true },
+      ],
+    }
+  }),
+]
+
+// /about. Drafted only from facts elsewhere in this file; every gap in the story
+// is an [ADD: ...] placeholder, which production builds leave out.
+const job = (company) => experience.find((j) => j.company === company)
+
+export const aboutPage = {
+  title: about.heading,
+  opening: [
+    'I’m Khushi, a product analyst. I use data to find the product problems worth solving.',
+    'I’m studying for an MS in Information Systems at Northeastern University in Boston, and most recently worked on AI evaluation as a Product Analyst Co-op at Linedata.',
+    about.closing,
+  ],
+  journey: [
+    { place: 'Coventry University', detail: 'BSc Computer Science · Coventry, UK', period: 'Jan 2021 – Jul 2024',
+      paragraphs: [
+        'I studied computer science and graduated with First Class Honours.',
+        'Alongside my degree I served as Vice President of the Women in Engineering Society, building partnerships between academia and industry to make technology careers more accessible.',
+        '[ADD: what drew you to computer science?]',
+      ] },
+    { place: 'Intel, EMEA', detail: `${job('Intel Corporation').role} · ${job('Intel Corporation').location}`, period: job('Intel Corporation').period,
+      paragraphs: [
+        'I supported the deployment of 1,200+ VDI cloud instances ($3.2M value) and led an automation initiative that generated $2M in incremental impact while reducing manual workload by 70% across 4 teams.',
+        '[ADD: what did Intel teach you that pointed you toward data and product?]',
+      ] },
+    { place: `${EY}, Mumbai`, detail: job(EY).role, period: job(EY).period,
+      paragraphs: [
+        'I built Python pipelines that saved 10+ hours of weekly manual analysis, reduced data quality issues by 35%, and improved forecast accuracy by 28%.',
+        '[ADD: why did you move from data analysis toward product?]',
+      ] },
+    { place: 'Northeastern University', detail: 'MS Information Systems · Boston, MA', period: 'Sep 2025 – December 2027',
+      paragraphs: [
+        'I moved to Boston for an MS in Information Systems, where I hold a 3.8 GPA and have worked as an Instructional Assistant.',
+        '[ADD: what drew you to product?]',
+      ] },
+    { place: 'Linedata', detail: `${job('Linedata').role} · ${job('Linedata').location}`, period: job('Linedata').period,
+      paragraphs: [job('Linedata').description[0], job('Linedata').description[2]] },
+  ],
+  interests: {
+    paragraphs: [
+      'I’ve always been curious about the why behind the technology: not just how it works, but how it helps organizations make strategic decisions that drive real impact.',
+      'The projects I build on my own are AI and data products: a RAG assistant for Formula 1 data, an explainable contract classifier, fraud detection on SEC filings, and a screening tool for ocean heat.',
+      '[ADD: which product areas interest you most, and why?]',
+    ],
+    roles: about.roleTags,
+    outside: [
+      'At Intel I took part in Intel One Volunteering, raising funds for cancer awareness and leading STEM sessions.',
+      '[ADD: a little about your life outside work]',
+    ],
+  },
+  testimonials: testimonials.filter((t) => t.name !== 'Michael Beattie'),
 }

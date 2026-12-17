@@ -9,7 +9,7 @@ import Closing from '@/components/Closing'
 export default function Home() {
   return (
     <>
-      <Navbar />
+      <Navbar current="/" overlay />
       <main>
         <Hero />
         <Chapters />
