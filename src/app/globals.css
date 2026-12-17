@@ -80,8 +80,8 @@
        split hero and two-column layouts stack below it; 30rem, phone tweaks. */
     --container: 72rem;
     --gutter: clamp(1.25rem, 5vw, 3rem);
-    --width-text: 30rem;   /* a column of text beside an image */
-    --width-note: 26rem;   /* short notes under a hairline */
+    --width-text: 30rem;   /* a column of text beside an image, and notes under it */
+    --nav-height: 128px;   /* the band kept free for the nav: the bar plus breathing room */
     --measure-lede: 34ch;  /* intro lines */
     --measure: 62ch;       /* paragraphs */
 

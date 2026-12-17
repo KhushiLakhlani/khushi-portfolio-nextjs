@@ -58,7 +58,7 @@
   margin-top: var(--space-7);
   padding-top: var(--space-4);
   border-top: var(--hairline);
-  max-width: var(--width-note);
+  max-width: var(--width-text);
   font-size: var(--text-small);
   line-height: var(--leading-loose);
   color: var(--muted);
@@ -72,7 +72,7 @@
 .avatar {
   align-self: end;
   justify-self: end;
-  width: min(100%, calc((100svh - var(--space-10)) * 1040 / 1512), 40rem);
+  width: min(100%, calc((100svh - var(--nav-height)) * 1040 / 1512), 40rem);
   aspect-ratio: 1040 / 1512;
   pointer-events: none;
   /* The image's cream backdrop is a touch lighter than --bg; darken keeps the
