@@ -42,3 +42,4 @@ next-env.d.ts
 
 # head-turn sprite build scratch (scripts/build-avatar-turn.mjs)
 /.avatar-turn/
+/avatar-src/
