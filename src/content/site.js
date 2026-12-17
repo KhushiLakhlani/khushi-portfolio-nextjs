@@ -13,8 +13,9 @@
  *   tech: string[], github: string, demo?: string }} Project
  * @typedef {{ name: string, degree: string, period: string, location: string,
  *   gpa?: string, accent: string, logo: string, logoFallback: string }} School
- * @typedef {{ name: string, title: string, company: string, initials: string,
- *   text: string, linkedin: string }} Testimonial
+ * @typedef {{ name: string, title: string, company?: string, relationship?: string,
+ *   initials: string, pullQuote?: string, text: string, linkedin: string,
+ *   hidden?: boolean }} Testimonial
  */
 
 export const isProduction = process.env.NEXT_PUBLIC_VERCEL_ENV === 'production'
@@ -182,7 +183,21 @@ export const certifications = [
 ]
 
 /** @type {Testimonial[]} */
-export const testimonials = [
+// Quote text is copied exactly from LinkedIn: don't reword or "fix" spelling.
+// A linkedin value containing "[ADD" is a placeholder: the name renders without a link.
+// hidden: true keeps an entry here (to restore later) without showing it.
+/** @type {Testimonial[]} */
+const allTestimonials = [
+  { name: 'Michael Beattie', title: 'Global Head of Product Strategy, Linedata', initials: 'MB',
+    relationship: 'Managed Khushi directly',
+    linkedin: '[ADD LinkedIn URL]',
+    pullQuote: "I was impressed by her natural ability to communicate with everyone from product managers to senior leaders, and to push projects through to completion.",
+    text: "Khushi is a driven and talented individual who made a real impact during her co-op on our Asset Management product team at Linedata. I was fortunate to manage her, and I was impressed by her natural ability to communicate with everyone from product managers to senior leaders, and to push projects through to completion. She helped test our new AI platform, took ownership of our weekly roadmap process, and presented her work to the whole company. She learns quickly and acts on feedback. Khushi would be an asset to any team, and I would recommend her without reservation." },
+  { name: 'David Boot', title: 'Asset Management professional experienced in technology and AI', initials: 'DB',
+    relationship: 'Worked with Khushi on the same team at Linedata',
+    linkedin: '[ADD LinkedIn URL]',
+    pullQuote: "She quickly mastered a complex technical landscape, independently validated our work, and translated findings into clear, actionable requirements that shaped the team's direction.",
+    text: "I had the pleasure of working closely with Khushi throughout her co-op at Linedata, primarily on our AI platform initiatives. She quickly mastered a complex technical landscape, independently validated our work, and translated findings into clear, actionable requirements that shaped the team's direction. She also took full ownership of a key reporting process and ensured seamless continuity before her departure. Khushi brings a rare combination of analytical rigour, initiative and clear communication, and she works effectively with technical and business stakeholders alike. I recommend her highly to any team." },
   { name: 'Georgios Kardaras', title: 'EMEA Sales Director', company: 'Intel Corporation', initials: 'GK',
     text: 'Throughout the entire period of our collaboration, Khushi demonstrated great professionalism and commitment. She had been always keen to learn, connect to colleagues and familiarize herself with the nature of Intel business. The tasks assigned to Khushi spanned across different areas and she always delivered high quality results.',
     linkedin: 'https://linkedin.com/in/georgios-kardaras' },
@@ -191,8 +206,11 @@ export const testimonials = [
     linkedin: 'https://linkedin.com/in/patricia-pozuelo' },
   { name: 'Karolina Olszewska', title: 'Consultant', company: 'Kearney | Imperial College London', initials: 'KO',
     text: 'Khushi and I have co-led organisation of Brunel University of London’s visit to Intel site. She is always on time, helpful and brings great ideas to the table. Khushi works great in teams and adapts quickly to new environments. If you happen to work with her, you can expect great quality of execution.',
-    linkedin: 'https://linkedin.com/in/karolina-olszewska' },
+    linkedin: 'https://linkedin.com/in/karolina-olszewska',
+    hidden: true }, // removed to keep the section to 4; set to false to restore
 ]
+
+export const testimonials = allTestimonials.filter((t) => !t.hidden)
 
 export const contact = {
   blurb: 'Open to product roles and to conversations about turning data into better product decisions.',

@@ -1,10 +1,52 @@
 'use client'
 
+import { useId, useState } from 'react'
 import ScrollReveal from './ScrollReveal'
 import GlassCard from './GlassCard'
 import { gradientText, btnOutline } from './styles'
 
-import { testimonials, links } from '@/content/site'
+import { testimonials, links, isDraft } from '@/content/site'
+
+/** One recommendation: pull-quote up front, full text behind a toggle. */
+function TestimonialCard({ t }) {
+  const [open, setOpen] = useState(false)
+  const fullTextId = useId()
+  const hasLink = t.linkedin && !isDraft(t.linkedin)
+  const nameStyle = { fontSize: 14, fontWeight: 600, color: 'var(--text-primary)', textDecoration: 'none', display: 'block' }
+
+  return (
+    <GlassCard style={{ padding: 24, display: 'flex', flexDirection: 'column', height: '100%' }}>
+      <span aria-hidden="true" style={{ fontSize: 48, lineHeight: 1, marginBottom: 16, ...gradientText, fontFamily: 'Georgia, serif' }}>&ldquo;</span>
+      <div style={{ flex: 1, marginBottom: 24 }}>
+        {t.pullQuote ? (
+          <>
+            <p style={{ fontSize: 18, lineHeight: 1.6, fontWeight: 500, color: 'var(--text-primary)' }}>{t.pullQuote}</p>
+            <button type="button" aria-expanded={open} aria-controls={fullTextId} onClick={() => setOpen(!open)}
+              style={{ marginTop: 16, padding: 0, background: 'none', border: 'none', cursor: 'pointer', fontSize: 13, fontWeight: 600, color: '#c4b5fd' }}>
+              {open ? 'Hide full recommendation' : 'Read full recommendation'}
+            </button>
+            <p id={fullTextId} hidden={!open} style={{ marginTop: 12, fontSize: 14, lineHeight: 1.7, color: 'var(--text-secondary)' }}>{t.text}</p>
+          </>
+        ) : (
+          <p style={{ fontSize: 14, lineHeight: 1.7, color: 'var(--text-secondary)' }}>{t.text}</p>
+        )}
+      </div>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 12, paddingTop: 16, borderTop: '1px solid var(--glass-border)' }}>
+        <div aria-hidden="true" style={{ width: 40, height: 40, borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 12, fontWeight: 700, color: 'white', background: 'linear-gradient(135deg, #ec4899, #a855f7)', flexShrink: 0 }}>
+          {t.initials}
+        </div>
+        <div style={{ minWidth: 0, flex: 1 }}>
+          {hasLink
+            ? <a href={t.linkedin} target="_blank" rel="noopener noreferrer" style={nameStyle}>{t.name}</a>
+            : <span style={nameStyle}>{t.name}</span>}
+          <p style={{ fontSize: 12, color: 'var(--text-tertiary)' }}>{t.title}</p>
+          {t.company && <p style={{ fontSize: 12, ...gradientText }}>{t.company}</p>}
+          {t.relationship && <p style={{ fontSize: 11, marginTop: 2, color: 'var(--text-tertiary)' }}>{t.relationship}</p>}
+        </div>
+      </div>
+    </GlassCard>
+  )
+}
 
 export default function Testimonials() {
 
@@ -19,26 +61,10 @@ export default function Testimonials() {
           <p style={{ color: 'var(--text-secondary)', marginBottom: 64 }}>From colleagues and managers I&apos;ve had the pleasure of working with.</p>
         </ScrollReveal>
 
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: 20 }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 420px), 1fr))', gap: 20, alignItems: 'start' }}>
           {testimonials.map((t, i) => (
             <ScrollReveal key={i} delay={i + 1}>
-              <GlassCard style={{ padding: 24, display: 'flex', flexDirection: 'column', height: '100%' }}>
-                <span style={{ fontSize: 48, lineHeight: 1, marginBottom: 16, ...gradientText, fontFamily: 'Georgia, serif' }}>&ldquo;</span>
-                <p style={{ fontSize: 14, lineHeight: 1.7, flex: 1, marginBottom: 24, color: 'var(--text-secondary)' }}>{t.text}</p>
-                <div style={{ display: 'flex', alignItems: 'center', gap: 12, paddingTop: 16, borderTop: '1px solid var(--glass-border)' }}>
-                  <div style={{ width: 40, height: 40, borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 12, fontWeight: 700, color: 'white', background: 'linear-gradient(135deg, #ec4899, #a855f7)', flexShrink: 0 }}>
-                    {t.initials}
-                  </div>
-                  <div style={{ minWidth: 0, flex: 1 }}>
-                    <a href={t.linkedin} target="_blank" rel="noopener noreferrer"
-                      style={{ fontSize: 14, fontWeight: 600, color: 'var(--text-primary)', textDecoration: 'none', display: 'block', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-                      {t.name}
-                    </a>
-                    <p style={{ fontSize: 12, color: 'var(--text-tertiary)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{t.title}</p>
-                    <p style={{ fontSize: 12, ...gradientText }}>{t.company}</p>
-                  </div>
-                </div>
-              </GlassCard>
+              <TestimonialCard t={t} />
             </ScrollReveal>
           ))}
         </div>
