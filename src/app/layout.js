@@ -1,4 +1,6 @@
+import { Analytics } from "@vercel/analytics/next";
 import ThemeProvider from "@/components/ThemeProvider";
+import LinkClickTracker from "@/components/LinkClickTracker";
 import "./globals.css";
 import { meta } from "@/content/site";
 
@@ -22,6 +24,8 @@ export default function RootLayout({ children }) {
     <html lang="en" data-theme="dark" suppressHydrationWarning>
       <body className="antialiased">
         <ThemeProvider>{children}</ThemeProvider>
+        <LinkClickTracker />
+        <Analytics />
       </body>
     </html>
   );

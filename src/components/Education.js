@@ -1,5 +1,6 @@
 'use client'
 
+import Image from 'next/image'
 import ScrollReveal from './ScrollReveal'
 import GlassCard from './GlassCard'
 
@@ -26,9 +27,11 @@ export default function Education() {
                     display: 'flex', alignItems: 'center', justifyContent: 'center',
                     overflow: 'hidden',
                   }}>
-                    <img
+                    <Image
                       src={school.logo}
                       alt={school.name}
+                      width={56}
+                      height={56}
                       style={{ width: '100%', height: '100%', objectFit: 'contain', borderRadius: 14, padding: '6px', background: 'white' }}
                       onError={(e) => {
                         e.target.style.display = 'none'

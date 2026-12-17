@@ -13,7 +13,8 @@ export default function Home() {
     <>
       <StarBackground />
       <Navbar />
-      <main style={{ position: 'relative', zIndex: 1 }}>
+      {/* overflowX clip: decorative section glows must not cause sideways scrolling on phones */}
+      <main style={{ position: 'relative', zIndex: 1, overflowX: 'clip' }}>
         <Hero />
         <Projects />
         <Experience />
