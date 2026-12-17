@@ -1,8 +1,11 @@
 import { Analytics } from "@vercel/analytics/next";
-import ThemeProvider from "@/components/ThemeProvider";
+import { Fraunces, Inter } from "next/font/google";
 import LinkClickTracker from "@/components/LinkClickTracker";
 import "./globals.css";
 import { meta } from "@/content/site";
+
+const fraunces = Fraunces({ subsets: ["latin"], variable: "--font-fraunces", axes: ["opsz"], display: "swap" });
+const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
 
 export const metadata = {
   metadataBase: new URL(meta.siteUrl),
@@ -20,9 +23,14 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" data-theme="dark" suppressHydrationWarning>
+    // Single light theme. data-theme stays "light" for StarBackground, which reads it.
+    <html lang="en" data-theme="light" className={`${fraunces.variable} ${inter.variable}`} suppressHydrationWarning>
+      <head>
+        {/* Marks that script runs, so scroll reveals only hide content when they can show it again. */}
+        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
+      </head>
       <body className="antialiased">
-        <ThemeProvider>{children}</ThemeProvider>
+        {children}
         <LinkClickTracker />
         <Analytics />
       </body>

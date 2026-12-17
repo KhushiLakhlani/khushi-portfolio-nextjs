@@ -50,14 +50,12 @@ export const meta = {
 }
 
 export const hero = {
-  eyebrow: 'MS Information Systems · Northeastern University',
-  name: 'Khushi',
-  typedPrefix: 'I turn',
-  typedWords: ['messy data', 'user questions', 'ambiguous problems', 'metrics'],
-  typedSuffix: 'into product decisions',
-  subline: 'Product analyst. I start with the data, get to the user, and land on a decision a team can act on.',
-  primaryCta: { label: 'View My Work', href: '#projects' },
-  secondaryCta: { label: 'Get In Touch', href: '#contact' },
+  headline: 'Hi, I’m Khushi.',
+  subline: 'I turn messy data into product decisions people can trust.',
+  primaryCta: { label: 'See my work', href: '#projects' },
+  secondaryCta: { label: 'Get in touch', href: `mailto:${links.email}` },
+  now: ['Recently: AI evaluation at Linedata', 'Open to product roles'],
+  avatar: { src: '/avatar/khushi-avatar-master.webp', alt: 'Illustrated avatar of Khushi', width: 1040, height: 1512 },
 }
 
 export const about = {
@@ -219,11 +217,10 @@ export const contact = {
   builtWith: 'Built with Next.js & Tailwind CSS',
 }
 
+// Work points at the featured projects until the /work page exists.
 export const nav = [
-  { name: 'Projects', href: '#projects' },
-  { name: 'Experience', href: '#experience' },
-  { name: 'How I work', href: '#how-i-work' },
+  { name: 'Work', href: '#projects' },
   { name: 'About', href: '#about' },
-  { name: 'Testimonials', href: '#testimonials' },
-  { name: 'Contact', href: '#contact' },
+  { name: 'Resume', href: links.resume, download: links.resumeFileName },
+  { name: 'Get in touch', href: `mailto:${links.email}` },
 ]

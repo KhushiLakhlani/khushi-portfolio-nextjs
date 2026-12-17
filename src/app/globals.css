@@ -1,73 +1,119 @@
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+/* Hallmark · job: hire · shape: Split hero (phase 1 of the redesign: hero and nav only; the sections below are unchanged and still on their old inline styles) · genre: editorial · theme: custom (the user's palette)
+ * hero: Split, a narrow text column left and the user's illustrated avatar right, large, bleeding off the fold · nav: quiet edge-aligned bar, name left, four links right · footer: unchanged for now · imagery: the user's own avatar
+ * fonts: Fraunces display, Inter body, both by request (Inter is on fonts.md's unchosen list; Fraunces is saturated; the user picked them) · tokens: here in :root, no tokens.css, by request · single light theme by request, no dark companion
+ * axes: light/serif/warm · posture: quiet · contrast: pass (ink 14.1:1, muted 5.6:1, accent 8.8:1 on --bg; on-accent 9.5:1 on --accent) · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R5 V4 · weakest: P, a split hero with a portrait is a common portfolio opener; it is carried by the avatar's scale (it bleeds off the fold) and a narrow, typographic text column with no badge, no eyebrow and no status list */
+/* Hallmark · dismissed 74 · --accent-pink, --accent-purple and --accent-blue are legacy tokens read only by the sections below the hero, which this phase leaves unchanged; they go when those sections are redesigned */
+
 @import "tailwindcss";
 
 @layer base {
   :root {
-    --bg: #0f0f1a;
-    --bg-surface: rgba(255, 255, 255, 0.04);
-    --bg-surface-hover: rgba(255, 255, 255, 0.07);
-    --glass-border: rgba(255, 255, 255, 0.08);
-    --glass-border-hover: rgba(255, 255, 255, 0.15);
-    --text-primary: #f1f5f9;
-    --text-secondary: #94a3b8;
-    --text-tertiary: #475569;
+    color-scheme: light;
+
+    /* Palette: the single source of colour. */
+    --bg: #F5EFE6;
+    --surface: #FBF8F3;
+    --sand: #EADFCF;
+    --accent: #7A1F3D;
+    --accent-deep: #5A1229;
+    --blush: #E9CFD3;
+    --ink: #2A1E1E;
+    --muted: #6B5B57;
+    --line: #E0D4C4;
+    --on-accent: #FBF8F3;
+
+    /* Older names still read by the sections below the hero (not redesigned
+       yet), mapped onto the palette so there is one source of truth. */
+    --bg-surface: color-mix(in srgb, var(--surface) 72%, transparent);
+    --bg-surface-hover: var(--surface);
+    --glass-border: var(--line);
+    --glass-border-hover: var(--sand);
+    --text-primary: var(--ink);
+    --text-secondary: var(--muted);
+    --text-tertiary: var(--muted);
+    --nav-bg: color-mix(in srgb, var(--bg) 88%, transparent);
     --accent-pink: #ec4899;
     --accent-purple: #a855f7;
     --accent-blue: #3b82f6;
-    --nav-bg: rgba(15, 15, 26, 0.8);
-    --font-heading: 'Space Grotesk', system-ui, sans-serif;
-    --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
+
+    /* Type: Fraunces and Inter are loaded by next/font in layout.jsx. */
+    --font-display: var(--font-fraunces), Georgia, serif;
+    --font-heading: var(--font-display);
+    --font-body: var(--font-inter), system-ui, sans-serif;
+    --text-display: clamp(2.75rem, 1.4rem + 4.4vw, 5.25rem);
+    --text-lede: clamp(1.125rem, 1.02rem + 0.35vw, 1.3125rem);
+    --text-body: 1.0625rem;
+    --text-small: 0.875rem;
+
+    /* Spacing scale. */
+    --space-1: 4px;
+    --space-2: 8px;
+    --space-3: 12px;
+    --space-4: 16px;
+    --space-5: 24px;
+    --space-6: 32px;
+    --space-7: 48px;
+    --space-8: 64px;
+    --space-9: 96px;
+    --space-10: 128px;
+    --space-11: 160px;
+
+    /* Layout. */
+    --container: 72rem;
+    --gutter: clamp(1.25rem, 5vw, 3rem);
+
+    /* Motion. */
+    --dur-micro: 120ms;
+    --dur-short: 220ms;
+    --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   }
 
-  [data-theme="light"] {
-    --bg: #fafafa;
-    --bg-surface: rgba(255, 255, 255, 0.7);
-    --bg-surface-hover: rgba(255, 255, 255, 0.9);
-    --glass-border: rgba(168, 85, 247, 0.15);
-    --glass-border-hover: rgba(168, 85, 247, 0.3);
-    --text-primary: #0f172a;
-    --text-secondary: #475569;
-    --text-tertiary: #94a3b8;
-    --nav-bg: rgba(250, 250, 250, 0.8);
+  /* Single-theme policy: the site stays light when the visitor's system is dark. */
+  @media (prefers-color-scheme: dark) {
+    :root { color-scheme: light; }
   }
 
-  html { scroll-behavior: smooth; }
+  html, body { overflow-x: clip; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html { scroll-behavior: smooth; }
+  }
 
   body {
     background: var(--bg);
-    color: var(--text-primary);
+    color: var(--ink);
     font-family: var(--font-body);
     -webkit-font-smoothing: antialiased;
-    overflow-x: hidden;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
   }
 
   ::selection {
-    background: rgba(168, 85, 247, 0.3);
-    color: var(--text-primary);
+    background: var(--blush);
+    color: var(--ink);
   }
-
-  ::-webkit-scrollbar { width: 6px; }
-  ::-webkit-scrollbar-track { background: var(--bg); }
-  ::-webkit-scrollbar-thumb { background: rgba(168, 85, 247, 0.3); border-radius: 3px; }
 }
 
 @layer utilities {
-  .reveal {
-    opacity: 0;
-    transform: translateY(30px);
-    transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  /* ScrollReveal (sections below the hero). Content is visible by default; it
+     only starts hidden once script has run (html.js) and motion is allowed. */
+  @media (prefers-reduced-motion: no-preference) {
+    .js .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.8s var(--ease-out), transform 0.8s var(--ease-out);
+    }
+    .js .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .js .reveal-delay-1 { transition-delay: 0.1s; }
+    .js .reveal-delay-2 { transition-delay: 0.2s; }
+    .js .reveal-delay-3 { transition-delay: 0.3s; }
+    .js .reveal-delay-4 { transition-delay: 0.4s; }
   }
-  .reveal.visible {
-    opacity: 1;
-    transform: translateY(0);
-  }
-  .reveal-delay-1 { transition-delay: 0.1s; }
-  .reveal-delay-2 { transition-delay: 0.2s; }
-  .reveal-delay-3 { transition-delay: 0.3s; }
-  .reveal-delay-4 { transition-delay: 0.4s; }
-}
-
-@keyframes blink {
-  0%, 100% { border-color: transparent; }
-  50% { border-color: #a855f7; }
 }
