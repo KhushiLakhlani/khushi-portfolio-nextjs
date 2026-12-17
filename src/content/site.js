@@ -46,12 +46,12 @@ export const links = {
 export const meta = {
   siteUrl: 'https://khushi-portfolio-nextjs.vercel.app',
   title: 'Khushi Lakhlani — Product',
-  description: 'Product analyst who turns messy data into product decisions: start with the data, get to the user, land the decision. Open to APM, product analyst, technical PM, and product ops roles.',
+  description: 'Product analyst. I use data to find the product problems worth solving. Open to APM, product analyst, technical PM, and product ops roles.',
 }
 
 export const hero = {
   headline: 'Hi, I’m Khushi.',
-  subline: 'I turn messy data into product decisions people can trust.',
+  subline: 'I use data to find the product problems worth solving.',
   primaryCta: { label: 'See my work', href: '#projects' },
   secondaryCta: { label: 'Get in touch', href: `mailto:${links.email}` },
   now: ['Recently: AI evaluation at Linedata', 'Open to product roles'],
