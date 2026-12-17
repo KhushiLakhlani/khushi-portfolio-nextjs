@@ -1,9 +1,10 @@
-import Image from 'next/image'
+import AvatarTurn from './AvatarTurn'
 import { hero } from '@/content/site'
 import styles from './Hero.module.css'
 
 // Server-rendered: the text and buttons are in the first HTML and never wait on
-// the avatar.
+// the avatar, whose head-turn frames load after the page and start after
+// hydration.
 export default function Hero() {
   return (
     <section className={styles.hero} aria-labelledby="hero-title">
@@ -23,15 +24,7 @@ export default function Hero() {
         </div>
 
         <div className={styles.avatar}>
-          <Image
-            src={hero.avatar.src}
-            alt={hero.avatar.alt}
-            width={hero.avatar.width}
-            height={hero.avatar.height}
-            priority
-            sizes="(min-width: 56rem) 560px, 90vw"
-            className={styles.avatarImage}
-          />
+          <AvatarTurn alt={hero.avatar.alt} sizes="(min-width: 56rem) 560px, 90vw" />
         </div>
       </div>
     </section>

@@ -94,7 +94,8 @@
 
 /* The avatar sits in the right column with its bottom edge on the fold, so
    the whole figure, laptop included, shows and rests on the hairline. Its
-   height leaves room for the nav above. */
+   height leaves room for the nav above. The image, the head-turn sprite and
+   the edge fade are in AvatarTurn. */
 .avatar {
   align-self: end;
   justify-self: end;
@@ -106,18 +107,6 @@
   mix-blend-mode: darken;
 }
 
-/* The image's cream backdrop is faded out at the top and sides so no
-   rectangle shows against --bg. */
-.avatarImage {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0, var(--ink) 14%), linear-gradient(to right, transparent 0, var(--ink) 9%, var(--ink) 91%, transparent 100%);
-  -webkit-mask-composite: source-in;
-  mask-image: linear-gradient(to bottom, transparent 0, var(--ink) 14%), linear-gradient(to right, transparent 0, var(--ink) 9%, var(--ink) 91%, transparent 100%);
-  mask-composite: intersect;
-}
 
 /* Phones and narrow tablets: text first, then the whole avatar resting on
    the hairline. The hero grows past one screen here so the figure is never

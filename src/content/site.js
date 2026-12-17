@@ -55,7 +55,7 @@ export const hero = {
   primaryCta: { label: 'See my work', href: '#projects' },
   secondaryCta: { label: 'Get in touch', href: `mailto:${links.email}` },
   now: ['Recently: AI evaluation at Linedata', 'Open to product roles'],
-  avatar: { src: '/avatar/khushi-avatar-master.webp', alt: 'Illustrated avatar of Khushi', width: 1040, height: 1512 },
+  avatar: { alt: 'Illustrated avatar of Khushi' }, // image and frames: src/content/avatarTurn.json
 }
 
 export const about = {
