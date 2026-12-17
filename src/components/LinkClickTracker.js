@@ -10,6 +10,7 @@ import { links } from '@/content/site'
 function eventFor(href) {
   if (!href) return null
   if (href.startsWith('mailto:')) return 'Email'
+  if (href.startsWith('/work/')) return 'Read case study'
   if (href === links.linkedin) return 'LinkedIn' // not testimonial authors' profiles
   if (href.endsWith(links.resume)) return 'Resume'
   return null

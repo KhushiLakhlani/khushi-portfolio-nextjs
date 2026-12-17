@@ -7,7 +7,7 @@
 /**
  * @typedef {{ label: string, href: string }} Link
  * @typedef {{ company: string, role: string, period: string, location: string,
- *   accent: string, summary?: string, description: string[] }} Job
+ *   accent: string, summary?: string, readMore?: string, description: string[] }} Job
  * @typedef {{ role: string, org: string, period: string }} LeadershipRole
  * @typedef {{ title: string, description: string, accent: string, points: string[],
  *   tech: string[], github: string, demo?: string }} Project
@@ -24,6 +24,13 @@ export const isDraft = (text) => typeof text === 'string' && text.includes('[ADD
 
 /** Drops draft strings in production; keeps everything elsewhere. */
 export const published = (items) => (isProduction ? items.filter((t) => !isDraft(t)) : items)
+
+// Linedata case study (/work/linedata). Flip to true once my manager approves
+// content/linedata.md. While false, the page and its "Read more" link are left out
+// of production builds but still appear on Vercel preview deployments, so the
+// preview can be sent for approval. The homepage Experience entry shows either way.
+export const LINEDATA_APPROVED = false
+export const showLinedataCaseStudy = LINEDATA_APPROVED || !isProduction
 
 export const EY = 'Ernst & Young – Parthenon'
 
@@ -64,7 +71,7 @@ export const about = {
   journey: [
     { flag: '🇬🇧', title: 'United Kingdom', detail: 'BSc Computer Science (First Class Honours) · Intel Corporation · VP, Women in Engineering Society' },
     { flag: '🇮🇳', title: 'India', detail: `Data Analyst Intern at ${EY} · 44K+ records · 28% forecast accuracy improvement` },
-    { flag: '🇺🇸', title: 'United States', detail: 'MS Information Systems at Northeastern · Product Analyst at Linedata · Instructional Assistant' },
+    { flag: '🇺🇸', title: 'United States', detail: 'MS Information Systems at Northeastern · Product Analyst Co-op at Linedata · Instructional Assistant' },
   ],
   closing: 'I’m looking for product roles where I can start with the data, get close to the user, and turn what I find into a clear decision about what to build next, in whatever industry the problem lives.',
   roleTags: ['Associate / APM', 'Product Analyst', 'Technical PM', 'Product Ops'],
@@ -78,12 +85,13 @@ export const education = [
 
 /** @type {Job[]} */
 export const experience = [
-  { company: 'Linedata', role: 'Product Analyst', period: 'Sep 2026 — Dec 2026', location: 'Boston, MA', accent: '#10b981',
-    summary: 'Fintech software for asset management and lending/leasing',
+  { company: 'Linedata', role: 'Product Analyst Co-op', period: 'Sep 2026 — Dec 2026', location: 'Boston, MA', accent: '#10b981',
+    readMore: showLinedataCaseStudy ? '/work/linedata' : undefined,
     description: [
-      '[ADD: Linedata bullet 1 — type of problem, skills, impact; general terms only]',
-      '[ADD: Linedata bullet 2]',
-      '[ADD: Linedata bullet 3 (optional)]',
+      'Built the evaluation framework for an AI portfolio assistant, covering accuracy, grounding, hallucinations, entitlements, and write safety across 47+ real use cases, and cut retest time per build roughly in half.',
+      'Traced 26 issues to recurring failure patterns such as invented capabilities and mixed-up versions, which drove a blocking knowledge-base fix and new high-priority engineering work.',
+      'Built an evidence workbook linking tests, issues, and stakeholder feedback to the roadmap, which the team adopted as its working priority list.',
+      'Turned a single-owner Python reporting pipeline into a team-run process: automated its AI steps, halved weekly refresh time, and trained teammates to run it.',
     ] },
   { company: 'Northeastern University', role: 'Instructional Assistant', period: 'Jan 2026 — March 2026', location: 'Boston, MA', accent: '#a855f7',
     description: ['Supporting course instruction and student learning in Information Systems program'] },

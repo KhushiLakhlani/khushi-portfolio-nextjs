@@ -1,5 +1,6 @@
 'use client'
 
+import Link from 'next/link'
 import ScrollReveal from './ScrollReveal'
 import GlassCard from './GlassCard'
 import { gradientText } from './styles'
@@ -43,6 +44,11 @@ export default function Experience() {
                     </li>
                   ))}
                 </ul>
+                {exp.readMore && (
+                  <Link href={exp.readMore} style={{ display: 'inline-block', marginTop: 20, fontSize: 14, fontWeight: 600, color: '#c4b5fd', textDecoration: 'none' }}>
+                    Read more →
+                  </Link>
+                )}
               </GlassCard>
             </ScrollReveal>
           ))}
