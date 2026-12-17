@@ -41,10 +41,27 @@
     --font-display: var(--font-fraunces), Georgia, serif;
     --font-heading: var(--font-display);
     --font-body: var(--font-inter), system-ui, sans-serif;
-    --text-display: clamp(2.75rem, 1.4rem + 4.4vw, 5.25rem);
-    --text-lede: clamp(1.125rem, 1.02rem + 0.35vw, 1.3125rem);
-    --text-body: 1.0625rem;
-    --text-small: 0.875rem;
+    /* Sizes. display/lede/body/small come from the hero; h2/h3 are the steps
+       between them for section and item titles on the other pages. */
+    --text-display: clamp(2.75rem, 1.4rem + 4.4vw, 5.25rem); /* page title, Fraunces */
+    --text-h2: clamp(2rem, 1.45rem + 1.9vw, 3rem);           /* section title, Fraunces */
+    --text-h3: clamp(1.375rem, 1.25rem + 0.45vw, 1.625rem);  /* item title, Fraunces */
+    --text-name: 1.25rem;                                    /* nav name, Fraunces */
+    --text-lede: clamp(1.125rem, 1.02rem + 0.35vw, 1.3125rem); /* intro line, Inter */
+    --text-body: 1.0625rem;                                  /* paragraphs, Inter */
+    --text-ui: 1rem;                                         /* buttons and action links */
+    --text-small: 0.875rem;                                  /* nav, notes, meta */
+    /* Weights: Fraunces and Inter both use only these two. */
+    --weight-regular: 400;
+    --weight-medium: 500;
+    /* Line heights. */
+    --leading-display: 1.02;
+    --leading-heading: 1.15;
+    --leading-body: 1.5;
+    --leading-loose: 1.6;
+    /* Letter spacing: Fraunces is tightened, Inter is left alone. */
+    --tracking-display: -0.02em;
+    --tracking-heading: -0.01em;
 
     /* Spacing scale. */
     --space-1: 4px;
@@ -59,9 +76,21 @@
     --space-10: 128px;
     --space-11: 160px;
 
-    /* Layout. */
+    /* Layout. Breakpoints (media queries cannot read variables): 56rem, the
+       split hero and two-column layouts stack below it; 30rem, phone tweaks. */
     --container: 72rem;
     --gutter: clamp(1.25rem, 5vw, 3rem);
+    --width-text: 30rem;   /* a column of text beside an image */
+    --width-note: 26rem;   /* short notes under a hairline */
+    --measure-lede: 34ch;  /* intro lines */
+    --measure: 62ch;       /* paragraphs */
+
+    /* Lines, shapes, focus. */
+    --hairline: 1px solid var(--line);
+    --radius-pill: 999px;
+    --tap-min: 48px;
+    --focus-ring: 2px solid var(--accent);
+    --focus-offset: 3px;
 
     /* Motion. */
     --dur-micro: 120ms;
@@ -88,13 +117,66 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 3px;
+    outline: var(--focus-ring);
+    outline-offset: var(--focus-offset);
   }
 
   ::selection {
     background: var(--blush);
     color: var(--ink);
+  }
+}
+
+/* Shared pieces every page uses, so no page restyles a button or a link. */
+@layer components {
+  /* The content column: same width and gutters as the hero and nav. */
+  .page-width {
+    max-width: var(--container);
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+  }
+
+  /* The one filled button: a burgundy pill. One per screen at most. */
+  .button {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--tap-min);
+    padding: 0 var(--space-6);
+    border-radius: var(--radius-pill);
+    background: var(--accent);
+    color: var(--on-accent);
+    font-size: var(--text-ui);
+    font-weight: var(--weight-medium);
+    text-decoration: none;
+    transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+  }
+  .button:hover { background: var(--accent-deep); }
+  .button:active { transform: translateY(1px); }
+
+  /* Action link: burgundy, underlined, sits beside or instead of the button. */
+  .text-link {
+    font-size: var(--text-ui);
+    font-weight: var(--weight-medium);
+    color: var(--accent);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.3em;
+    transition: color var(--dur-micro) var(--ease-out);
+  }
+  .text-link:hover { color: var(--accent-deep); text-decoration-thickness: 2px; }
+  .text-link:active { color: var(--ink); }
+
+  /* Quiet link: muted until hovered, for navigation and footers. */
+  .quiet-link {
+    color: var(--muted);
+    text-decoration: none;
+    transition: color var(--dur-micro) var(--ease-out);
+  }
+  .quiet-link:hover { color: var(--accent); }
+  .quiet-link:active { color: var(--accent-deep); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .button, .text-link, .quiet-link { transition: none; }
   }
 }
 

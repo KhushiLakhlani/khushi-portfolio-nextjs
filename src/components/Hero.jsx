@@ -8,14 +8,14 @@ import styles from './Hero.module.css'
 export default function Hero() {
   return (
     <section className={styles.hero} aria-labelledby="hero-title">
-      <div className={styles.inner}>
+      <div className={`page-width ${styles.inner}`}>
         <div className={styles.text}>
           <h1 id="hero-title" className={styles.title}>{hero.headline}</h1>
           <p className={styles.subline}>{hero.subline}</p>
 
           <div className={styles.actions}>
-            <a href={hero.primaryCta.href} className={styles.primary}>{hero.primaryCta.label}</a>
-            <a href={hero.secondaryCta.href} className={styles.secondary}>{hero.secondaryCta.label}</a>
+            <a href={hero.primaryCta.href} className="button">{hero.primaryCta.label}</a>
+            <a href={hero.secondaryCta.href} className="text-link">{hero.secondaryCta.label}</a>
           </div>
 
           <div className={styles.now}>

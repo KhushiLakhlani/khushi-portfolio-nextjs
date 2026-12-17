@@ -6,7 +6,7 @@ import styles from './Navbar.module.css'
 export default function Navbar() {
   return (
     <header className={styles.bar}>
-      <div className={styles.inner}>
+      <div className={`page-width ${styles.inner}`}>
         <Link href="/" className={styles.name}>
           Khushi<span className={styles.surname}> Lakhlani</span>
         </Link>
@@ -14,7 +14,7 @@ export default function Navbar() {
           <ul className={styles.links}>
             {nav.map((item) => (
               <li key={item.name}>
-                <a href={item.href} download={item.download} className={styles.link}>{item.name}</a>
+                <a href={item.href} download={item.download} className={`quiet-link ${styles.link}`}>{item.name}</a>
               </li>
             ))}
           </ul>

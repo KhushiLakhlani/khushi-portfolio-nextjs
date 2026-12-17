@@ -5,17 +5,15 @@
   height: 100svh;
   min-height: 36rem;
   background: var(--bg);
-  border-bottom: 1px solid var(--line);
+  border-bottom: var(--hairline);
   overflow: clip;
 }
 
+/* Also .page-width (globals.css): the shared column and gutters. */
 .inner {
   height: 100%;
-  max-width: var(--container);
-  margin-inline: auto;
-  padding-inline: var(--gutter);
   display: grid;
-  grid-template-columns: minmax(0, 30rem) minmax(0, 1fr);
+  grid-template-columns: minmax(0, var(--width-text)) minmax(0, 1fr);
   column-gap: var(--space-7);
   align-items: center;
 }
@@ -29,9 +27,9 @@
   margin: 0;
   font-family: var(--font-display);
   font-size: var(--text-display);
-  font-weight: 500;
-  line-height: 1.02;
-  letter-spacing: -0.02em;
+  font-weight: var(--weight-medium);
+  line-height: var(--leading-display);
+  letter-spacing: var(--tracking-display);
   color: var(--ink);
   overflow-wrap: break-word;
   min-width: 0;
@@ -39,9 +37,9 @@
 
 .subline {
   margin: var(--space-5) 0 0;
-  max-width: 34ch;
+  max-width: var(--measure-lede);
   font-size: var(--text-lede);
-  line-height: 1.5;
+  line-height: var(--leading-body);
   color: var(--muted);
 }
 
@@ -53,41 +51,15 @@
   gap: var(--space-4) var(--space-6);
 }
 
-.primary {
-  display: inline-flex;
-  align-items: center;
-  min-height: 48px;
-  padding: 0 var(--space-6);
-  border-radius: 999px;
-  background: var(--accent);
-  color: var(--on-accent);
-  font-size: 1rem;
-  font-weight: 500;
-  text-decoration: none;
-  transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
-}
-.primary:hover { background: var(--accent-deep); }
-.primary:active { transform: translateY(1px); }
-
-.secondary {
-  font-size: 1rem;
-  font-weight: 500;
-  color: var(--accent);
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.3em;
-  transition: color var(--dur-micro) var(--ease-out);
-}
-.secondary:hover { color: var(--accent-deep); text-decoration-thickness: 2px; }
-.secondary:active { color: var(--ink); }
+/* The buttons are the shared .button and .text-link (globals.css). */
 
 .now {
   margin-top: var(--space-7);
   padding-top: var(--space-4);
-  border-top: 1px solid var(--line);
-  max-width: 26rem;
+  border-top: var(--hairline);
+  max-width: var(--width-note);
   font-size: var(--text-small);
-  line-height: 1.6;
+  line-height: var(--leading-loose);
   color: var(--muted);
 }
 .now p { margin: 0; }
@@ -107,7 +79,6 @@
   mix-blend-mode: darken;
 }
 
-
 /* Phones and narrow tablets: text first, then the whole avatar resting on
    the hairline. The hero grows past one screen here so the figure is never
    cut. */
@@ -125,8 +96,4 @@
     width: min(100%, 22rem);
     margin-top: var(--space-6);
   }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .primary, .secondary { transition: none; }
 }

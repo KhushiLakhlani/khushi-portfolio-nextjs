@@ -4,10 +4,9 @@
   z-index: 10;
 }
 
+/* Also .page-width (globals.css). */
 .inner {
-  max-width: var(--container);
-  margin-inline: auto;
-  padding: var(--space-5) var(--gutter);
+  padding-block: var(--space-5);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -16,13 +15,16 @@
 
 .name {
   font-family: var(--font-display);
-  font-size: 1.25rem;
-  font-weight: 500;
-  letter-spacing: -0.01em;
+  font-size: var(--text-name);
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking-heading);
   color: var(--ink);
   text-decoration: none;
   white-space: nowrap;
+  transition: color var(--dur-micro) var(--ease-out);
 }
+.name:hover { color: var(--accent); }
+.name:active { color: var(--accent-deep); }
 
 .links {
   display: flex;
@@ -33,17 +35,13 @@
   list-style: none;
 }
 
+/* Colour, hover and transition: the shared .quiet-link (globals.css). */
 .link {
   display: inline-block;
   padding-block: var(--space-2);
   font-size: var(--text-small);
-  color: var(--muted);
-  text-decoration: none;
   white-space: nowrap;
-  transition: color var(--dur-micro) var(--ease-out);
 }
-.name:hover, .link:hover { color: var(--accent); }
-.name:active, .link:active { color: var(--accent-deep); }
 
 @media (max-width: 30rem) {
   .surname { display: none; }
@@ -51,5 +49,5 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .link { transition: none; }
+  .name { transition: none; }
 }
