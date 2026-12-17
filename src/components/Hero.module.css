@@ -14,7 +14,7 @@
   height: 100%;
   display: grid;
   grid-template-columns: minmax(0, var(--width-text)) minmax(0, 1fr);
-  column-gap: var(--space-7);
+  column-gap: var(--gap-columns);
   align-items: center;
 }
 

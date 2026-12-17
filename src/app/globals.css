@@ -80,6 +80,7 @@
        split hero and two-column layouts stack below it; 30rem, phone tweaks. */
     --container: 72rem;
     --gutter: clamp(1.25rem, 5vw, 3rem);
+    --gap-columns: var(--space-7); /* between side-by-side columns, everywhere */
     --width-text: 30rem;   /* a column of text beside an image, and notes under it */
     --nav-height: 128px;   /* the band kept free for the nav: the bar plus breathing room */
     --measure-lede: 34ch;  /* intro lines */
@@ -178,6 +179,31 @@
   @media (prefers-reduced-motion: reduce) {
     .button, .text-link, .quiet-link { transition: none; }
   }
+  /* For screen readers only. */
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  /* The page's one reveal (Reveal.jsx): a fade with an 8px rise, children
+     staggered by 80ms. Only applied by script, never with reduced motion. */
+  .js .reveal-pending [data-reveal] { opacity: 0; }
+  .js .reveal-in [data-reveal] {
+    animation: reveal-rise 420ms var(--ease-out) both;
+    animation-delay: calc(var(--reveal-index, 0) * 80ms);
+  }
+}
+
+@keyframes reveal-rise {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
 }
 
 @layer utilities {

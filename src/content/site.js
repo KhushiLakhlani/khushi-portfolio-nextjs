@@ -52,7 +52,7 @@ export const meta = {
 export const hero = {
   headline: 'Hi, I’m Khushi.',
   subline: 'I use data to find the product problems worth solving.',
-  primaryCta: { label: 'See my work', href: '#projects' },
+  primaryCta: { label: 'See my work', href: '#work' },
   secondaryCta: { label: 'Get in touch', href: `mailto:${links.email}` },
   now: ['Recently: AI evaluation at Linedata', 'Open to product roles'],
   avatar: { alt: 'Illustrated avatar of Khushi' }, // image and frames: src/content/avatarTurn.json
@@ -212,15 +212,75 @@ export const testimonials = allTestimonials.filter((t) => !t.hidden)
 
 export const contact = {
   blurb: 'Open to product roles and to conversations about turning data into better product decisions.',
-  location: 'Based in Boston, MA · Open to relocation',
+  location: 'Based in Boston, MA. Open to relocation.',
   footerYear: 2026,
   builtWith: 'Built with Next.js & Tailwind CSS',
 }
 
-// Work points at the featured projects until the /work page exists.
+// Work points at the homepage chapters until the /work page exists (Step C).
 export const nav = [
-  { name: 'Work', href: '#projects' },
-  { name: 'About', href: '#about' },
+  { name: 'Work', href: '/#work' },
+  { name: 'About', href: '/about' },
   { name: 'Resume', href: links.resume, download: links.resumeFileName },
   { name: 'Get in touch', href: `mailto:${links.email}` },
 ]
+
+// ---- Homepage below the hero ----
+
+const project = (title) => projects.find((p) => p.title === title)
+
+// Featured chapters. Problem / What I did / Result are built only from facts above
+// (for Linedata, only the approved Experience bullets). illustration names the
+// Hairline figure planned for the empty slot.
+export const chapters = [
+  { number: '01', name: 'Linedata', title: 'AI evaluation', illustration: 'loupe',
+    rows: [
+      { label: 'Problem', text: 'An AI portfolio assistant had to be accurate, grounded and permission-safe before clients used it.' },
+      { label: 'What I did', text: 'Built the evaluation framework: accuracy, grounding, hallucinations, entitlements and write safety, across 47+ real use cases.' },
+      { label: 'Result', text: 'Recurring failure patterns drove a blocking knowledge-base fix and new high-priority engineering work.' },
+    ],
+    stats: [
+      { figure: '47+', label: 'use cases tested' },
+      { figure: '26', label: 'issues traced to root cause' },
+      { figure: '~50%', label: 'less retest time' },
+    ],
+    links: showLinedataCaseStudy ? [{ label: 'Read the case study', href: '/work/linedata' }] : [] },
+  { number: '02', name: 'AuditLens', title: 'ML-powered fraud detection', illustration: 'sieve',
+    rows: [
+      { label: 'Problem', text: 'In 20 years of SEC filings from 500 S&P 500 companies, fraud is rare: 0.8% of filings.' },
+      { label: 'What I did', text: '13 forensic features from the Beneish M-Score, an XGBoost + SMOTE model, and a dashboard ranking each company’s risk.' },
+      { label: 'Result', text: 'Every confirmed SEC enforcement case landed in the model’s top 20 most suspicious filings.' },
+    ],
+    links: [
+      { label: 'Try the live demo', href: project('AuditLens').demo, external: true },
+      { label: 'Code', href: project('AuditLens').github, external: true },
+    ] },
+  { number: '03', name: 'ClauseIQ', title: 'Legal contract NLP analytics', illustration: 'drawer',
+    rows: [
+      { label: 'Problem', text: '13,823 clauses in 510 contracts need sorting into legal categories.' },
+      { label: 'What I did', text: 'A classifier for 7 categories, with LIME showing the words behind each decision, plus topic clustering.' },
+      { label: 'Result', text: '90.5% accuracy and 0.86 macro F1, with every prediction explained word by word.' },
+    ],
+    links: [
+      { label: 'Try the live demo', href: project('ClauseIQ').demo, external: true },
+      { label: 'Code', href: project('ClauseIQ').github, external: true },
+    ] },
+]
+
+export const moreWork = { label: 'Explore all projects', href: '/projects' }
+
+// Proof: Michael's recommendation on deep burgundy, then the companies line.
+export const proof = {
+  testimonial: allTestimonials.find((t) => t.name === 'Michael Beattie'),
+  companies: 'Linedata, EY, Intel',
+}
+
+export const closing = {
+  heading: 'Get in touch',
+  links: [
+    { label: 'Email', href: `mailto:${links.email}` },
+    { label: 'LinkedIn', href: links.linkedin, external: true },
+    { label: 'GitHub', href: links.github, external: true },
+    { label: 'Resume', href: links.resume, download: links.resumeFileName },
+  ],
+}
