@@ -1,9 +1,10 @@
-import Image from 'next/image'
+import AvatarEyes from './AvatarEyes'
 import { hero } from '@/content/site'
 import styles from './Hero.module.css'
 
 // Server-rendered: the text and buttons are in the first HTML and never wait on
-// the avatar image, which loads on its own.
+// the avatar, whose layers load on their own and whose eye tracking starts
+// after hydration.
 export default function Hero() {
   return (
     <section className={styles.hero} aria-labelledby="hero-title">
@@ -23,15 +24,7 @@ export default function Hero() {
         </div>
 
         <div className={styles.avatar}>
-          <Image
-            src={hero.avatar.src}
-            alt={hero.avatar.alt}
-            width={hero.avatar.width}
-            height={hero.avatar.height}
-            priority
-            sizes="(min-width: 56rem) 560px, 90vw"
-            className={styles.avatarImage}
-          />
+          <AvatarEyes alt={hero.avatar.alt} sizes="(min-width: 56rem) 560px, 90vw" />
         </div>
       </div>
     </section>

@@ -1,0 +1,41 @@
+/* Layered avatar: the face with empty eyes at the bottom, one iris per layer
+   above it. Every layer is the full image size, so they stack exactly. */
+.stack {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+/* The face's cream backdrop is faded out at the top and sides so no rectangle
+   shows against --bg. */
+.base {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, var(--ink) 14%), linear-gradient(to right, transparent 0, var(--ink) 9%, var(--ink) 91%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to bottom, transparent 0, var(--ink) 14%), linear-gradient(to right, transparent 0, var(--ink) 9%, var(--ink) 91%, transparent 100%);
+  mask-composite: intersect;
+}
+
+/* The eye mask sits on this still wrapper, not on the moving iris, so an iris
+   never draws outside the eye openings however far it shifts. */
+.irisLayer {
+  position: absolute;
+  inset: 0;
+  -webkit-mask-image: var(--eye-mask);
+  -webkit-mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-image: var(--eye-mask);
+  mask-size: 100% 100%;
+  mask-repeat: no-repeat;
+}
+
+.iris {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  will-change: transform;
+}
