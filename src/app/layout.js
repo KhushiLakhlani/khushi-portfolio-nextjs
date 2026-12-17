@@ -14,9 +14,8 @@ export const metadata = {
     url: "/",
     siteName: "Khushi Lakhlani",
     type: "website",
-    images: [{ url: "/profile.jpg", alt: "Khushi Lakhlani" }],
   },
-  twitter: { card: "summary", title: meta.title, description: meta.description, images: ["/profile.jpg"] },
+  twitter: { card: "summary", title: meta.title, description: meta.description },
 };
 
 export default function RootLayout({ children }) {

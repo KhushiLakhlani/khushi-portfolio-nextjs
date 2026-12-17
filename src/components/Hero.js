@@ -1,7 +1,6 @@
 'use client'
 
 import { useState, useEffect } from 'react'
-import Image from 'next/image'
 import { gradientText, btnGlow, btnOutline } from './styles'
 import { hero, links } from '@/content/site'
 
@@ -36,9 +35,8 @@ export default function Hero() {
       <div style={{ position: 'absolute', bottom: '-150px', left: '-100px', width: 400, height: 400, borderRadius: '50%', background: 'radial-gradient(circle, rgba(236,72,153,0.25) 0%, transparent 70%)', pointerEvents: 'none' }} />
       <div style={{ position: 'absolute', top: '40%', left: '50%', width: 300, height: 300, borderRadius: '50%', background: 'radial-gradient(circle, rgba(59,130,246,0.2) 0%, transparent 70%)', pointerEvents: 'none' }} />
 
-      <div className="max-w-6xl mx-auto w-full grid grid-cols-1 md:grid-cols-5 gap-12 items-center relative z-10">
-        {/* Text — 3 cols */}
-        <div className="md:col-span-3" style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
+      <div className="max-w-6xl mx-auto w-full relative z-10">
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
           <p style={{ color: '#a855f7', fontSize: 13, fontWeight: 500, letterSpacing: '2px', textTransform: 'uppercase' }}>
             {hero.eyebrow}
           </p>
@@ -86,15 +84,6 @@ export default function Hero() {
           </div>
         </div>
 
-        {/* Profile — 2 cols */}
-        <div className="md:col-span-2 flex justify-center md:justify-end">
-          <div style={{ position: 'relative' }}>
-            <div style={{ position: 'absolute', inset: -4, borderRadius: 24, opacity: 0.5, filter: 'blur(20px)', background: 'linear-gradient(135deg, #ec4899, #a855f7)' }} />
-            <div style={{ position: 'relative', width: 'clamp(280px, 25vw, 320px)', height: 'clamp(280px, 25vw, 320px)', borderRadius: 24, overflow: 'hidden', border: '1px solid var(--glass-border)' }}>
-              <Image src="/profile.jpg" alt="Khushi Lakhlani" fill priority sizes="(max-width: 768px) 280px, 320px" style={{ objectFit: 'cover' }} />
-            </div>
-          </div>
-        </div>
       </div>
     </section>
   )
