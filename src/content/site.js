@@ -44,9 +44,10 @@ export const meta = {
 export const hero = {
   eyebrow: 'MS Information Systems · Northeastern University',
   name: 'Khushi',
-  typedPrefix: 'I build',
-  typedWords: ['data pipelines', 'machine learning models', 'analytics platforms', 'automation systems', 'interactive dashboards', 'predictive analytics strategies'],
-  subline: 'Passionate about turning data into impact. I design intelligent solutions that simplify complexity — from predictive models to interactive dashboards — powered by analytics, machine learning, and a love for clean data',
+  typedPrefix: 'I turn',
+  typedWords: ['messy data', 'user questions', 'ambiguous problems', 'metrics'],
+  typedSuffix: 'into product decisions',
+  subline: 'Product analyst. I start with the data, get to the user, and land on a decision a team can act on.',
   primaryCta: { label: 'View My Work', href: '#projects' },
   secondaryCta: { label: 'Get In Touch', href: '#contact' },
 }

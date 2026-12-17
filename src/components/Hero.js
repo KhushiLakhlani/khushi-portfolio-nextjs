@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useEffect } from 'react'
+import Image from 'next/image'
 import { gradientText, btnGlow, btnOutline } from './styles'
 import { hero, links } from '@/content/site'
 
@@ -46,12 +47,13 @@ export default function Hero() {
             Hi, I&apos;m <span style={gradientText}>{hero.name}</span>
           </h1>
 
-          <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 'clamp(1.1rem, 2.5vw, 1.5rem)' }}>
-            <span className="sr-only">{hero.typedPrefix} {words.join(', ')}.</span>
+          <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', columnGap: 8, rowGap: 4, fontSize: 'clamp(1.1rem, 2.5vw, 1.5rem)' }}>
+            <span className="sr-only">{hero.typedPrefix} {words.join(', ')} {hero.typedSuffix}.</span>
             <span aria-hidden="true" style={{ color: 'var(--text-secondary)' }}>{hero.typedPrefix} </span>
             <span aria-hidden="true" style={{ color: '#c4b5fd', fontWeight: 600, borderRight: '2px solid #a855f7', paddingRight: 4, animation: 'blink 1s step-end infinite' }}>
               {text}
             </span>
+            <span aria-hidden="true" style={{ color: 'var(--text-secondary)' }}>{hero.typedSuffix}</span>
           </div>
 
           <p style={{ fontSize: 18, lineHeight: 1.7, maxWidth: 540, color: 'var(--text-tertiary)' }}>
@@ -89,7 +91,7 @@ export default function Hero() {
           <div style={{ position: 'relative' }}>
             <div style={{ position: 'absolute', inset: -4, borderRadius: 24, opacity: 0.5, filter: 'blur(20px)', background: 'linear-gradient(135deg, #ec4899, #a855f7)' }} />
             <div style={{ position: 'relative', width: 'clamp(280px, 25vw, 320px)', height: 'clamp(280px, 25vw, 320px)', borderRadius: 24, overflow: 'hidden', border: '1px solid var(--glass-border)' }}>
-              <img src="/profile.jpg" alt="Khushi Lakhlani" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+              <Image src="/profile.jpg" alt="Khushi Lakhlani" fill priority sizes="(max-width: 768px) 280px, 320px" style={{ objectFit: 'cover' }} />
             </div>
           </div>
         </div>
