@@ -9,8 +9,8 @@ import styles from './AvatarEyes.module.css'
 // All distances are pixels at the image's native 1040px width; they scale with
 // the rendered size.
 export const EYES = {
-  // Rest pose, looking at the viewer: how far each iris layer is shifted.
-  rest: { left: { x: -7, y: 0 }, right: { x: 14, y: 0 } },
+  // Rest pose: how far each iris is shifted. 0 is the original drawing.
+  rest: { left: { x: 0, y: 0 }, right: { x: 0, y: 0 } },
   // How far an iris may move from rest towards the cursor. Keep y below x.
   range: { x: 8, y: 5 },
   // Eye centres, measured from the openings in eye-mask.png (centroids).
@@ -26,10 +26,13 @@ export const EYES = {
 
 const W = 1040
 const H = 1512
+// Built from the original avatar by scripts/build-avatar-eyes.mjs, so at rest
+// the avatar is the original drawing: the irises are its own iris pixels, and
+// the base is the original with its own eye white painted in behind them.
 const SRC = {
-  base: '/avatar/face-base.webp',
-  left: '/avatar/iris-left.webp',
-  right: '/avatar/iris-right.webp',
+  base: '/avatar/eyes-base.webp',
+  left: '/avatar/eyes-iris-left.webp',
+  right: '/avatar/eyes-iris-right.webp',
   mask: '/avatar/eye-mask.webp',
 }
 
@@ -133,7 +136,6 @@ export default function AvatarEyes({ alt, sizes }) {
       <div className={styles.irisLayer} style={{ '--eye-mask': `url(${SRC.mask})` }} aria-hidden="true">
         <Image ref={rightRef} src={SRC.right} alt="" {...layer} className={styles.iris} style={{ transform: toTransform(EYES.rest.right) }} />
       </div>
-      <div className={styles.shade} style={{ '--eye-mask': `url(${SRC.mask})` }} aria-hidden="true" />
     </div>
   )
 }

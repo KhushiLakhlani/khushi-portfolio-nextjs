@@ -32,27 +32,6 @@
   mask-repeat: no-repeat;
 }
 
-/* Shading over the eyes so the flat whites and the irises sit under the lids
-   instead of looking pasted on: a shadow under the upper lid, and a warm tint
-   that takes the edge off the white. The stops are % of the image height; the
-   eye openings run from about 36.7% to 41.2%. */
-.shade {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background:
-    linear-gradient(to bottom, transparent 36.3%, color-mix(in srgb, var(--ink) 55%, transparent) 36.7%, transparent 38.9%),
-    linear-gradient(to bottom, transparent 39.6%, color-mix(in srgb, var(--ink) 18%, transparent) 41.3%),
-    color-mix(in srgb, var(--sand) 45%, transparent);
-  mix-blend-mode: multiply;
-  -webkit-mask-image: var(--eye-mask);
-  -webkit-mask-size: 100% 100%;
-  -webkit-mask-repeat: no-repeat;
-  mask-image: var(--eye-mask);
-  mask-size: 100% 100%;
-  mask-repeat: no-repeat;
-}
-
 .iris {
   position: absolute;
   inset: 0;
