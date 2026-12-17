@@ -10,7 +10,7 @@ import styles from './AvatarEyes.module.css'
 // the rendered size.
 export const EYES = {
   // Rest pose, looking at the viewer: how far each iris layer is shifted.
-  rest: { left: { x: -7, y: 0 }, right: { x: 7, y: 0 } },
+  rest: { left: { x: -7, y: 0 }, right: { x: 14, y: 0 } },
   // How far an iris may move from rest towards the cursor. Keep y below x.
   range: { x: 8, y: 5 },
   // Eye centres, measured from the openings in eye-mask.png (centroids).
@@ -133,6 +133,7 @@ export default function AvatarEyes({ alt, sizes }) {
       <div className={styles.irisLayer} style={{ '--eye-mask': `url(${SRC.mask})` }} aria-hidden="true">
         <Image ref={rightRef} src={SRC.right} alt="" {...layer} className={styles.iris} style={{ transform: toTransform(EYES.rest.right) }} />
       </div>
+      <div className={styles.shade} style={{ '--eye-mask': `url(${SRC.mask})` }} aria-hidden="true" />
     </div>
   )
 }
