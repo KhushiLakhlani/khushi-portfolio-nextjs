@@ -20,8 +20,10 @@ export default function Navbar({ current, overlay = false }) {
               <li key={item.name}>
                 <a
                   href={item.href}
-                  download={item.download}
                   aria-current={item.href === current ? 'page' : undefined}
+                  aria-label={item.label}
+                  target={item.external ? '_blank' : undefined}
+                  rel={item.external ? 'noopener noreferrer' : undefined}
                   className={`quiet-link ${styles.link}`}
                 >
                   {item.name}

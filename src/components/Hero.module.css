@@ -54,17 +54,6 @@
 
 /* The buttons are the shared .button and .text-link (globals.css). */
 
-.now {
-  margin-top: var(--space-7);
-  padding-top: var(--space-4);
-  border-top: var(--hairline);
-  max-width: var(--width-text);
-  font-size: var(--text-small);
-  line-height: var(--leading-loose);
-  color: var(--muted);
-}
-.now p { margin: 0; }
-
 /* The avatar sits in the right column with its bottom edge on the fold, so
    the whole figure, laptop included, shows and rests on the hairline. Its
    height leaves room for the nav above. The image, the head-turn sprite and

@@ -17,10 +17,11 @@ function ActionLink({ link }) {
 
 // One featured project per scroll section, the visual alternating sides.
 function Chapter({ chapter, index }) {
-  const headingId = `chapter-${chapter.number}`
+  const headingId = `chapter-${chapter.number}-title`
   return (
     <Reveal
       as="article"
+      id={`chapter-${chapter.number}`}
       className={[styles.chapter, index % 2 === 1 && styles.flip, chapter.stats && styles.withStats].filter(Boolean).join(' ')}
       aria-labelledby={headingId}
     >

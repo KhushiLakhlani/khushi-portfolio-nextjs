@@ -14,7 +14,6 @@ export default function Closing() {
               <a
                 href={link.href}
                 className="text-link"
-                download={link.download}
                 target={link.external ? '_blank' : undefined}
                 rel={link.external ? 'noopener noreferrer' : undefined}
               >

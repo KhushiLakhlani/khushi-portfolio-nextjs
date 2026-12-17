@@ -39,23 +39,19 @@ export const EY = 'Ernst & Young – Parthenon'
 export const links = {
   github: 'https://github.com/KhushiLakhlani',
   linkedin: 'https://linkedin.com/in/khushilakhlani',
-  email: 'lakhlani.k@northeastern.edu',
-  resume: '/resume.pdf',
-  resumeFileName: 'Khushi_Lakhlani_Resume.pdf',
 }
 
 export const meta = {
   siteUrl: 'https://khushi-portfolio-nextjs.vercel.app',
   title: 'Khushi Lakhlani — Product',
-  description: 'Product analyst. I use data to find the product problems worth solving. Open to APM, product analyst, technical PM, and product ops roles.',
+  description: 'Product analyst. I use data to uncover product problems worth solving. Open to APM, product analyst, technical PM, and product ops roles.',
 }
 
 export const hero = {
   headline: 'Hi, I’m Khushi.',
-  subline: 'I use data to find the product problems worth solving.',
-  primaryCta: { label: 'See my work', href: '#work' },
-  secondaryCta: { label: 'Get in touch', href: `mailto:${links.email}` },
-  now: ['Recently: AI evaluation at Linedata', 'Open to product roles'],
+  subline: 'I use data to uncover product problems worth solving.',
+  primaryCta: { label: 'See what I’ve uncovered', href: '#chapter-01' },
+  secondaryCta: { label: 'Connect on LinkedIn', href: links.linkedin, external: true },
   avatar: { alt: 'Illustrated avatar of Khushi' }, // image and frames: src/content/avatarTurn.json
 }
 
@@ -230,8 +226,7 @@ export const nav = [
   { name: 'Work', href: '/work' },
   { name: 'Projects', href: '/projects' },
   { name: 'About', href: '/about' },
-  { name: 'Resume', href: links.resume, download: links.resumeFileName },
-  { name: 'Get in touch', href: `mailto:${links.email}` },
+  { name: 'Connect', href: links.linkedin, external: true, label: 'Connect on LinkedIn (opens in a new tab)' },
 ]
 
 // ---- Homepage below the hero ----
@@ -287,10 +282,8 @@ export const proof = {
 export const closing = {
   heading: 'Get in touch',
   links: [
-    { label: 'Email', href: `mailto:${links.email}` },
     { label: 'LinkedIn', href: links.linkedin, external: true },
     { label: 'GitHub', href: links.github, external: true },
-    { label: 'Resume', href: links.resume, download: links.resumeFileName },
   ],
 }
 
@@ -322,7 +315,7 @@ const job = (company) => experience.find((j) => j.company === company)
 export const aboutPage = {
   title: about.heading,
   opening: [
-    'I’m Khushi, a product analyst. I use data to find the product problems worth solving.',
+    'I’m Khushi, a product analyst. I use data to uncover product problems worth solving.',
     'I’m studying for an MS in Information Systems at Northeastern University in Boston, and most recently worked on AI evaluation as a Product Analyst Co-op at Linedata.',
     about.closing,
   ],

@@ -15,11 +15,9 @@ export default function Hero() {
 
           <div className={styles.actions}>
             <a href={hero.primaryCta.href} className="button">{hero.primaryCta.label}</a>
-            <a href={hero.secondaryCta.href} className="text-link">{hero.secondaryCta.label}</a>
-          </div>
-
-          <div className={styles.now}>
-            {hero.now.map((line) => <p key={line}>{line}</p>)}
+            <a href={hero.secondaryCta.href} className="text-link" target="_blank" rel="noopener noreferrer">
+              {hero.secondaryCta.label}<span className="visually-hidden"> (opens in a new tab)</span>
+            </a>
           </div>
         </div>
 
