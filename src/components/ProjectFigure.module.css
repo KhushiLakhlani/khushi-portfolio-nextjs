@@ -1,0 +1,21 @@
+/* A Hairline figure, drawn in burgundy on the page colour. It answers the
+   pointer gently; with reduced motion it doesn't answer at all. */
+.figure {
+  width: 100%;
+  max-width: 12rem;
+  --hairline-plate: var(--bg);
+  --hairline-hi: var(--accent);
+  --hairline-edge: var(--accent);
+  --hairline-mid: color-mix(in srgb, var(--accent) 60%, var(--bg));
+  --hairline-lo: color-mix(in srgb, var(--accent) 28%, var(--bg));
+  --hairline-stroke: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .figure { pointer-events: none; }
+}
+
+/* Stacked on phones: a smaller figure above the project. */
+@media (max-width: 56rem) {
+  .figure { max-width: 9rem; }
+}

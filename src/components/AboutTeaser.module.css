@@ -1,7 +1,8 @@
 /* Homepage About: the heading, then a few lines that start where the
    Experience entries' text does. */
 .section {
-  padding-block: var(--space-10) var(--space-8);
+  padding-block: var(--space-10) 0;
+  scroll-margin-top: var(--space-6);
 }
 
 .heading {

@@ -44,7 +44,7 @@
 }
 
 
-/* A quiet cue at the foot of the first screen that scrolls to Experience.
+/* A quiet cue at the foot of the first screen that scrolls to About me.
    The arrow dips 2px on hover; nothing moves with reduced motion. */
 .cue {
   position: absolute;

@@ -51,7 +51,7 @@ export const meta = {
 export const hero = {
   headline: 'Hi, I’m Khushi',
   subline: 'I use data to uncover product problems worth solving.',
-  scrollCue: { label: 'Experience', href: '#experience' },
+  scrollCue: { label: 'About me', href: '#about' },
   avatar: { alt: 'Illustrated avatar of Khushi' }, // image and frames: src/content/avatarTurn.json
 }
 
@@ -223,45 +223,6 @@ export const nav = [
 
 // ---- Homepage below the hero ----
 
-const project = (title) => projects.find((p) => p.title === title)
-
-// Featured projects. Problem / What I did / Result are built only from facts
-// above. illustration names the Hairline figure planned for the empty slot.
-export const chapters = [
-  { number: '01', name: 'AuditLens', title: 'ML-powered fraud detection', illustration: 'sieve',
-    rows: [
-      { label: 'Problem', text: 'In 20 years of SEC filings from 500 S&P 500 companies, fraud is rare: 0.8% of filings.' },
-      { label: 'What I did', text: 'Built 13 forensic features (Beneish M-Score), an XGBoost + SMOTE model, and a dashboard that ranks each company’s risk.' },
-      { label: 'Result', text: 'Every confirmed SEC enforcement case landed in the model’s top 20 most suspicious filings.' },
-    ],
-    links: [
-      { label: 'Try the live demo', href: project('AuditLens').demo, external: true },
-      { label: 'Code', href: project('AuditLens').github, external: true },
-    ] },
-  { number: '02', name: 'ClauseIQ', title: 'Legal contract NLP analytics', illustration: 'drawer',
-    rows: [
-      { label: 'Problem', text: '13,823 clauses in 510 contracts need sorting into legal categories.' },
-      { label: 'What I did', text: 'Built a 7-category classifier that shows the words behind each decision (LIME), plus topic clustering.' },
-      { label: 'Result', text: '90.5% accuracy and 0.86 macro F1, with every prediction explained word by word.' },
-    ],
-    links: [
-      { label: 'Try the live demo', href: project('ClauseIQ').demo, external: true },
-      { label: 'Code', href: project('ClauseIQ').github, external: true },
-    ] },
-  { number: '03', name: 'HeatSink', title: 'Ocean heat screening for data centers', illustration: 'terrain',
-    rows: [
-      { label: 'Problem', text: 'Under new Massachusetts guidance, towns must review data center proposals, including where a seawater-cooled AI data center’s waste heat would harm the ocean.' },
-      { label: 'What I did', text: 'With one teammate, I built a hackathon screening tool for planners, state reviewers and fishers, using fishing-fleet temperature data and a plume model.' },
-      { label: 'Result', text: 'A plain-English verdict per site: habitat newly pushed past lobster and winter flounder limits, and the largest plant size that stays low-impact.' },
-    ],
-    links: [
-      { label: 'Try the live demo', href: project('HeatSink').demo, external: true },
-      { label: 'Code', href: project('HeatSink').github, external: true },
-    ] },
-]
-
-export const moreWork = { label: 'Explore all projects', href: '/projects' }
-
 // Homepage experience: one line per role (the summaries on /work), then a link
 // to the full list.
 export const homeExperience = {
@@ -286,18 +247,20 @@ export const closing = {
 // ---- Inner pages (Step C) ----
 
 // /projects: one list. Linedata is work experience, so it lives on /work.
-export const projectList = [
-  ...['AuditLens', 'ClauseIQ', 'HeatSink', 'PitWall AI', 'Predictive Maintenance'].map((title) => {
-    const p = projects.find((x) => x.title === title)
-    return {
-      title: p.title, description: p.description, points: p.points, tech: p.tech,
-      links: [
-        ...(p.demo ? [{ label: 'Live demo', href: p.demo, external: true }] : []),
-        { label: 'Code', href: p.github, external: true },
-      ],
-    }
-  }),
-]
+// figure names the Hairline figure drawn beside each project (none: no figure).
+const PROJECT_FIGURES = { AuditLens: 'sieve', ClauseIQ: 'drawer', HeatSink: 'terrain', 'PitWall AI': 'query', 'Predictive Maintenance': 'plot' }
+
+export const projectList = ['AuditLens', 'ClauseIQ', 'HeatSink', 'PitWall AI', 'Predictive Maintenance'].map((title) => {
+  const p = projects.find((x) => x.title === title)
+  return {
+    title: p.title, description: p.description, points: p.points, tech: p.tech,
+    figure: PROJECT_FIGURES[title],
+    links: [
+      ...(p.demo ? [{ label: 'Live demo', href: p.demo, external: true }] : []),
+      { label: 'Code', href: p.github, external: true },
+    ],
+  }
+})
 
 // /about. Drafted only from facts elsewhere in this file; every gap in the story
 // is an [ADD: ...] placeholder, which production builds leave out.
