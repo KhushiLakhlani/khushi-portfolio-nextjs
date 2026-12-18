@@ -70,6 +70,14 @@
   color: var(--muted);
 }
 
+/* A role's tools: small and muted, like the dates and location. */
+.toolsLine {
+  margin: var(--space-5) 0 0;
+  font-size: var(--text-small);
+  line-height: var(--leading-loose);
+  color: var(--muted);
+}
+
 .body {
   min-width: 0;
   max-width: var(--measure);

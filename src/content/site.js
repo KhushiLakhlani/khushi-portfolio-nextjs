@@ -7,7 +7,7 @@
 /**
  * @typedef {{ label: string, href: string }} Link
  * @typedef {{ company: string, role: string, period: string, location: string,
- *   summary?: string, highlights?: number[], readMore?: string,
+ *   summary?: string, highlights?: number[], tools?: string[],
  *   logo?: { src: string, width: number, height: number, size?: 'seal' },
  *   description: string[] }} Job
  * @typedef {{ role: string, org: string, period: string }} LeadershipRole
@@ -27,13 +27,6 @@ export const isDraft = (text) => typeof text === 'string' && text.includes('[ADD
 
 /** Drops draft strings in production; keeps everything elsewhere. */
 export const published = (items) => (isProduction ? items.filter((t) => !isDraft(t)) : items)
-
-// Linedata case study (/work/linedata). Flip to true once my manager approves
-// content/linedata.md. While false, the page and its "Read more" link are left out
-// of production builds but still appear on Vercel preview deployments, so the
-// preview can be sent for approval. The homepage Experience entry shows either way.
-export const LINEDATA_APPROVED = false
-export const showLinedataCaseStudy = LINEDATA_APPROVED || !isProduction
 
 export const EY = 'Ernst & Young – Parthenon'
 
@@ -57,7 +50,6 @@ export const hero = {
 
 export const about = {
   heading: 'The why behind the work',
-  closing: 'I’m looking for product roles where I start with the data, get close to users, and turn what I find into clear decisions about what to build next, in any industry.',
   roleTags: ['Associate / APM', 'Product Analyst', 'Technical PM', 'Product Ops'],
 }
 
@@ -73,7 +65,7 @@ export const experience = [
     logo: { src: '/logos/linedata.svg', width: 647, height: 165 },
     summary: 'Evaluation, issue analysis and reporting for an AI portfolio assistant.',
     highlights: [0, 1, 2],
-    readMore: showLinedataCaseStudy ? '/work/linedata' : undefined,
+    tools: ['Productboard', 'Jira', 'Python', 'Claude Code', 'LLM evaluation', 'Power BI', 'Excel', 'PowerPoint'],
     description: [
       'Built the evaluation framework for an AI portfolio assistant, covering accuracy, grounding, hallucinations, entitlements, and write safety across 47+ real use cases, and cut retest time per build roughly in half.',
       'Traced 26 issues to recurring failure patterns such as invented capabilities and mixed-up versions, which drove a blocking knowledge-base fix and new high-priority engineering work.',
@@ -84,27 +76,25 @@ export const experience = [
     logo: { src: '/neu-logo.png', width: 750, height: 750, size: 'seal' },
     summary: 'Supporting teaching and students in the Information Systems program.',
     highlights: [1],
-    description: ['Supporting teaching and students in the Information Systems program.', '[ADD: one or two things you did or achieved as an Instructional Assistant]'] },
+    description: ['Supporting teaching and students in the Information Systems program.', 'Provided campus-wide technical troubleshooting support for faculty and staff, resolving system and classroom technology issues to ensure smooth lecture delivery.'] },
   { company: EY, short: 'EY', role: 'Data Analyst Intern', period: 'Jan 2025 — Apr 2025', location: 'Mumbai, India',
     logo: { src: '/logos/ey.svg', width: 392, height: 402 },
     summary: 'Data analysis and forecasting on 44K+ manufacturing time-series records.',
-    highlights: [0, 1, 3],
+    highlights: [0, 1, 2],
     description: [
       'Automated analysis of 44K+ manufacturing time-series records, saving the team 10+ hours of manual work every week',
       'Cut data quality issues by 35% with automated validation checks, so analysis started from data the team could trust',
       'Rebuilt data processing as reusable Pandas/NumPy pipelines, improving process efficiency by 18%',
-      'Improved forecast accuracy by 28% with statistical forecasting models, giving [ADD: who relied on these forecasts?] a more reliable basis for [ADD: which decision?]',
     ] },
   { company: 'Intel Corporation', role: 'Technical Sales Specialist Intern', period: 'Jul 2022 — Sep 2023', location: 'Swindon, UK',
     logo: { src: '/logos/intel.svg', width: 388, height: 151 },
     summary: 'Technical sales for cloud desktops (VDI), and automation for 4 UK regional teams.',
-    highlights: [0, 1, 2],
+    highlights: [0, 1, 2, 3],
     description: [
-      'Supported the full sales cycle for a $3.2M deployment of 1,200+ cloud desktops (VDI)',
-      'Led an automation initiative that generated $2M in incremental impact',
-      'Rolled the automation program out to 4 UK regional teams, cutting their manual workload by 70%',
-      'Turned Intel vPro technology into demos for partner sales teams, helping them [ADD: what did the demos help partners do?]',
-      'Participated in Intel One Volunteering: raised funds for cancer awareness and led STEM sessions',
+      'Embedded within the EMEA analytics and partner data team, supporting data-driven sales strategy.',
+      '$3.2M in business value generated by analyzing partner engagement data and delivering competitive research that shaped quarterly go-to-market strategy across EMEA.',
+      '$2M in new opportunities identified by synthesizing customer data from Salesforce and e-commerce platforms (Python, SQL) and applying segmentation analysis to surface growth patterns.',
+      '50+ cross-functional team members trained through custom materials and presentations, translating complex data into actionable business insights.',
     ] },
 ]
 
@@ -137,10 +127,6 @@ export const projects = [
     points: ['Full RAG pipeline using LangChain, ChromaDB, and Llama 3.3 70B (via Groq) over 10,289 embedded chunks from 10,500+ race results', 'Driver stats dashboard, head-to-head comparisons, and all-time leaderboard', 'FastAPI backend and React frontend for real-time answers'],
     tech: ['React', 'FastAPI', 'LangChain', 'ChromaDB', 'Llama 3.3 (Groq)', 'RAG'],
     github: 'https://github.com/KhushiLakhlani/pitwall-ai' },
-  { title: 'Predictive Maintenance', description: 'Predicts aircraft engine failures from NASA’s C-MAPSS dataset with machine learning.',
-    points: ['ML algorithms (Linear Regression, Random Forest, SVR) achieving 83.5% accuracy', 'Degradation pattern analysis across 21 sensor measurements from 100 engines', 'Demonstrated potential 27% reduction in unscheduled maintenance costs'],
-    tech: ['Python', 'Scikit-learn', 'Pandas', 'NumPy', 'Machine Learning'],
-    github: 'https://github.com/KhushiLakhlani/MachineLearning_PredictiveMaintenance' },
 ]
 
 export const howIWork = {
@@ -233,9 +219,9 @@ export const closing = {
 
 // /projects: one list. Linedata is work experience, so it lives on /work.
 // figure names the Hairline figure drawn beside each project (none: no figure).
-const PROJECT_FIGURES = { AuditLens: 'sieve', ClauseIQ: 'drawer', HeatSink: 'terrain', 'PitWall AI': 'query', 'Predictive Maintenance': 'plot' }
+const PROJECT_FIGURES = { AuditLens: 'sieve', ClauseIQ: 'drawer', HeatSink: 'terrain', 'PitWall AI': 'query' }
 
-export const projectList = ['AuditLens', 'ClauseIQ', 'HeatSink', 'PitWall AI', 'Predictive Maintenance'].map((title) => {
+export const projectList = ['AuditLens', 'ClauseIQ', 'HeatSink', 'PitWall AI'].map((title) => {
   const p = projects.find((x) => x.title === title)
   return {
     title: p.title, description: p.description, points: p.points, tech: p.tech,
@@ -254,9 +240,8 @@ const job = (company) => experience.find((j) => j.company === company)
 export const aboutPage = {
   title: about.heading,
   opening: [
-    'I’m Khushi, a product analyst.',
-    'I’m studying for an MS in Information Systems at Northeastern in Boston. Most recently, I was a Product Analyst Co-op at Linedata, working on AI evaluation.',
-    about.closing,
+    'I’m Khushi, currently pursuing my Master’s in Information Systems at Northeastern University in Boston. Most recently, I was a Product Analyst Co-op at Linedata, working with the Asset Management product team with a focus on its AI initiatives.',
+    'As I start my career in product, I’m looking for roles in finance and technology where I can start with the data, get close to users, and turn what I find into clear decisions about what to build next.',
   ],
   journey: [
     { place: 'Coventry University', detail: 'BSc Computer Science · Coventry, UK', period: 'Jan 2021 – Jul 2024',

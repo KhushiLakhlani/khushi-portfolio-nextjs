@@ -9,7 +9,7 @@ import styles from '@/components/Page.module.css'
 
 export const metadata = {
   title: 'Projects — Khushi Lakhlani',
-  description: 'AuditLens, ClauseIQ, HeatSink, PitWall AI and Predictive Maintenance.',
+  description: 'AuditLens, ClauseIQ, HeatSink and PitWall AI.',
 }
 
 export default function ProjectsPage() {

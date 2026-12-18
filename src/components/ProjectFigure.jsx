@@ -1,8 +1,8 @@
-import { Drawer, Plot, Query, Sieve, Terrain } from '@lucasmarkes/hairline/react'
+import { Drawer, Query, Sieve, Terrain } from '@lucasmarkes/hairline/react'
 import styles from './ProjectFigure.module.css'
 
 // Hairline figures (@lucasmarkes/hairline) by the name a project gives.
-const FIGURES = { sieve: Sieve, drawer: Drawer, terrain: Terrain, query: Query, plot: Plot }
+const FIGURES = { sieve: Sieve, drawer: Drawer, terrain: Terrain, query: Query }
 
 /** A small decorative line figure in burgundy; hidden from screen readers. */
 export default function ProjectFigure({ name }) {

@@ -85,14 +85,14 @@ export default function AboutPage() {
           <ul className={styles.list}>
             {education.map((school) => (
               <li key={school.name} className={styles.entry}>
-                <p className={styles.meta}>{school.period}<br />{school.location}</p>
-                <div className={`${styles.body} ${own.school}`}>
+                <div>
+                  <p className={styles.meta}>{school.period}<br />{school.location}</p>
                   <Image src={school.logo} alt="" width={48} height={48} className={own.logo} />
-                  <div>
-                    <h3 className={styles.entryTitle}>{school.name}</h3>
-                    <p className={styles.entrySub}>{school.degree}</p>
-                    {school.gpa && <p className={styles.meta}>GPA {school.gpa}</p>}
-                  </div>
+                </div>
+                <div className={styles.body}>
+                  <h3 className={styles.entryTitle}>{school.name}</h3>
+                  <p className={styles.entrySub}>{school.degree}</p>
+                  {school.gpa && <p className={styles.meta}>GPA {school.gpa}</p>}
                 </div>
               </li>
             ))}

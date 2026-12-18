@@ -10,7 +10,7 @@ export default function AboutTeaser() {
     <Reveal as="section" id="about" className={`page-width ${styles.section}`} aria-labelledby="about-heading">
       <h2 id="about-heading" className={styles.heading} data-reveal>{heading}</h2>
       <div className={styles.body}>
-        <p className={styles.lede} data-reveal>{opening.join(' ')}</p>
+        {opening.map((t) => <p key={t} className={styles.lede} data-reveal>{t}</p>)}
         <p className={styles.text} data-reveal>{more.join(' ')}</p>
         <p className={styles.more} data-reveal>
           <Link href={link.href} className="text-link">{link.label}</Link>

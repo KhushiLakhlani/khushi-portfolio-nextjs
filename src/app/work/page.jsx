@@ -1,7 +1,6 @@
 import Navbar from '@/components/Navbar'
 import Closing from '@/components/Closing'
 import CompanyLogo from '@/components/CompanyLogo'
-import LinkList from '@/components/LinkList'
 import Reveal from '@/components/Reveal'
 import { experience, published, isDraft } from '@/content/site'
 import styles from '@/components/Page.module.css'
@@ -40,7 +39,7 @@ export default function WorkPage() {
                       ))}
                     </ul>
                   )}
-                  {job.readMore && <LinkList links={[{ label: 'Read the full story', href: job.readMore }]} />}
+                  {job.tools && <p className={styles.toolsLine}>Tools: {job.tools.join(' · ')}</p>}
                 </div>
               </Reveal>
             )

@@ -28,6 +28,8 @@
   color: var(--ink);
 }
 
+.lede + .lede { margin-top: var(--space-4); }
+
 .text {
   margin: var(--space-5) 0 0;
   font-size: var(--text-body);
