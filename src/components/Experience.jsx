@@ -14,12 +14,12 @@ export default function Experience() {
         {roles.map((job) => (
           <li key={job.company} className={styles.role} data-reveal>
             <div>
-              <CompanyLogo logo={job.logo} name={job.company} />
+              <CompanyLogo logo={job.logo} name={job.short ?? job.company} />
               <p className={styles.period}>{job.period}</p>
             </div>
             <div className={styles.body}>
               <h3 className={styles.title}>
-                {job.role}<span className={styles.company}>{job.company}</span>
+                {job.role}<span className={styles.company}>{job.short ?? job.company}</span>
               </h3>
               <p className={styles.line}>{job.summary}</p>
             </div>

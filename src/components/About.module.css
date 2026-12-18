@@ -25,6 +25,13 @@
   color: var(--muted);
 }
 
+.tools {
+  margin: var(--space-7) 0 0;
+  font-size: var(--text-small);
+  line-height: var(--leading-loose);
+  color: var(--muted);
+}
+
 .school {
   display: flex;
   align-items: flex-start;

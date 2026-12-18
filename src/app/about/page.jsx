@@ -70,23 +70,15 @@ export default function AboutPage() {
           </p>
           <ul className={styles.list}>
             {howIWork.pillars.map((pillar) => (
-              <li key={pillar.title} className={styles.entry}>
+              <li key={pillar.title} className={`${styles.entry} ${styles.compact}`}>
                 <h3 className={`${styles.meta} ${own.pillar}`}>{pillar.title}</h3>
-                <div className={styles.body}>
-                  <p className={own.line}>{pillar.line}</p>
-                  <ul className={styles.points}>
-                    {published(pillar.evidence).map((e) => (
-                      <li key={e} className={isDraft(e) ? styles.draft : undefined}>{e}</li>
-                    ))}
-                  </ul>
-                </div>
+                <p className={`${styles.body} ${own.line}`}>{pillar.text}</p>
               </li>
             ))}
           </ul>
-          <div className={styles.offset}>
-            <h3 className={own.minorHeading}>Tools</h3>
-            <Tags items={howIWork.tools} />
-          </div>
+          <p className={`${styles.offset} ${own.tools}`}>
+            <span className={own.pillar}>Tools:</span> {howIWork.tools.join(', ')}
+          </p>
         </Section>
 
         <Section id="education" title="Education">

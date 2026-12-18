@@ -85,7 +85,7 @@ export const experience = [
     summary: 'Supporting teaching and students in the Information Systems program.',
     highlights: [1],
     description: ['Supporting teaching and students in the Information Systems program.', '[ADD: one or two things you did or achieved as an Instructional Assistant]'] },
-  { company: EY, role: 'Data Analyst Intern', period: 'Jan 2025 — Apr 2025', location: 'Mumbai, India',
+  { company: EY, short: 'EY', role: 'Data Analyst Intern', period: 'Jan 2025 — Apr 2025', location: 'Mumbai, India',
     logo: { src: '/logos/ey.svg', width: 392, height: 402 },
     summary: 'Data analysis and forecasting on 44K+ manufacturing time-series records.',
     highlights: [0, 1, 3],
@@ -145,29 +145,14 @@ export const projects = [
 
 export const howIWork = {
   heading: 'Data → user → decision',
-  intro: 'Every project starts the same way: find the data, understand who has the problem, and get to a decision someone can act on.',
+  intro: 'I start with the data, find who has the problem, and get to a decision someone can act on.',
   pillars: [
-    { title: 'Discovery & user research', line: 'Start from who has the problem and what they need to decide.',
-      evidence: [
-        'HeatSink: identified that towns would need a fast, transparent way to screen data center proposals, and designed for planners, state reviewers, and fishers',
-        '[ADD: an example of talking to users or stakeholders: interviews, feedback sessions, or usability tests]',
-      ] },
-    { title: 'Metrics & experimentation', line: 'Pick the metric that matches the decision, not the easiest one to report.',
-      evidence: [
-        'AuditLens: evaluated models on PR-AUC and top-20 hit rate for a dataset with a 0.8% fraud rate',
-        '[ADD: an A/B test or experiment you designed or analyzed]',
-      ] },
-    { title: 'Data & technical depth', line: 'Comfortable going to the source myself: SQL, Python, and BI.',
-      evidence: [
-        `Built the Python pipelines and validation checks behind 44K+ records at ${EY}`,
-        'Dashboards and analysis in Tableau, Power BI, and Excel',
-      ] },
-    { title: 'AI / LLM products', line: 'Hands-on with how AI products are built, evaluated, and explained.',
-      evidence: [
-        'Built a RAG assistant (PitWall AI), an explainable NLP classifier (ClauseIQ, with LIME), and an ML risk-ranking tool (AuditLens)',
-      ] },
+    { title: 'Start with the user.', text: 'I find who has the problem and what they need to decide. At Linedata, I validated answers with domain experts and turned senior stakeholder feedback into ranked priorities.' },
+    { title: 'Measure what matters.', text: 'I pick the metric that fits the decision, not the easiest one to report. For AuditLens, where fraud appears in 0.8% of filings, I judged models on PR-AUC and top-20 hit rate so rare cases weren’t hidden.' },
+    { title: 'Go to the source.', text: 'I’m comfortable in SQL, Python, and BI. At EY, I built the pipelines and validation checks behind 44K+ records.' },
+    { title: 'Test AI like a product.', text: 'I evaluate how AI behaves, not just what it outputs. At Linedata, I tested an AI portfolio assistant across 47+ real use cases. I’ve also built RAG, NLP, and ML tools of my own.' },
   ],
-  tools: ['SQL', 'Python', 'Pandas', 'Tableau', 'Power BI', 'Excel', 'Jira', 'Git', 'scikit-learn', 'LangChain', 'React', 'FastAPI'],
+  tools: ['SQL', 'Python', 'Tableau', 'Power BI', 'Excel', 'Jira', 'Git', 'LangChain'],
 }
 
 export const certifications = [
@@ -285,7 +270,7 @@ export const aboutPage = {
         'I supported a $3.2M deployment of 1,200+ cloud desktops (VDI), and led an automation project that generated $2M in incremental impact and cut manual work by 70% across 4 teams.',
         'At Intel, I worked with go-to-market teams across EMEA, turning partner and sales data into decisions. That’s where I learned what I enjoy most: working across teams to solve a shared problem.',
       ] },
-    { place: `${EY}, Mumbai`, detail: job(EY).role, period: job(EY).period,
+    { place: 'EY, Mumbai', detail: job(EY).role, period: job(EY).period,
       paragraphs: [
         'I built Python pipelines that saved 10+ hours of weekly manual analysis, reduced data quality issues by 35%, and improved forecast accuracy by 28%.',
         'To me, data and product go hand in hand. Data shows how a product is really used: what’s working, what isn’t, and whether it’s succeeding. Good product decisions, from setting success metrics to choosing what to build next, start there.',
