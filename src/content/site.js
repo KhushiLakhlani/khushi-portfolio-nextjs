@@ -41,14 +41,25 @@ export const meta = {
   description: 'Product analyst. I use data to uncover product problems worth solving. Open to associate PM / APM, product analyst, AI product manager, technical PM, and forward deployed PM roles.',
 }
 
+// The share image (src/app/opengraph-image.png, twitter-image.png). The home page
+// gets it from those files; inner pages name it, since their own openGraph
+// block would otherwise drop it.
+const shareImage = {
+  width: 1200,
+  height: 630,
+  alt: 'Khushi Lakhlani: I use data to uncover product problems worth solving. Illustrated avatar of Khushi at a laptop.',
+}
+
 /** Page metadata with its own canonical and OpenGraph URL (relative to siteUrl). */
 export function pageMeta(path, title, description) {
   return {
     title,
     description,
     alternates: { canonical: path },
-    openGraph: { title, description, url: path, siteName: 'Khushi Lakhlani', type: 'website' },
-    twitter: { card: 'summary', title, description },
+    openGraph: { title, description, url: path, siteName: 'Khushi Lakhlani', type: 'website',
+      images: [{ url: '/opengraph-image.png', ...shareImage }] },
+    twitter: { card: 'summary_large_image', title, description,
+      images: [{ url: '/twitter-image.png', ...shareImage }] },
   }
 }
 
