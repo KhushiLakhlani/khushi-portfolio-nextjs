@@ -5,8 +5,7 @@ import { isDraft, proof } from '@/content/site'
 import Reveal from './Reveal'
 import styles from './Proof.module.css'
 
-// Michael's recommendation on deep burgundy, the full text behind a toggle,
-// then the companies line back on the page colour.
+// Michael's recommendation on deep burgundy, the full text behind a toggle.
 export default function Proof() {
   const t = proof.testimonial
   const [open, setOpen] = useState(false)
@@ -43,7 +42,6 @@ export default function Proof() {
           <p id={fullId} hidden={!open} className={styles.full}>{t.text}</p>
         </Reveal>
       </section>
-      <p className={`page-width ${styles.companies}`}>{proof.companies}</p>
     </>
   )
 }

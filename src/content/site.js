@@ -244,7 +244,7 @@ export const chapters = [
       { label: 'Try the live demo', href: project('ClauseIQ').demo, external: true },
       { label: 'Code', href: project('ClauseIQ').github, external: true },
     ] },
-  { number: '03', name: 'HeatSink', title: 'Ocean heat screening for data centers', illustration: 'thermometer',
+  { number: '03', name: 'HeatSink', title: 'Ocean heat screening for data centers', illustration: 'to choose: terrain, plot or loupe',
     rows: [
       { label: 'Problem', text: 'New Massachusetts guidance means towns must evaluate data center proposals, including where a seawater-cooled AI data center’s waste heat would harm the ocean.' },
       { label: 'What I did', text: 'Co-created a hackathon screening tool with one teammate for planners, state reviewers and fishers, built on fishing-fleet temperature data and a plume model.' },
@@ -258,25 +258,17 @@ export const chapters = [
 
 export const moreWork = { label: 'Explore all projects', href: '/projects' }
 
-// Homepage experience: one line per role (the summaries on /work), Linedata's
-// numbers beside it, then a link to the full list.
+// Homepage experience: one line per role (the summaries on /work), then a link
+// to the full list.
 export const homeExperience = {
   heading: 'Experience',
   roles: ['Linedata', EY, 'Intel Corporation'].map((company) => experience.find((j) => j.company === company)),
-  stats: {
-    Linedata: [
-      { figure: '47+', label: 'use cases tested' },
-      { figure: '26', label: 'issues traced to root cause' },
-      { figure: '~50%', label: 'less retest time' },
-    ],
-  },
   link: { label: 'All work experience', href: '/work' },
 }
 
-// Proof: Michael's recommendation on deep burgundy, then the companies line.
+// Proof: Michael's recommendation on deep burgundy.
 export const proof = {
   testimonial: allTestimonials.find((t) => t.name === 'Michael Beattie'),
-  companies: 'Linedata, EY, Intel',
 }
 
 export const closing = {
@@ -324,22 +316,22 @@ export const aboutPage = {
       paragraphs: [
         'I studied computer science and graduated with First Class Honours.',
         'Alongside my degree I served as Vice President of the Women in Engineering Society, building partnerships between academia and industry to make technology careers more accessible.',
-        '[ADD: what drew you to computer science?]',
+        'I studied computer science because I liked using logic to build things people could actually use. Over time, I realized the part I enjoyed most wasn’t just building. It was figuring out what to build, and why.',
       ] },
     { place: 'Intel, EMEA', detail: `${job('Intel Corporation').role} · ${job('Intel Corporation').location}`, period: job('Intel Corporation').period,
       paragraphs: [
         'I supported the deployment of 1,200+ VDI cloud instances ($3.2M value) and led an automation initiative that generated $2M in incremental impact while reducing manual workload by 70% across 4 teams.',
-        '[ADD: what did Intel teach you that pointed you toward data and product?]',
+        'At Intel, I worked with go-to-market teams across EMEA, turning partner and sales data into decisions. That’s where I learned what I enjoy most: working across teams to solve a shared problem.',
       ] },
     { place: `${EY}, Mumbai`, detail: job(EY).role, period: job(EY).period,
       paragraphs: [
         'I built Python pipelines that saved 10+ hours of weekly manual analysis, reduced data quality issues by 35%, and improved forecast accuracy by 28%.',
-        '[ADD: why did you move from data analysis toward product?]',
+        'To me, data and product go hand in hand. Data shows how a product is really used: what’s working, what isn’t, and whether it’s succeeding. Good product decisions, from setting success metrics to choosing what to build next, start there.',
       ] },
     { place: 'Northeastern University', detail: 'MS Information Systems · Boston, MA', period: 'Sep 2025 – December 2027',
       paragraphs: [
         'I moved to Boston for an MS in Information Systems, where I hold a 3.8 GPA and have worked as an Instructional Assistant.',
-        '[ADD: what drew you to product?]',
+        'I’ve always enjoyed working where business problems meet technology. When I found the Product Analyst role, it didn’t feel like a change. It felt like a name for what I’d been doing all along.',
       ] },
     { place: 'Linedata', detail: `${job('Linedata').role} · ${job('Linedata').location}`, period: job('Linedata').period,
       paragraphs: [job('Linedata').description[0], job('Linedata').description[2]] },
@@ -348,12 +340,12 @@ export const aboutPage = {
     paragraphs: [
       'I’ve always been curious about the why behind the technology: not just how it works, but how it helps organizations make strategic decisions that drive real impact.',
       'The projects I build on my own are AI and data products: a RAG assistant for Formula 1 data, an explainable contract classifier, fraud detection on SEC filings, and a screening tool for ocean heat.',
-      '[ADD: which product areas interest you most, and why?]',
+      'I’m drawn to technology and finance, where products have to earn people’s trust. I want to be part of something meaningful, from discovering what customers truly need to building the right product for them. Lately, I’ve been learning how the best teams decide what’s worth building before they build it.',
     ],
     roles: about.roleTags,
     outside: [
       'At Intel I took part in Intel One Volunteering, raising funds for cancer awareness and leading STEM sessions.',
-      '[ADD: a little about your life outside work]',
+      'Outside work, I volunteer with community initiatives that make a positive difference. I’m also a big dog lover, and I’m hoping to volunteer at a local dog shelter.',
     ],
   },
   testimonials: testimonials.filter((t) => t.name !== 'Michael Beattie'),

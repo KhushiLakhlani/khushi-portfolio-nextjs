@@ -1,3 +1,4 @@
+import { Drawer, Sieve } from '@lucasmarkes/hairline/react'
 import { chapters, isProduction, moreWork } from '@/content/site'
 import Reveal from './Reveal'
 import styles from './Chapters.module.css'
@@ -15,9 +16,13 @@ function ActionLink({ link }) {
   )
 }
 
+// Hairline figures by the name each chapter gives (@lucasmarkes/hairline).
+const FIGURES = { sieve: Sieve, drawer: Drawer }
+
 // One featured project per scroll section, the visual alternating sides.
 function Chapter({ chapter, index }) {
   const headingId = `chapter-${chapter.number}-title`
+  const Figure = FIGURES[chapter.illustration]
   return (
     <Reveal
       as="article"
@@ -47,12 +52,17 @@ function Chapter({ chapter, index }) {
         )}
       </div>
 
-      {/* Illustration slot: a Hairline figure goes here later. The label shows on
-          previews only. */}
-      <div className={styles.visual} aria-hidden="true" data-reveal>
-        {!isProduction && <span className={styles.slotLabel}>[ADD illustration: {chapter.illustration}]</span>}
-      </div>
-
+      {/* The project's Hairline figure, or an empty slot until one is chosen (its
+          label shows on previews only). Decorative, so hidden from screen readers. */}
+      {Figure ? (
+        <div className={styles.figure} aria-hidden="true" data-reveal>
+          <Figure theme="light" intensity={0.35} />
+        </div>
+      ) : (
+        <div className={styles.visual} aria-hidden="true" data-reveal>
+          {!isProduction && <span className={styles.slotLabel}>[ADD illustration: {chapter.illustration}]</span>}
+        </div>
+      )}
     </Reveal>
   )
 }

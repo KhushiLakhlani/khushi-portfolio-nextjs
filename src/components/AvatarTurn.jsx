@@ -9,9 +9,11 @@ import styles from './AvatarTurn.module.css'
 // Higher is snappier, lower glides longer.
 export const EASE = 0.12
 
-// Touch screens (no cursor): an idle glance every IDLE_MIN–IDLE_MAX ms, held
-// for IDLE_HOLD ms; a tap holds the look for TAP_HOLD ms.
-const IDLE_FIRST = 2000
+// A welcome glance WELCOME ms after the page starts loading, or as soon as every
+// frame is decoded if that is later. On touch screens (no cursor) an idle glance
+// then follows every IDLE_MIN–IDLE_MAX ms. Each glance holds for IDLE_HOLD ms; a
+// tap holds the look for TAP_HOLD ms.
+const WELCOME = 1500
 const IDLE_MIN = 8000
 const IDLE_MAX = 12000
 const IDLE_HOLD = 1200
@@ -39,22 +41,26 @@ export default function AvatarTurn({ alt, sizes }) {
   const [ready, setReady] = useState(false)
   const [touch, setTouch] = useState(false)
 
-  // Load the sheets only after the page has loaded, so they never hold up the
-  // headline, the fonts or the still. Reduced motion keeps the still only.
+  // Fetch the sheets right after first paint, at high priority, so the headline
+  // and the still are never held up; ready only once every frame is decoded, so
+  // no glance can stall or jump. Reduced motion keeps the still only.
   useEffect(() => {
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
     const net = navigator.connection
     if (net && (net.saveData || /(^|-)2g$/.test(net.effectiveType ?? ''))) return
 
     let cancelled = false
+    const kept = [] // held so the decoded frames stay in memory
     const load = () => {
       const sheets = Object.values(SIDES).filter(Boolean).map((side) => side.sheet)
-      Promise.all(sheets.map((src) => new Promise((resolve, reject) => {
+      Promise.all(sheets.map((src) => {
         const img = new window.Image()
-        img.onload = resolve
-        img.onerror = reject
+        img.fetchPriority = 'high'
+        img.decoding = 'async'
         img.src = src
-      })))
+        kept.push(img)
+        return img.decode()
+      }))
         .then(() => {
           if (cancelled) return
           setTouch(matchMedia('(hover: none), (pointer: coarse)').matches)
@@ -62,11 +68,11 @@ export default function AvatarTurn({ alt, sizes }) {
         })
         .catch(() => {}) // the still stays
     }
-    if (document.readyState === 'complete') load()
-    else window.addEventListener('load', load, { once: true })
+    // Effects run after hydration; one more frame puts the fetch after first paint.
+    const raf = requestAnimationFrame(() => setTimeout(load, 0))
     return () => {
       cancelled = true
-      window.removeEventListener('load', load)
+      cancelAnimationFrame(raf)
     }
   }, [])
 
@@ -112,11 +118,28 @@ export default function AvatarTurn({ alt, sizes }) {
     // A side with no frames yet holds the centre.
     const clampSide = (p) => (p < 0 ? (SIDES.left ? Math.max(-1, p) : 0) : (SIDES.right ? Math.min(1, p) : 0))
     const home = () => aim(0)
+    const turnable = [SIDES.left && -1, SIDES.right && 1].filter(Boolean)
+    const pickSide = () => turnable[Math.floor(Math.random() * turnable.length)]
+    // Wait until WELCOME ms after the page started loading; frames are decoded already.
+    const welcomeDelay = Math.max(0, WELCOME - performance.now())
 
     if (!touch) {
+      // A welcome glance only while the mouse hasn't moved; the first move hands
+      // over to cursor tracking.
+      let welcomeTimer = 0
+      let backTimer = 0
+      let moved = false
+      if (turnable.length) {
+        welcomeTimer = setTimeout(() => {
+          if (moved || document.hidden) return
+          aim(pickSide())
+          backTimer = setTimeout(() => { if (!moved) home() }, IDLE_HOLD)
+        }, welcomeDelay)
+      }
       // Left of the avatar's centre: fully turned at the window's left edge.
       // Right of it: fully turned at the right edge, once there are right frames.
       const onMove = (e) => {
+        if (!moved) { moved = true; clearTimeout(welcomeTimer); clearTimeout(backTimer) }
         const r = box.getBoundingClientRect()
         const cx = r.left + r.width / 2
         aim(e.clientX < cx ? clampSide(-(cx - e.clientX) / Math.max(cx, 1))
@@ -127,6 +150,8 @@ export default function AvatarTurn({ alt, sizes }) {
       document.addEventListener('mouseout', onOut)
       window.addEventListener('blur', home)
       return () => {
+        clearTimeout(welcomeTimer)
+        clearTimeout(backTimer)
         window.removeEventListener('mousemove', onMove)
         document.removeEventListener('mouseout', onOut)
         window.removeEventListener('blur', home)
@@ -136,7 +161,6 @@ export default function AvatarTurn({ alt, sizes }) {
 
     // Touch: an idle glance now and then, a tap looks toward the tapped side,
     // a horizontal drag scrubs the turn; letting go eases back to centre.
-    const turnable = [SIDES.left && -1, SIDES.right && 1].filter(Boolean)
     let idleTimer = 0
     let holdTimer = 0
     let inView = true
@@ -149,7 +173,7 @@ export default function AvatarTurn({ alt, sizes }) {
       if (!turnable.length) return
       idleTimer = setTimeout(() => {
         if (!canIdle()) return // resumes when she is back in view
-        aim(turnable[Math.floor(Math.random() * turnable.length)])
+        aim(pickSide())
         holdTimer = setTimeout(() => { home(); scheduleIdle() }, IDLE_HOLD)
       }, delay)
     }
@@ -186,7 +210,7 @@ export default function AvatarTurn({ alt, sizes }) {
       }
     }
 
-    let firstReport = true // the first glance keeps its IDLE_FIRST timing
+    let firstReport = true // the welcome glance keeps its own timing
     const io = new IntersectionObserver(([entry]) => {
       inView = entry.isIntersecting
       if (firstReport) { firstReport = false; if (inView) return }
@@ -201,7 +225,7 @@ export default function AvatarTurn({ alt, sizes }) {
     box.addEventListener('pointerup', onUp)
     box.addEventListener('pointercancel', onUp)
     document.addEventListener('visibilitychange', onVisibility)
-    scheduleIdle(IDLE_FIRST)
+    scheduleIdle(welcomeDelay)
     return () => {
       clearTimers()
       io.disconnect()

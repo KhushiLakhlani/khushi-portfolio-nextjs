@@ -70,11 +70,3 @@ a.name {
   color: var(--on-accent);
 }
 
-.companies {
-  margin-block: var(--space-9) 0;
-  font-family: var(--font-display);
-  font-size: var(--text-h3);
-  font-weight: var(--weight-medium);
-  letter-spacing: var(--tracking-heading);
-  color: var(--muted);
-}
