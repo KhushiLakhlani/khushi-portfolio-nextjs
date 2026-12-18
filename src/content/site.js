@@ -65,7 +65,7 @@ export const experience = [
     logo: { src: '/logos/linedata.svg', width: 647, height: 165 },
     summary: 'Evaluation, issue analysis and reporting for an AI portfolio assistant.',
     highlights: [0, 1, 2],
-    tools: ['Productboard', 'Jira', 'Python', 'Claude Code', 'LLM evaluation', 'Excel', 'PowerPoint'],
+    tools: ['Jira', 'Productboard', 'Python', 'SQL', 'Playwright', 'Postman', 'GitHub', 'Excel'],
     description: [
       'Built the evaluation framework for an AI portfolio assistant, covering accuracy, grounding, hallucinations, entitlements, and write safety across 47+ real use cases, and cut retest time per build roughly in half.',
       'Traced 26 issues to recurring failure patterns such as invented capabilities and mixed-up versions, which drove a blocking knowledge-base fix and new high-priority engineering work.',
