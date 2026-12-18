@@ -79,7 +79,7 @@ export const experience = [
     description: ['Supporting teaching and students in the Information Systems program.', 'Provided campus-wide technical troubleshooting support for faculty and staff, resolving system and classroom technology issues to ensure smooth lecture delivery.'] },
   { company: EY, short: 'EY', role: 'Data Analyst Intern', period: 'Jan 2025 — Apr 2025', location: 'Mumbai, India',
     logo: { src: '/logos/ey.svg', width: 392, height: 402 },
-    summary: 'Data analysis and forecasting on 44K+ manufacturing time-series records.',
+    summary: 'Data analysis and automation on 44K+ manufacturing time-series records.',
     highlights: [0, 1, 2],
     description: [
       'Automated analysis of 44K+ manufacturing time-series records, saving the team 10+ hours of manual work every week',
@@ -88,7 +88,7 @@ export const experience = [
     ] },
   { company: 'Intel Corporation', role: 'Technical Sales Specialist Intern', period: 'Jul 2022 — Sep 2023', location: 'Swindon, UK',
     logo: { src: '/logos/intel.svg', width: 388, height: 151 },
-    summary: 'Technical sales for cloud desktops (VDI), and automation for 4 UK regional teams.',
+    summary: 'Partner and customer data analysis for go-to-market strategy across EMEA.',
     highlights: [0, 1, 2, 3],
     description: [
       'Embedded within the EMEA analytics and partner data team, supporting data-driven sales strategy.',
@@ -252,12 +252,12 @@ export const aboutPage = {
       ] },
     { place: 'Intel, EMEA', detail: `${job('Intel Corporation').role} · ${job('Intel Corporation').location}`, period: job('Intel Corporation').period,
       paragraphs: [
-        'I supported a $3.2M deployment of 1,200+ cloud desktops (VDI), and led an automation project that generated $2M in incremental impact and cut manual work by 70% across 4 teams.',
+        'I analyzed partner engagement and customer data for the EMEA team, work that generated $3.2M in business value and surfaced $2M in new opportunities. I also trained 50+ colleagues to turn data into decisions.',
         'At Intel, I worked with go-to-market teams across EMEA, turning partner and sales data into decisions. That’s where I learned what I enjoy most: working across teams to solve a shared problem.',
       ] },
     { place: 'EY, Mumbai', detail: job(EY).role, period: job(EY).period,
       paragraphs: [
-        'I built Python pipelines that saved 10+ hours of weekly manual analysis, reduced data quality issues by 35%, and improved forecast accuracy by 28%.',
+        'I built Python pipelines that saved 10+ hours of weekly manual analysis, reduced data quality issues by 35%, and made data processing 18% more efficient.',
         'To me, data and product go hand in hand. Data shows how a product is really used: what’s working, what isn’t, and whether it’s succeeding. Good product decisions, from setting success metrics to choosing what to build next, start there.',
       ] },
     { place: 'Northeastern University', detail: 'MS Information Systems · Boston, MA', period: 'Sep 2025 – December 2027',
