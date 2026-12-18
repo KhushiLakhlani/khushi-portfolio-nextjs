@@ -1,0 +1,9 @@
+/* Logos sit at one height beside the role; width follows each logo's own shape. */
+.logo {
+  display: block;
+  height: 28px;
+  width: auto;
+  max-width: 7.5rem;
+  object-fit: contain;
+  margin-bottom: var(--space-3);
+}

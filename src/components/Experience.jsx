@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import { homeExperience } from '@/content/site'
+import CompanyLogo from './CompanyLogo'
 import Reveal from './Reveal'
 import styles from './Experience.module.css'
 
@@ -12,7 +13,10 @@ export default function Experience() {
       <ol className={styles.list}>
         {roles.map((job) => (
           <li key={job.company} className={styles.role} data-reveal>
-            <p className={styles.period}>{job.period}</p>
+            <div>
+              <CompanyLogo logo={job.logo} name={job.company} />
+              <p className={styles.period}>{job.period}</p>
+            </div>
             <div className={styles.body}>
               <h3 className={styles.title}>
                 {job.role}<span className={styles.company}>{job.company}</span>

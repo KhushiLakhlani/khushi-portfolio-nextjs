@@ -1,5 +1,6 @@
 import Navbar from '@/components/Navbar'
 import Closing from '@/components/Closing'
+import CompanyLogo from '@/components/CompanyLogo'
 import LinkList from '@/components/LinkList'
 import Reveal from '@/components/Reveal'
 import { experience, published, isDraft } from '@/content/site'
@@ -24,9 +25,10 @@ export default function WorkPage() {
             const highlights = published((job.highlights ?? []).map((i) => job.description[i]))
             return (
               <Reveal as="li" key={job.company} className={styles.entry}>
-                <p className={styles.meta} data-reveal>
-                  {job.period}<br />{job.location}
-                </p>
+                <div data-reveal>
+                  <CompanyLogo logo={job.logo} name={job.company} />
+                  <p className={styles.meta}>{job.period}<br />{job.location}</p>
+                </div>
                 <div className={styles.body} data-reveal>
                   <h2 className={styles.entryTitle}>{job.role}</h2>
                   <p className={styles.entrySub}>{job.company}</p>

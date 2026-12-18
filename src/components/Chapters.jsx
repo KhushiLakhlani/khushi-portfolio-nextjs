@@ -1,4 +1,4 @@
-import { Drawer, Sieve } from '@lucasmarkes/hairline/react'
+import { Drawer, Sieve, Terrain } from '@lucasmarkes/hairline/react'
 import { chapters, isProduction, moreWork } from '@/content/site'
 import Reveal from './Reveal'
 import styles from './Chapters.module.css'
@@ -17,7 +17,7 @@ function ActionLink({ link }) {
 }
 
 // Hairline figures by the name each chapter gives (@lucasmarkes/hairline).
-const FIGURES = { sieve: Sieve, drawer: Drawer }
+const FIGURES = { sieve: Sieve, drawer: Drawer, terrain: Terrain }
 
 // One featured project per scroll section, the visual alternating sides.
 function Chapter({ chapter, index }) {

@@ -8,6 +8,7 @@
  * @typedef {{ label: string, href: string }} Link
  * @typedef {{ company: string, role: string, period: string, location: string,
  *   summary?: string, highlights?: number[], readMore?: string,
+ *   logo?: { src: string, width: number, height: number },
  *   description: string[] }} Job
  * @typedef {{ role: string, org: string, period: string }} LeadershipRole
  * @typedef {{ title: string, description: string, points: string[],
@@ -70,6 +71,7 @@ export const education = [
 /** @type {Job[]} */
 export const experience = [
   { company: 'Linedata', role: 'Product Analyst Co-op', period: 'Sep 2026 — Dec 2026', location: 'Boston, MA',
+    logo: { src: '/logos/linedata.svg', width: 647, height: 165 },
     summary: 'Evaluation, issue analysis and reporting for an AI portfolio assistant.',
     highlights: [0, 1, 2],
     readMore: showLinedataCaseStudy ? '/work/linedata' : undefined,
@@ -84,6 +86,7 @@ export const experience = [
     highlights: [1],
     description: ['Supporting course instruction and student learning in Information Systems program', '[ADD: one or two things you did or achieved as an Instructional Assistant]'] },
   { company: EY, role: 'Data Analyst Intern', period: 'Jan 2025 — Apr 2025', location: 'Mumbai, India',
+    logo: { src: '/logos/ey.svg', width: 392, height: 402 },
     summary: 'Data analysis and forecasting on 44K+ manufacturing time-series records.',
     highlights: [0, 1, 3],
     description: [
@@ -93,6 +96,7 @@ export const experience = [
       'Improved forecast accuracy by 28% with statistical forecasting models, giving [ADD: who relied on these forecasts?] a more reliable basis for [ADD: which decision?]',
     ] },
   { company: 'Intel Corporation', role: 'Technical Sales Specialist Intern', period: 'Jul 2022 — Sep 2023', location: 'Swindon, UK',
+    logo: { src: '/logos/intel.svg', width: 388, height: 151 },
     summary: 'Technical sales for cloud desktop (VDI) deployments, and automation for UK regional teams.',
     highlights: [0, 1, 2],
     description: [
@@ -244,7 +248,7 @@ export const chapters = [
       { label: 'Try the live demo', href: project('ClauseIQ').demo, external: true },
       { label: 'Code', href: project('ClauseIQ').github, external: true },
     ] },
-  { number: '03', name: 'HeatSink', title: 'Ocean heat screening for data centers', illustration: 'to choose: terrain, plot or loupe',
+  { number: '03', name: 'HeatSink', title: 'Ocean heat screening for data centers', illustration: 'terrain',
     rows: [
       { label: 'Problem', text: 'New Massachusetts guidance means towns must evaluate data center proposals, including where a seawater-cooled AI data center’s waste heat would harm the ocean.' },
       { label: 'What I did', text: 'Co-created a hackathon screening tool with one teammate for planners, state reviewers and fishers, built on fishing-fleet temperature data and a plume model.' },
