@@ -19,6 +19,10 @@ const IDLE_MAX = 12000
 const IDLE_HOLD = 1200
 const TAP_HOLD = 900
 const DRAG_START = 8 // px of horizontal travel before a touch counts as a drag
+// On phones (below the 56rem breakpoint) the welcome and idle glances turn only
+// this far; a tap or drag still reaches the full turn.
+const MOBILE_GLANCE = 2 / 3
+const MOBILE = '(max-width: 56rem)'
 
 // The left turn, written by avatar-src/cut-turn.mjs. She only ever turns left;
 // anything to her right keeps the centre frame.
@@ -162,7 +166,7 @@ export default function AvatarTurn({ alt, sizes }) {
       clearTimeout(idleTimer)
       idleTimer = setTimeout(() => {
         if (!canIdle()) return // resumes when she is back in view
-        glance()
+        aim(matchMedia(MOBILE).matches ? MOBILE_GLANCE : 1)
         holdTimer = setTimeout(() => { home(); scheduleIdle() }, IDLE_HOLD)
       }, delay)
     }

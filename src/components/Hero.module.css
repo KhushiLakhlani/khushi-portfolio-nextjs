@@ -82,10 +82,12 @@
 }
 
 /* Phones and narrow tablets: text first, then the whole avatar resting on
-   the hairline. The hero grows past one screen here so the figure is never
+   the hairline. The hero is as tall as its content, so the figure is never
    cut. */
 @media (max-width: 56rem) {
-  .hero { height: auto; min-height: 100svh; }
+  /* The hero ends where the avatar does, so she rests on the hairline with
+     no empty band above or below her. */
+  .hero { height: auto; min-height: 0; }
   .inner {
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: auto 1fr;
@@ -93,10 +95,14 @@
   }
   .text { padding-top: var(--space-6); } /* the nav sits above, in the flow */
   .cue { position: static; margin-top: var(--space-6); }
+  /* A little right of centre, so her left turn looks back across the page
+     toward the headline. Narrow enough to stay whole at 375px; on wider
+     screens she sits about 3rem right of centre. */
   .avatar {
     align-self: end;
-    justify-self: center;
-    width: min(100%, 22rem);
+    justify-self: end;
+    width: min(86%, 20rem);
     margin-top: var(--space-6);
+    margin-right: max(0px, calc((100% - 20rem) / 2 - 3rem));
   }
 }
