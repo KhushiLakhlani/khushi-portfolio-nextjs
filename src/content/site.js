@@ -58,7 +58,7 @@ export const hero = {
 
 export const about = {
   heading: 'The why behind the work',
-  closing: 'I’m looking for product roles where I can start with the data, get close to the user, and turn what I find into a clear decision about what to build next, in whatever industry the problem lives.',
+  closing: 'I’m looking for product roles where I start with the data, get close to users, and turn what I find into clear decisions about what to build next, in any industry.',
   roleTags: ['Associate / APM', 'Product Analyst', 'Technical PM', 'Product Ops'],
 }
 
@@ -82,25 +82,26 @@ export const experience = [
       'Turned a single-owner Python reporting pipeline into a team-run process: automated its AI steps, halved weekly refresh time, and trained teammates to run it.',
     ] },
   { company: 'Northeastern University', role: 'Instructional Assistant', period: 'Jan 2026 — March 2026', location: 'Boston, MA',
-    summary: 'Supporting course instruction and student learning in Information Systems program',
+    logo: { src: '/neu-logo.png', width: 750, height: 750 },
+    summary: 'Supporting teaching and students in the Information Systems program.',
     highlights: [1],
-    description: ['Supporting course instruction and student learning in Information Systems program', '[ADD: one or two things you did or achieved as an Instructional Assistant]'] },
+    description: ['Supporting teaching and students in the Information Systems program.', '[ADD: one or two things you did or achieved as an Instructional Assistant]'] },
   { company: EY, role: 'Data Analyst Intern', period: 'Jan 2025 — Apr 2025', location: 'Mumbai, India',
     logo: { src: '/logos/ey.svg', width: 392, height: 402 },
     summary: 'Data analysis and forecasting on 44K+ manufacturing time-series records.',
     highlights: [0, 1, 3],
     description: [
       'Automated analysis of 44K+ manufacturing time-series records, saving the team 10+ hours of manual work every week',
-      'Cut data quality issues by 35% with automated validation checks, so downstream analysis started from data the team could trust',
+      'Cut data quality issues by 35% with automated validation checks, so analysis started from data the team could trust',
       'Rebuilt data processing as reusable Pandas/NumPy pipelines, improving process efficiency by 18%',
       'Improved forecast accuracy by 28% with statistical forecasting models, giving [ADD: who relied on these forecasts?] a more reliable basis for [ADD: which decision?]',
     ] },
   { company: 'Intel Corporation', role: 'Technical Sales Specialist Intern', period: 'Jul 2022 — Sep 2023', location: 'Swindon, UK',
     logo: { src: '/logos/intel.svg', width: 388, height: 151 },
-    summary: 'Technical sales for cloud desktop (VDI) deployments, and automation for UK regional teams.',
+    summary: 'Technical sales for cloud desktops (VDI), and automation for 4 UK regional teams.',
     highlights: [0, 1, 2],
     description: [
-      'Supported the end-to-end sales cycle for a deployment of 1,200+ cloud desktop (VDI) instances, worth $3.2M in business value',
+      'Supported the full sales cycle for a $3.2M deployment of 1,200+ cloud desktops (VDI)',
       'Led an automation initiative that generated $2M in incremental impact',
       'Rolled the automation program out to 4 UK regional teams, cutting their manual workload by 70%',
       'Turned Intel vPro technology into demos for partner sales teams, helping them [ADD: what did the demos help partners do?]',
@@ -123,21 +124,21 @@ export const projects = [
     tech: ['Python', 'XGBoost', 'Scikit-learn', 'PyTorch', 'NLP', 'Streamlit', 'SEC EDGAR'],
     github: 'https://github.com/KhushiLakhlani/AuditLens',
     demo: 'https://auditlens.streamlit.app' },
-  { title: 'ClauseIQ', description: 'Legal contract NLP analytics platform — classify, explain, and cluster contract clauses using ML.',
+  { title: 'ClauseIQ', description: 'Classifies, explains and clusters legal contract clauses with machine learning.',
     points: ['TF-IDF + Logistic Regression pipeline achieving 90.5% accuracy and 0.86 macro F1 across 7 legal categories', 'LIME explainability layer surfacing word-level drivers behind each classification decision', 'KMeans/NMF topic clustering on the CUAD dataset (510 contracts, 13,823 clauses); deployed on Vercel + Render'],
     tech: ['Python', 'FastAPI', 'React', 'TypeScript', 'scikit-learn', 'LIME', 'NLP'],
     github: 'https://github.com/KhushiLakhlani/ClauseIQ',
     demo: 'https://clause-iq-lemon.vercel.app' },
-  { title: 'HeatSink', description: 'Hackathon product, co-created end to end with one teammate: a screening tool that shows where a seawater-cooled AI data center’s waste heat would do the least harm to the ocean.',
+  { title: 'HeatSink', description: 'A hackathon screening tool, built end to end with one teammate, that shows where a seawater-cooled AI data center’s waste heat would do the least harm to the ocean.',
     points: ['Identified the need: new Massachusetts guidance means towns must evaluate data center proposals, so we shaped the tool for planners, state reviewers, and fishers', 'Turns fishing-fleet temperature data and a screening plume model into a plain-English verdict: habitat newly pushed past lobster and winter flounder limits, and the largest plant size that stays low-impact', 'Compare up to 4 sites and export a one-page report; physics and scoring covered by 18 property-based tests'],
     tech: ['React', 'TypeScript', 'Vite', 'Leaflet', 'fast-check', 'Vitest'],
     github: 'https://github.com/KhushiLakhlani/HeatSink',
     demo: 'https://khushilakhlani.github.io/HeatSink/' },
-  { title: 'PitWall AI', description: 'AI-powered F1 analytics platform with natural language querying across 25 seasons of race data.',
-    points: ['Full RAG pipeline using LangChain, ChromaDB, and Llama 3.3 70B (via Groq) over 10,289 embedded chunks from 10,500+ race results', 'Driver stats dashboard, head-to-head comparisons, and all-time leaderboard', 'FastAPI backend with React frontend enabling real-time AI-driven insights'],
+  { title: 'PitWall AI', description: 'Ask questions in plain English about 25 seasons of F1 race data.',
+    points: ['Full RAG pipeline using LangChain, ChromaDB, and Llama 3.3 70B (via Groq) over 10,289 embedded chunks from 10,500+ race results', 'Driver stats dashboard, head-to-head comparisons, and all-time leaderboard', 'FastAPI backend and React frontend for real-time answers'],
     tech: ['React', 'FastAPI', 'LangChain', 'ChromaDB', 'Llama 3.3 (Groq)', 'RAG'],
     github: 'https://github.com/KhushiLakhlani/pitwall-ai' },
-  { title: 'Predictive Maintenance', description: 'Machine learning system for predicting aircraft engine failures using NASA C-MAPSS dataset.',
+  { title: 'Predictive Maintenance', description: 'Predicts aircraft engine failures from NASA’s C-MAPSS dataset with machine learning.',
     points: ['ML algorithms (Linear Regression, Random Forest, SVR) achieving 83.5% accuracy', 'Degradation pattern analysis across 21 sensor measurements from 100 engines', 'Demonstrated potential 27% reduction in unscheduled maintenance costs'],
     tech: ['Python', 'Scikit-learn', 'Pandas', 'NumPy', 'Machine Learning'],
     github: 'https://github.com/KhushiLakhlani/MachineLearning_PredictiveMaintenance' },
@@ -231,7 +232,7 @@ export const chapters = [
   { number: '01', name: 'AuditLens', title: 'ML-powered fraud detection', illustration: 'sieve',
     rows: [
       { label: 'Problem', text: 'In 20 years of SEC filings from 500 S&P 500 companies, fraud is rare: 0.8% of filings.' },
-      { label: 'What I did', text: '13 forensic features from the Beneish M-Score, an XGBoost + SMOTE model, and a dashboard ranking each company’s risk.' },
+      { label: 'What I did', text: 'Built 13 forensic features (Beneish M-Score), an XGBoost + SMOTE model, and a dashboard that ranks each company’s risk.' },
       { label: 'Result', text: 'Every confirmed SEC enforcement case landed in the model’s top 20 most suspicious filings.' },
     ],
     links: [
@@ -241,7 +242,7 @@ export const chapters = [
   { number: '02', name: 'ClauseIQ', title: 'Legal contract NLP analytics', illustration: 'drawer',
     rows: [
       { label: 'Problem', text: '13,823 clauses in 510 contracts need sorting into legal categories.' },
-      { label: 'What I did', text: 'A classifier for 7 categories, with LIME showing the words behind each decision, plus topic clustering.' },
+      { label: 'What I did', text: 'Built a 7-category classifier that shows the words behind each decision (LIME), plus topic clustering.' },
       { label: 'Result', text: '90.5% accuracy and 0.86 macro F1, with every prediction explained word by word.' },
     ],
     links: [
@@ -250,8 +251,8 @@ export const chapters = [
     ] },
   { number: '03', name: 'HeatSink', title: 'Ocean heat screening for data centers', illustration: 'terrain',
     rows: [
-      { label: 'Problem', text: 'New Massachusetts guidance means towns must evaluate data center proposals, including where a seawater-cooled AI data center’s waste heat would harm the ocean.' },
-      { label: 'What I did', text: 'Co-created a hackathon screening tool with one teammate for planners, state reviewers and fishers, built on fishing-fleet temperature data and a plume model.' },
+      { label: 'Problem', text: 'Under new Massachusetts guidance, towns must review data center proposals, including where a seawater-cooled AI data center’s waste heat would harm the ocean.' },
+      { label: 'What I did', text: 'With one teammate, I built a hackathon screening tool for planners, state reviewers and fishers, using fishing-fleet temperature data and a plume model.' },
       { label: 'Result', text: 'A plain-English verdict per site: habitat newly pushed past lobster and winter flounder limits, and the largest plant size that stays low-impact.' },
     ],
     links: [
@@ -311,20 +312,20 @@ const job = (company) => experience.find((j) => j.company === company)
 export const aboutPage = {
   title: about.heading,
   opening: [
-    'I’m Khushi, a product analyst. I use data to uncover product problems worth solving.',
-    'I’m studying for an MS in Information Systems at Northeastern University in Boston, and most recently worked on AI evaluation as a Product Analyst Co-op at Linedata.',
+    'I’m Khushi, a product analyst.',
+    'I’m studying for an MS in Information Systems at Northeastern in Boston. Most recently, I was a Product Analyst Co-op at Linedata, working on AI evaluation.',
     about.closing,
   ],
   journey: [
     { place: 'Coventry University', detail: 'BSc Computer Science · Coventry, UK', period: 'Jan 2021 – Jul 2024',
       paragraphs: [
         'I studied computer science and graduated with First Class Honours.',
-        'Alongside my degree I served as Vice President of the Women in Engineering Society, building partnerships between academia and industry to make technology careers more accessible.',
+        'Alongside my degree, I was Vice President of the Women in Engineering Society, connecting universities with industry to open up technology careers.',
         'I studied computer science because I liked using logic to build things people could actually use. Over time, I realized the part I enjoyed most wasn’t just building. It was figuring out what to build, and why.',
       ] },
     { place: 'Intel, EMEA', detail: `${job('Intel Corporation').role} · ${job('Intel Corporation').location}`, period: job('Intel Corporation').period,
       paragraphs: [
-        'I supported the deployment of 1,200+ VDI cloud instances ($3.2M value) and led an automation initiative that generated $2M in incremental impact while reducing manual workload by 70% across 4 teams.',
+        'I supported a $3.2M deployment of 1,200+ cloud desktops (VDI), and led an automation project that generated $2M in incremental impact and cut manual work by 70% across 4 teams.',
         'At Intel, I worked with go-to-market teams across EMEA, turning partner and sales data into decisions. That’s where I learned what I enjoy most: working across teams to solve a shared problem.',
       ] },
     { place: `${EY}, Mumbai`, detail: job(EY).role, period: job(EY).period,
@@ -342,7 +343,7 @@ export const aboutPage = {
   ],
   interests: {
     paragraphs: [
-      'I’ve always been curious about the why behind the technology: not just how it works, but how it helps organizations make strategic decisions that drive real impact.',
+      'I’ve always wanted to know the why behind technology: not just how it works, but how it helps people make better decisions.',
       'The projects I build on my own are AI and data products: a RAG assistant for Formula 1 data, an explainable contract classifier, fraud detection on SEC filings, and a screening tool for ocean heat.',
       'I’m drawn to technology and finance, where products have to earn people’s trust. I want to be part of something meaningful, from discovering what customers truly need to building the right product for them. Lately, I’ve been learning how the best teams decide what’s worth building before they build it.',
     ],
