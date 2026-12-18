@@ -38,7 +38,7 @@ export const links = {
 export const meta = {
   siteUrl: 'https://khushi-portfolio-nextjs.vercel.app',
   title: 'Khushi Lakhlani — Product',
-  description: 'Product analyst. I use data to uncover product problems worth solving. Open to APM, product analyst, technical PM, and product ops roles.',
+  description: 'Product analyst. I use data to uncover product problems worth solving. Open to associate PM / APM, product analyst, AI product manager, technical PM, and forward deployed PM roles.',
 }
 
 export const hero = {
@@ -50,7 +50,7 @@ export const hero = {
 
 export const about = {
   heading: 'The why behind the work',
-  roleTags: ['Associate / APM', 'Product Analyst', 'Technical PM', 'Product Ops'],
+  roleTags: ['Associate PM / APM', 'Product Analyst', 'AI Product Manager', 'Technical PM', 'Forward Deployed PM'],
 }
 
 /** @type {School[]} */
