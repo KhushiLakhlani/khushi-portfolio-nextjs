@@ -47,7 +47,7 @@ export const meta = {
 const shareImage = {
   width: 1200,
   height: 630,
-  alt: 'Khushi Lakhlani: I use data to uncover product problems worth solving. Illustrated avatar of Khushi at a laptop.',
+  alt: 'Hi, I’m Khushi. I use data to uncover product problems worth solving. Illustrated avatar of Khushi at a laptop.',
 }
 
 /** Page metadata with its own canonical and OpenGraph URL (relative to siteUrl). */
