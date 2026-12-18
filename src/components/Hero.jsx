@@ -13,12 +13,12 @@ export default function Hero() {
           <h1 id="hero-title" className={styles.title}>{hero.headline}</h1>
           <p className={styles.subline}>{hero.subline}</p>
 
-          <div className={styles.actions}>
-            <a href={hero.primaryCta.href} className="button">{hero.primaryCta.label}</a>
-            <a href={hero.secondaryCta.href} className="text-link" target="_blank" rel="noopener noreferrer">
-              {hero.secondaryCta.label}<span className="visually-hidden"> (opens in a new tab)</span>
-            </a>
-          </div>
+          <a href={hero.scrollCue.href} className={`quiet-link ${styles.cue}`}>
+            {hero.scrollCue.label}
+            <svg className={styles.arrow} viewBox="0 0 10 16" aria-hidden="true">
+              <path d="M5 1v13M1 10l4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1" />
+            </svg>
+          </a>
         </div>
 
         <div className={styles.avatar}>

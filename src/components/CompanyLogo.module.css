@@ -7,3 +7,6 @@
   object-fit: contain;
   margin-bottom: var(--space-3);
 }
+
+/* A round, detailed seal reads smaller than a wordmark at the same height. */
+.seal { height: 48px; }

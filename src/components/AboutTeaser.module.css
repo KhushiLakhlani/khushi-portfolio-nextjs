@@ -1,0 +1,41 @@
+/* Homepage About: the heading, then a few lines that start where the
+   Experience entries' text does. */
+.section {
+  padding-block: var(--space-10) var(--space-8);
+}
+
+.heading {
+  margin: 0 0 var(--space-7);
+  font-family: var(--font-display);
+  font-size: var(--text-h2);
+  font-weight: var(--weight-medium);
+  line-height: var(--leading-heading);
+  letter-spacing: var(--tracking-heading);
+  color: var(--ink);
+}
+
+.body {
+  min-width: 0;
+  max-width: var(--measure);
+  margin-left: calc(12rem + var(--gap-columns));
+}
+
+.lede {
+  margin: 0;
+  font-size: var(--text-lede);
+  line-height: var(--leading-body);
+  color: var(--ink);
+}
+
+.text {
+  margin: var(--space-5) 0 0;
+  font-size: var(--text-body);
+  line-height: var(--leading-loose);
+  color: var(--muted);
+}
+
+.more { margin: var(--space-6) 0 0; }
+
+@media (max-width: 56rem) {
+  .body { margin-left: 0; }
+}

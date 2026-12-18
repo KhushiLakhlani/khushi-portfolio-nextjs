@@ -8,7 +8,7 @@
  * @typedef {{ label: string, href: string }} Link
  * @typedef {{ company: string, role: string, period: string, location: string,
  *   summary?: string, highlights?: number[], readMore?: string,
- *   logo?: { src: string, width: number, height: number },
+ *   logo?: { src: string, width: number, height: number, size?: 'seal' },
  *   description: string[] }} Job
  * @typedef {{ role: string, org: string, period: string }} LeadershipRole
  * @typedef {{ title: string, description: string, points: string[],
@@ -49,10 +49,9 @@ export const meta = {
 }
 
 export const hero = {
-  headline: 'Hi, I’m Khushi.',
+  headline: 'Hi, I’m Khushi',
   subline: 'I use data to uncover product problems worth solving.',
-  primaryCta: { label: 'See what I’ve uncovered', href: '#chapter-01' },
-  secondaryCta: { label: 'Connect on LinkedIn', href: links.linkedin, external: true },
+  scrollCue: { label: 'Experience', href: '#experience' },
   avatar: { alt: 'Illustrated avatar of Khushi' }, // image and frames: src/content/avatarTurn.json
 }
 
@@ -82,7 +81,7 @@ export const experience = [
       'Turned a single-owner Python reporting pipeline into a team-run process: automated its AI steps, halved weekly refresh time, and trained teammates to run it.',
     ] },
   { company: 'Northeastern University', role: 'Instructional Assistant', period: 'Jan 2026 — March 2026', location: 'Boston, MA',
-    logo: { src: '/neu-logo.png', width: 750, height: 750 },
+    logo: { src: '/neu-logo.png', width: 750, height: 750, size: 'seal' },
     summary: 'Supporting teaching and students in the Information Systems program.',
     highlights: [1],
     description: ['Supporting teaching and students in the Information Systems program.', '[ADD: one or two things you did or achieved as an Instructional Assistant]'] },
@@ -286,13 +285,8 @@ export const closing = {
 
 // ---- Inner pages (Step C) ----
 
-// /projects: one list, newest and most relevant first. Linedata has no public
-// code or demo, so it links to the case study only while that page is shown.
+// /projects: one list. Linedata is work experience, so it lives on /work.
 export const projectList = [
-  { title: 'Linedata', subtitle: 'AI evaluation',
-    description: 'Built the evaluation framework for an AI portfolio assistant: accuracy, grounding, hallucinations, entitlements and write safety, across 47+ real use cases.',
-    tech: ['AI evaluation', 'Failure-pattern analysis', 'Python'],
-    links: showLinedataCaseStudy ? [{ label: 'Read the case study', href: '/work/linedata' }] : [] },
   ...['AuditLens', 'ClauseIQ', 'HeatSink', 'PitWall AI', 'Predictive Maintenance'].map((title) => {
     const p = projects.find((x) => x.title === title)
     return {
@@ -354,4 +348,15 @@ export const aboutPage = {
     ],
   },
   testimonials: testimonials.filter((t) => t.name !== 'Michael Beattie'),
+}
+
+// Homepage About: the opening of /about plus two sentences from it, then a link.
+export const aboutTeaser = {
+  heading: 'About me',
+  opening: aboutPage.opening,
+  more: [
+    'I’ve always enjoyed working where business problems meet technology.',
+    'I’m drawn to technology and finance, where products have to earn people’s trust.',
+  ],
+  link: { label: 'More about me', href: '/about' },
 }

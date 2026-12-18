@@ -43,15 +43,28 @@
   text-wrap: balance; /* no lone last word */
 }
 
-.actions {
-  margin-top: var(--space-6);
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-4) var(--space-6);
-}
 
-/* The buttons are the shared .button and .text-link (globals.css). */
+/* A quiet cue at the foot of the first screen that scrolls to Experience.
+   The arrow dips 2px on hover; nothing moves with reduced motion. */
+.cue {
+  position: absolute;
+  bottom: var(--space-6);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--tap-min);
+  font-size: var(--text-small);
+}
+.arrow {
+  width: 10px;
+  height: 16px;
+  transition: transform var(--dur-short) var(--ease-out);
+}
+.cue:hover .arrow { transform: translateY(2px); }
+@media (prefers-reduced-motion: reduce) {
+  .arrow { transition: none; }
+  .cue:hover .arrow { transform: none; }
+}
 
 /* The avatar sits in the right column with its bottom edge on the fold, so
    the whole figure, laptop included, shows and rests on the hairline. Its
@@ -79,6 +92,7 @@
     align-items: start;
   }
   .text { padding-top: var(--space-6); } /* the nav sits above, in the flow */
+  .cue { position: static; margin-top: var(--space-6); }
   .avatar {
     align-self: end;
     justify-self: center;

@@ -1,7 +1,8 @@
 /* Homepage experience: dates in a narrow column, the role beside them,
    hairlines between roles. */
 .section {
-  padding-block: var(--space-8) var(--space-10);
+  padding-block: var(--space-10);
+  scroll-margin-top: var(--space-6);
 }
 
 .heading {

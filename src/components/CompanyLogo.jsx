@@ -11,7 +11,7 @@ export default function CompanyLogo({ logo, name }) {
       width={logo.width}
       height={logo.height}
       unoptimized // SVG, served as it is
-      className={styles.logo}
+      className={logo.size === 'seal' ? `${styles.logo} ${styles.seal}` : styles.logo}
     />
   )
 }
