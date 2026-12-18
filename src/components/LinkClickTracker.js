@@ -4,12 +4,10 @@ import { useEffect } from 'react'
 import { track } from '@vercel/analytics'
 import { links } from '@/content/site'
 
-// Sends one custom Vercel Analytics event per click on my LinkedIn or a case
-// study link, wherever it sits on the page. `location` is the section it was
+// Sends one custom Vercel Analytics event per click on my LinkedIn, wherever it sits on the page. `location` is the section it was
 // clicked in (navbar, hero, contact, …) so we can see which placements work.
 function eventFor(href) {
   if (!href) return null
-  if (href.startsWith('/work/')) return 'Read case study'
   if (href === links.linkedin) return 'LinkedIn' // not testimonial authors' profiles
   return null
 }

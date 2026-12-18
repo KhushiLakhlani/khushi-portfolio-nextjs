@@ -1,3 +1,4 @@
+/* Hallmark · the full stamp is in src/app/globals.css · this folder's CSS styles the homepage sections and the inner pages */
 /* /about only (src/app/about/page.jsx); the shared layout is Page.module.css. */
 
 .minorHeading {
@@ -65,3 +66,116 @@
   color: var(--ink);
 }
 .role { color: var(--muted); }
+
+/* Full recommendation behind a text-link toggle. */
+.toggle {
+  margin-top: var(--space-4);
+  min-height: var(--tap-min);
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  font: inherit;
+  font-size: var(--text-ui);
+  font-weight: var(--weight-medium);
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
+}
+.toggle:hover { color: var(--accent-deep); text-decoration-thickness: 2px; }
+.full {
+  margin: var(--space-2) 0 0;
+  max-width: var(--measure);
+  font-size: var(--text-body);
+  line-height: var(--leading-loose);
+  color: var(--muted);
+}
+
+/* My roadmap: one vertical timeline. A hairline track on the left, a burgundy
+   dot per step (outlined for Next), group labels sitting on the track. */
+.roadmap {
+  --track: 5px;  /* centre of the 11px dot */
+  --dot: 11px;
+  --indent: var(--space-7);
+  position: relative;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.roadmap::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--track);
+  width: 1px;
+  background: var(--line);
+}
+.group { position: relative; }
+.group + .group { margin-top: var(--space-8); }
+
+.label {
+  position: relative;
+  display: inline-block;
+  margin: 0;
+  padding-block: var(--space-2);
+  background: var(--bg);
+  font-size: var(--text-small);
+  font-weight: var(--weight-medium);
+  line-height: var(--leading-loose);
+  color: var(--accent);
+}
+
+.steps {
+  margin: var(--space-5) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.step {
+  position: relative;
+  padding-left: var(--indent);
+  max-width: calc(var(--measure) + var(--indent));
+}
+.step + .step { margin-top: var(--space-8); }
+
+/* The dot sits level with the first line (the dates, or Next's sentence). */
+.step::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: calc(0.5lh - var(--dot) / 2);
+  width: var(--dot);
+  height: var(--dot);
+  box-sizing: border-box;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 1px solid var(--accent);
+  font-size: var(--text-small);
+  line-height: var(--leading-loose);
+}
+.next .step::before {
+  background: var(--bg);
+  top: calc(0.5lh - var(--dot) / 2);
+  font-size: var(--text-lede);
+  line-height: var(--leading-body);
+}
+/* The track ends at the last dot. */
+.next .step::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  width: var(--dot);
+  top: calc(0.5lh + var(--dot) / 2);
+  bottom: 0;
+  background: var(--bg);
+  font-size: var(--text-lede);
+  line-height: var(--leading-body);
+}
+.next { padding-bottom: 0; }
+.nextText {
+  margin: 0;
+  font-size: var(--text-lede);
+  line-height: var(--leading-body);
+  color: var(--ink);
+}

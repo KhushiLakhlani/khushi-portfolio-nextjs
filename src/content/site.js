@@ -194,24 +194,21 @@ export const nav = [
 
 // ---- Homepage below the hero ----
 
-// Homepage experience: one line per role (the summaries on /work), then a link
-// to the full list.
+// Homepage experience: one line per role (the summaries on /work), then links
+// to the full list and to the projects.
 export const homeExperience = {
   heading: 'Experience',
   roles: ['Linedata', EY, 'Intel Corporation'].map((company) => experience.find((j) => j.company === company)),
-  link: { label: 'All work experience', href: '/work' },
-}
-
-// Proof: Michael's recommendation on deep burgundy.
-export const proof = {
-  testimonial: allTestimonials.find((t) => t.name === 'Michael Beattie'),
+  links: [
+    { label: 'All work experience', href: '/work' },
+    { label: 'See my projects', href: '/projects' },
+  ],
 }
 
 export const closing = {
   heading: 'Get in touch',
   links: [
     { label: 'LinkedIn', href: links.linkedin, external: true },
-    { label: 'GitHub', href: links.github, external: true },
   ],
 }
 
@@ -243,30 +240,36 @@ export const aboutPage = {
     'I’m Khushi, currently pursuing my Master’s in Information Systems at Northeastern University in Boston. Most recently, I was a Product Analyst Co-op at Linedata, working with the Asset Management product team with a focus on its AI initiatives.',
     'As I start my career in product, I’m looking for roles in finance and technology where I can start with the data, get close to users, and turn what I find into clear decisions about what to build next.',
   ],
-  journey: [
-    { place: 'Coventry University', detail: 'BSc Computer Science · Coventry, UK', period: 'Jan 2021 – Jul 2024',
-      paragraphs: [
+  // My roadmap: what's shipped, what's now, what's next. Shipped steps keep the
+  // journey text written for each one.
+  roadmap: [
+    { label: 'Shipped', steps: [
+      { name: 'Coventry University', role: 'BSc Computer Science', period: '2021–2024',
+        paragraphs: [
         'I studied computer science and graduated with First Class Honours.',
         'Alongside my degree, I was Vice President of the Women in Engineering Society, connecting universities with industry to open up technology careers.',
         'I studied computer science because I liked using logic to build things people could actually use. Over time, I realized the part I enjoyed most wasn’t just building. It was figuring out what to build, and why.',
       ] },
-    { place: 'Intel, EMEA', detail: `${job('Intel Corporation').role} · ${job('Intel Corporation').location}`, period: job('Intel Corporation').period,
-      paragraphs: [
+      { name: 'Intel', role: 'EMEA sales analytics', period: '2022–2023',
+        paragraphs: [
         'I analyzed partner engagement and customer data for the EMEA team, work that generated $3.2M in business value and surfaced $2M in new opportunities. I also trained 50+ colleagues to turn data into decisions.',
         'At Intel, I worked with go-to-market teams across EMEA, turning partner and sales data into decisions. That’s where I learned what I enjoy most: working across teams to solve a shared problem.',
       ] },
-    { place: 'EY, Mumbai', detail: job(EY).role, period: job(EY).period,
-      paragraphs: [
+      { name: 'EY', role: 'Data Analyst', period: '2025',
+        paragraphs: [
         'I built Python pipelines that saved 10+ hours of weekly manual analysis, reduced data quality issues by 35%, and made data processing 18% more efficient.',
         'To me, data and product go hand in hand. Data shows how a product is really used: what’s working, what isn’t, and whether it’s succeeding. Good product decisions, from setting success metrics to choosing what to build next, start there.',
       ] },
-    { place: 'Northeastern University', detail: 'MS Information Systems · Boston, MA', period: 'Sep 2025 – December 2027',
-      paragraphs: [
-        'I moved to Boston for an MS in Information Systems, where I hold a 3.8 GPA and have worked as an Instructional Assistant.',
-        'I’ve always enjoyed working where business problems meet technology. When I found the Product Analyst role, it didn’t feel like a change. It felt like a name for what I’d been doing all along.',
-      ] },
-    { place: 'Linedata', detail: `${job('Linedata').role} · ${job('Linedata').location}`, period: job('Linedata').period,
-      paragraphs: [job('Linedata').description[0], job('Linedata').description[2]] },
+      { name: 'Linedata', role: 'Product Analyst', period: '2026',
+        paragraphs: [job('Linedata').description[0], job('Linedata').description[2]] },
+    ] },
+    { label: 'Now', steps: [
+      { name: 'Northeastern University', role: 'MS Information Systems', period: '2025–2027',
+        paragraphs: ['Building AI and data products of my own, like a RAG assistant for Formula 1 data and fraud detection on SEC filings.'] },
+    ] },
+    { label: 'Next', next: true, steps: [
+      { text: 'A full-time product role, helping a team discover what customers truly need and build the right product for them.' },
+    ] },
   ],
   interests: {
     paragraphs: [
@@ -280,7 +283,7 @@ export const aboutPage = {
       'Outside work, I volunteer with community initiatives that make a positive difference. I’m also a big dog lover, and I’m hoping to volunteer at a local dog shelter.',
     ],
   },
-  testimonials: testimonials.filter((t) => t.name !== 'Michael Beattie'),
+  testimonials, // Michael, David, Georgios, Patricia (Karolina hidden)
 }
 
 // Homepage About: the opening of /about plus two sentences from it, then a link.

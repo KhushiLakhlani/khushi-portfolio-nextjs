@@ -3,6 +3,7 @@ import Navbar from '@/components/Navbar'
 import Closing from '@/components/Closing'
 import Tags from '@/components/Tags'
 import Reveal from '@/components/Reveal'
+import Testimonial from '@/components/Testimonial'
 import { aboutPage, howIWork, education, leadership, certifications, published, isDraft } from '@/content/site'
 import styles from '@/components/Page.module.css'
 import own from '@/components/About.module.css'
@@ -29,7 +30,7 @@ function Section({ id, title, children }) {
 }
 
 export default function AboutPage() {
-  const { opening, journey, interests, testimonials } = aboutPage
+  const { opening, roadmap, interests, testimonials } = aboutPage
   return (
     <>
       <Navbar current="/about" />
@@ -39,16 +40,27 @@ export default function AboutPage() {
           <Paragraphs items={opening} className={styles.lede} />
         </header>
 
-        <Section id="journey" title="My journey">
-          <ol className={styles.list}>
-            {journey.map((step) => (
-              <li key={step.place} className={styles.entry}>
-                <p className={styles.meta}>{step.period}</p>
-                <div className={styles.body}>
-                  <h3 className={styles.entryTitle}>{step.place}</h3>
-                  <p className={styles.entrySub}>{step.detail}</p>
-                  <Paragraphs items={step.paragraphs} />
-                </div>
+        <Section id="roadmap" title="My roadmap">
+          <ol className={`${styles.offset} ${own.roadmap}`}>
+            {roadmap.map((group) => (
+              <li key={group.label} className={`${own.group} ${group.next ? own.next : ''}`}>
+                <h3 className={own.label}>{group.label}</h3>
+                <ol className={own.steps}>
+                  {group.steps.map((step) => (
+                    <li key={step.name ?? step.text} className={own.step}>
+                      {step.text ? (
+                        <p className={own.nextText}>{step.text}</p>
+                      ) : (
+                        <>
+                          <p className={styles.meta}>{step.period}</p>
+                          <h4 className={styles.entryTitle}>{step.name}</h4>
+                          <p className={styles.entrySub}>{step.role}</p>
+                          <Paragraphs items={step.paragraphs} />
+                        </>
+                      )}
+                    </li>
+                  ))}
+                </ol>
               </li>
             ))}
           </ol>
@@ -124,19 +136,7 @@ export default function AboutPage() {
             {testimonials.map((t) => (
               <li key={t.name} className={styles.entry}>
                 <p className={styles.meta}>{t.relationship ?? t.company}</p>
-                <figure className={`${styles.body} ${own.quote}`}>
-                  <blockquote className={own.blockquote}><p>{t.text}</p></blockquote>
-                  <figcaption className={own.caption}>
-                    {t.linkedin && !isDraft(t.linkedin) ? (
-                      <a href={t.linkedin} className="text-link" target="_blank" rel="noopener noreferrer">
-                        {t.name}<span className="visually-hidden"> on LinkedIn (opens in a new tab)</span>
-                      </a>
-                    ) : (
-                      <span className={own.name}>{t.name}</span>
-                    )}
-                    <span className={own.role}>{[t.title, t.company].filter(Boolean).join(', ')}</span>
-                  </figcaption>
-                </figure>
+                <div className={styles.body}><Testimonial t={t} /></div>
               </li>
             ))}
           </ul>

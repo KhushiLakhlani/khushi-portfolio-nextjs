@@ -4,9 +4,9 @@ import CompanyLogo from './CompanyLogo'
 import Reveal from './Reveal'
 import styles from './Experience.module.css'
 
-// Homepage: three roles, one line each, then a link to /work.
+// Homepage: three roles, one line each, then links to /work and /projects.
 export default function Experience() {
-  const { heading, roles, link } = homeExperience
+  const { heading, roles, links } = homeExperience
   return (
     <Reveal as="section" id="experience" className={`page-width ${styles.section}`} aria-labelledby="experience-heading">
       <h2 id="experience-heading" className={styles.heading} data-reveal>{heading}</h2>
@@ -27,7 +27,9 @@ export default function Experience() {
         ))}
       </ol>
       <p className={styles.more} data-reveal>
-        <Link href={link.href} className="text-link">{link.label}</Link>
+        {links.map((link) => (
+          <Link key={link.href} href={link.href} className="text-link">{link.label}</Link>
+        ))}
       </p>
     </Reveal>
   )
