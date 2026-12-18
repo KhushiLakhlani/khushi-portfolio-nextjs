@@ -9,8 +9,14 @@
   color: var(--muted);
 }
 
+/* How I work opens full width, like the lede; its own rule so it never
+   depends on CSS load order. */
 .intro {
   margin: 0 0 var(--space-8);
+  max-width: var(--measure);
+  font-size: var(--text-lede);
+  line-height: var(--leading-body);
+  color: var(--muted);
 }
 .flow { color: var(--ink); }
 

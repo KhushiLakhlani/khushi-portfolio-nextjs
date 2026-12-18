@@ -4,14 +4,11 @@ import Tags from '@/components/Tags'
 import CompanyLogo from '@/components/CompanyLogo'
 import Reveal from '@/components/Reveal'
 import Testimonial from '@/components/Testimonial'
-import { aboutPage, howIWork, education, leadership, certifications, published, isDraft } from '@/content/site'
+import { aboutPage, howIWork, education, leadership, certifications, published, isDraft, pageMeta } from '@/content/site'
 import styles from '@/components/Page.module.css'
 import own from '@/components/About.module.css'
 
-export const metadata = {
-  title: 'About — Khushi Lakhlani',
-  description: 'From computer science at Coventry to Intel, EY, Northeastern and product analysis at Linedata.',
-}
+export const metadata = pageMeta('/about', 'About — Khushi Lakhlani', 'From computer science at Coventry to Intel, EY, Northeastern and product analysis at Linedata.')
 
 /** Paragraphs with drafts left out of production and marked elsewhere. */
 function Paragraphs({ items, className = styles.text }) {
@@ -41,7 +38,7 @@ export default function AboutPage() {
         </header>
 
         <Section id="roadmap" title="My roadmap">
-          <ol className={`${styles.offset} ${own.roadmap}`}>
+          <ol className={own.roadmap}>
             {roadmap.map((group) => (
               <li key={group.label} className={`${own.group} ${group.next ? own.next : ''}`}>
                 <h3 className={own.label}>{group.label}</h3>
@@ -75,7 +72,7 @@ export default function AboutPage() {
         </Section>
 
         <Section id="how-i-work" title="How I work">
-          <p className={`${styles.lede} ${styles.offset} ${own.intro}`}>
+          <p className={own.intro}>
             <span className={own.flow}>{howIWork.heading}.</span> {howIWork.intro}
           </p>
           <ul className={styles.list}>
@@ -86,7 +83,7 @@ export default function AboutPage() {
               </li>
             ))}
           </ul>
-          <p className={`${styles.offset} ${own.tools}`}>
+          <p className={own.tools}>
             <span className={own.pillar}>Tools:</span> {howIWork.tools.join(', ')}
           </p>
         </Section>
@@ -134,7 +131,7 @@ export default function AboutPage() {
             {testimonials.map((t) => (
               <li key={t.name} className={styles.entry}>
                 <p className={styles.meta}>{t.relationship ?? t.company}</p>
-                <div className={styles.body}><Testimonial t={t} /></div>
+                <div className={styles.body}><Testimonial t={{ ...t, linkedin: isDraft(t.linkedin) ? undefined : t.linkedin }} /></div>
               </li>
             ))}
           </ul>

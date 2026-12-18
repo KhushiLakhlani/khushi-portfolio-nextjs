@@ -2,13 +2,10 @@ import Navbar from '@/components/Navbar'
 import Closing from '@/components/Closing'
 import CompanyLogo from '@/components/CompanyLogo'
 import Reveal from '@/components/Reveal'
-import { experience, published, isDraft } from '@/content/site'
+import { experience, published, isDraft, pageMeta } from '@/content/site'
 import styles from '@/components/Page.module.css'
 
-export const metadata = {
-  title: 'Work experience — Khushi Lakhlani',
-  description: 'Product analyst roles at Linedata, Northeastern University, EY and Intel.',
-}
+export const metadata = pageMeta('/work', 'Work experience — Khushi Lakhlani', 'Product analyst roles at Linedata, Northeastern University, EY and Intel.')
 
 export default function WorkPage() {
   return (

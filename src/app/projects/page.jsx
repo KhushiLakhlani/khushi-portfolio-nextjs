@@ -4,13 +4,10 @@ import LinkList from '@/components/LinkList'
 import Tags from '@/components/Tags'
 import ProjectFigure from '@/components/ProjectFigure'
 import Reveal from '@/components/Reveal'
-import { projectList } from '@/content/site'
+import { projectList, pageMeta } from '@/content/site'
 import styles from '@/components/Page.module.css'
 
-export const metadata = {
-  title: 'Projects — Khushi Lakhlani',
-  description: 'AuditLens, ClauseIQ, HeatSink and PitWall AI.',
-}
+export const metadata = pageMeta('/projects', 'Projects — Khushi Lakhlani', 'AuditLens, ClauseIQ, HeatSink and PitWall AI.')
 
 export default function ProjectsPage() {
   return (

@@ -36,10 +36,24 @@ export const links = {
 }
 
 export const meta = {
-  siteUrl: 'https://khushi-portfolio-nextjs.vercel.app',
+  siteUrl: 'https://khushilakhlani.vercel.app',
   title: 'Khushi Lakhlani — Product',
   description: 'Product analyst. I use data to uncover product problems worth solving. Open to associate PM / APM, product analyst, AI product manager, technical PM, and forward deployed PM roles.',
 }
+
+/** Page metadata with its own canonical and OpenGraph URL (relative to siteUrl). */
+export function pageMeta(path, title, description) {
+  return {
+    title,
+    description,
+    alternates: { canonical: path },
+    openGraph: { title, description, url: path, siteName: 'Khushi Lakhlani', type: 'website' },
+    twitter: { card: 'summary', title, description },
+  }
+}
+
+/** Public pages, for the sitemap. */
+export const pages = ['/', '/work', '/projects', '/about']
 
 export const hero = {
   headline: 'Hi, I’m Khushi',
