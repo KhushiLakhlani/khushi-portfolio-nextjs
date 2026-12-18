@@ -1,5 +1,4 @@
-/* First screen: exactly one viewport, a hairline marks the fold. Opaque so
-   the page's star canvas does not show behind it. */
+/* First screen: exactly one viewport, a hairline marks the fold. */
 .hero {
   position: relative;
   height: 100svh;

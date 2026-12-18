@@ -7,13 +7,13 @@
 /**
  * @typedef {{ label: string, href: string }} Link
  * @typedef {{ company: string, role: string, period: string, location: string,
- *   accent: string, summary?: string, highlights?: number[], readMore?: string,
+ *   summary?: string, highlights?: number[], readMore?: string,
  *   description: string[] }} Job
  * @typedef {{ role: string, org: string, period: string }} LeadershipRole
- * @typedef {{ title: string, description: string, accent: string, points: string[],
+ * @typedef {{ title: string, description: string, points: string[],
  *   tech: string[], github: string, demo?: string }} Project
  * @typedef {{ name: string, degree: string, period: string, location: string,
- *   gpa?: string, accent: string, logo: string, logoFallback: string }} School
+ *   gpa?: string, logo: string }} School
  * @typedef {{ name: string, title: string, company?: string, relationship?: string,
  *   initials: string, pullQuote?: string, text: string, linkedin: string,
  *   hidden?: boolean }} Testimonial
@@ -57,31 +57,19 @@ export const hero = {
 
 export const about = {
   heading: 'The why behind the work',
-  // Paragraphs support **bold** (primary text) and __gradient__ emphasis.
-  paragraphs: [
-    'I’ve always been curious about the **why behind the technology** — not just how it works, but how it helps organizations make strategic decisions that drive real impact.',
-    'At __Intel__, I supported the deployment of 1,200+ VDI cloud instances ($3.2M value) and led an automation initiative that generated **$2M in incremental impact** while reducing manual workload by 70% across 4 teams.',
-    `At __${EY}__, I built Python pipelines that saved 10+ hours of weekly manual analysis, reduced data quality issues by 35%, and improved forecast accuracy by **28%**.`,
-    'Beyond technical work, I served as Vice President of the Women in Engineering Society — building partnerships between academia and industry to make technology careers more accessible.',
-  ],
-  journey: [
-    { flag: '🇬🇧', title: 'United Kingdom', detail: 'BSc Computer Science (First Class Honours) · Intel Corporation · VP, Women in Engineering Society' },
-    { flag: '🇮🇳', title: 'India', detail: `Data Analyst Intern at ${EY} · 44K+ records · 28% forecast accuracy improvement` },
-    { flag: '🇺🇸', title: 'United States', detail: 'MS Information Systems at Northeastern · Product Analyst Co-op at Linedata · Instructional Assistant' },
-  ],
   closing: 'I’m looking for product roles where I can start with the data, get close to the user, and turn what I find into a clear decision about what to build next, in whatever industry the problem lives.',
   roleTags: ['Associate / APM', 'Product Analyst', 'Technical PM', 'Product Ops'],
 }
 
 /** @type {School[]} */
 export const education = [
-  { name: 'Northeastern University', degree: 'MS · Information Systems', period: 'Sep 2025 – December 2027', location: 'Boston, MA', gpa: '3.8', accent: '#ec4899', logo: '/neu-logo.png', logoFallback: 'NEU' },
-  { name: 'Coventry University', degree: 'BSc · Computer Science (First Class Honours)', period: 'Jan 2021 – Jul 2024', location: 'Coventry, UK', accent: '#3b82f6', logo: '/coventry-logo.png', logoFallback: 'CU' },
+  { name: 'Northeastern University', degree: 'MS · Information Systems', period: 'Sep 2025 – December 2027', location: 'Boston, MA', gpa: '3.8', logo: '/neu-logo.png' },
+  { name: 'Coventry University', degree: 'BSc · Computer Science (First Class Honours)', period: 'Jan 2021 – Jul 2024', location: 'Coventry, UK', logo: '/coventry-logo.png' },
 ]
 
 /** @type {Job[]} */
 export const experience = [
-  { company: 'Linedata', role: 'Product Analyst Co-op', period: 'Sep 2026 — Dec 2026', location: 'Boston, MA', accent: '#10b981',
+  { company: 'Linedata', role: 'Product Analyst Co-op', period: 'Sep 2026 — Dec 2026', location: 'Boston, MA',
     summary: 'Evaluation, issue analysis and reporting for an AI portfolio assistant.',
     highlights: [0, 1, 2],
     readMore: showLinedataCaseStudy ? '/work/linedata' : undefined,
@@ -91,11 +79,11 @@ export const experience = [
       'Built an evidence workbook linking tests, issues, and stakeholder feedback to the roadmap, which the team adopted as its working priority list.',
       'Turned a single-owner Python reporting pipeline into a team-run process: automated its AI steps, halved weekly refresh time, and trained teammates to run it.',
     ] },
-  { company: 'Northeastern University', role: 'Instructional Assistant', period: 'Jan 2026 — March 2026', location: 'Boston, MA', accent: '#a855f7',
+  { company: 'Northeastern University', role: 'Instructional Assistant', period: 'Jan 2026 — March 2026', location: 'Boston, MA',
     summary: 'Supporting course instruction and student learning in Information Systems program',
     highlights: [1],
     description: ['Supporting course instruction and student learning in Information Systems program', '[ADD: one or two things you did or achieved as an Instructional Assistant]'] },
-  { company: EY, role: 'Data Analyst Intern', period: 'Jan 2025 — Apr 2025', location: 'Mumbai, India', accent: '#ec4899',
+  { company: EY, role: 'Data Analyst Intern', period: 'Jan 2025 — Apr 2025', location: 'Mumbai, India',
     summary: 'Data analysis and forecasting on 44K+ manufacturing time-series records.',
     highlights: [0, 1, 3],
     description: [
@@ -104,7 +92,7 @@ export const experience = [
       'Rebuilt data processing as reusable Pandas/NumPy pipelines, improving process efficiency by 18%',
       'Improved forecast accuracy by 28% with statistical forecasting models, giving [ADD: who relied on these forecasts?] a more reliable basis for [ADD: which decision?]',
     ] },
-  { company: 'Intel Corporation', role: 'Technical Sales Specialist Intern', period: 'Jul 2022 — Sep 2023', location: 'Swindon, UK', accent: '#3b82f6',
+  { company: 'Intel Corporation', role: 'Technical Sales Specialist Intern', period: 'Jul 2022 — Sep 2023', location: 'Swindon, UK',
     summary: 'Technical sales for cloud desktop (VDI) deployments, and automation for UK regional teams.',
     highlights: [0, 1, 2],
     description: [
@@ -126,26 +114,26 @@ export const leadership = [
 
 /** @type {Project[]} */
 export const projects = [
-  { title: 'AuditLens', description: 'ML-powered fraud detection that flags accounting anomalies in SEC EDGAR filings for 500 S&P 500 companies, 2006–2026.', accent: '#a855f7',
+  { title: 'AuditLens', description: 'ML-powered fraud detection that flags accounting anomalies in SEC EDGAR filings for 500 S&P 500 companies, 2006–2026.',
     points: ['XGBoost + SMOTE model ranked every confirmed SEC enforcement case in its top 20 most suspicious filings (0.8% fraud rate)', '13 forensic features based on the Beneish M-Score, plus a PyTorch autoencoder and NLP analysis of 10-K filing text', 'Streamlit dashboard to explore fraud risk scores, history, and feature breakdowns per company'],
     tech: ['Python', 'XGBoost', 'Scikit-learn', 'PyTorch', 'NLP', 'Streamlit', 'SEC EDGAR'],
     github: 'https://github.com/KhushiLakhlani/AuditLens',
     demo: 'https://auditlens.streamlit.app' },
-  { title: 'ClauseIQ', description: 'Legal contract NLP analytics platform — classify, explain, and cluster contract clauses using ML.', accent: '#10b981',
+  { title: 'ClauseIQ', description: 'Legal contract NLP analytics platform — classify, explain, and cluster contract clauses using ML.',
     points: ['TF-IDF + Logistic Regression pipeline achieving 90.5% accuracy and 0.86 macro F1 across 7 legal categories', 'LIME explainability layer surfacing word-level drivers behind each classification decision', 'KMeans/NMF topic clustering on the CUAD dataset (510 contracts, 13,823 clauses); deployed on Vercel + Render'],
     tech: ['Python', 'FastAPI', 'React', 'TypeScript', 'scikit-learn', 'LIME', 'NLP'],
     github: 'https://github.com/KhushiLakhlani/ClauseIQ',
     demo: 'https://clause-iq-lemon.vercel.app' },
-  { title: 'HeatSink', description: 'Hackathon product, co-created end to end with one teammate: a screening tool that shows where a seawater-cooled AI data center’s waste heat would do the least harm to the ocean.', accent: '#3b82f6',
+  { title: 'HeatSink', description: 'Hackathon product, co-created end to end with one teammate: a screening tool that shows where a seawater-cooled AI data center’s waste heat would do the least harm to the ocean.',
     points: ['Identified the need: new Massachusetts guidance means towns must evaluate data center proposals, so we shaped the tool for planners, state reviewers, and fishers', 'Turns fishing-fleet temperature data and a screening plume model into a plain-English verdict: habitat newly pushed past lobster and winter flounder limits, and the largest plant size that stays low-impact', 'Compare up to 4 sites and export a one-page report; physics and scoring covered by 18 property-based tests'],
     tech: ['React', 'TypeScript', 'Vite', 'Leaflet', 'fast-check', 'Vitest'],
     github: 'https://github.com/KhushiLakhlani/HeatSink',
     demo: 'https://khushilakhlani.github.io/HeatSink/' },
-  { title: 'PitWall AI', description: 'AI-powered F1 analytics platform with natural language querying across 25 seasons of race data.', accent: '#ec4899',
+  { title: 'PitWall AI', description: 'AI-powered F1 analytics platform with natural language querying across 25 seasons of race data.',
     points: ['Full RAG pipeline using LangChain, ChromaDB, and Llama 3.3 70B (via Groq) over 10,289 embedded chunks from 10,500+ race results', 'Driver stats dashboard, head-to-head comparisons, and all-time leaderboard', 'FastAPI backend with React frontend enabling real-time AI-driven insights'],
     tech: ['React', 'FastAPI', 'LangChain', 'ChromaDB', 'Llama 3.3 (Groq)', 'RAG'],
     github: 'https://github.com/KhushiLakhlani/pitwall-ai' },
-  { title: 'Predictive Maintenance', description: 'Machine learning system for predicting aircraft engine failures using NASA C-MAPSS dataset.', accent: '#3b82f6',
+  { title: 'Predictive Maintenance', description: 'Machine learning system for predicting aircraft engine failures using NASA C-MAPSS dataset.',
     points: ['ML algorithms (Linear Regression, Random Forest, SVR) achieving 83.5% accuracy', 'Degradation pattern analysis across 21 sensor measurements from 100 engines', 'Demonstrated potential 27% reduction in unscheduled maintenance costs'],
     tech: ['Python', 'Scikit-learn', 'Pandas', 'NumPy', 'Machine Learning'],
     github: 'https://github.com/KhushiLakhlani/MachineLearning_PredictiveMaintenance' },

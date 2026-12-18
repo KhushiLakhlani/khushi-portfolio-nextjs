@@ -1,4 +1,4 @@
-/* /about only; the shared layout is Page.module.css. */
+/* /about only (src/app/about/page.jsx); the shared layout is Page.module.css. */
 
 .minorHeading {
   margin: var(--space-7) 0 0;

@@ -5,7 +5,7 @@ import Tags from '@/components/Tags'
 import Reveal from '@/components/Reveal'
 import { aboutPage, howIWork, education, leadership, certifications, published, isDraft } from '@/content/site'
 import styles from '@/components/Page.module.css'
-import own from './about.module.css'
+import own from '@/components/About.module.css'
 
 export const metadata = {
   title: 'About — Khushi Lakhlani',

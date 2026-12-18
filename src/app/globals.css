@@ -1,9 +1,8 @@
-/* Hallmark · job: hire · shape: Split hero (phase 1 of the redesign: hero and nav only; the sections below are unchanged and still on their old inline styles) · genre: editorial · theme: custom (the user's palette)
- * hero: Split, a narrow text column left and the user's illustrated avatar right, large, bleeding off the fold · nav: quiet edge-aligned bar, name left, four links right · footer: unchanged for now · imagery: the user's own avatar
+/* Hallmark · job: hire · shape: Split hero, then chapters, a proof band and a closing; inner pages are hairline lists (/work, /projects, /about, case study) · genre: editorial · theme: custom (the user's palette)
+ * hero: Split, a narrow text column left and the user's illustrated avatar right, large, bleeding off the fold · nav: quiet edge-aligned bar on every page, name left, four links right (Connect opens LinkedIn) · footer: one hairline and a copyright line · imagery: the user's own avatar
  * fonts: Fraunces display, Inter body, both by request (Inter is on fonts.md's unchosen list; Fraunces is saturated; the user picked them) · tokens: here in :root, no tokens.css, by request · single light theme by request, no dark companion
  * axes: light/serif/warm · posture: quiet · contrast: pass (ink 14.1:1, muted 5.6:1, accent 8.8:1 on --bg; on-accent 9.5:1 on --accent) · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H4 E4 S4 R5 V4 · weakest: P, a split hero with a portrait is a common portfolio opener; it is carried by the avatar's scale (it bleeds off the fold) and a narrow, typographic text column with no badge, no eyebrow and no status list */
-/* Hallmark · dismissed 74 · --accent-pink, --accent-purple and --accent-blue are legacy tokens read only by the sections below the hero, which this phase leaves unchanged; they go when those sections are redesigned */
 
 @import "tailwindcss";
 
@@ -23,23 +22,8 @@
     --line: #E0D4C4;
     --on-accent: #FBF8F3;
 
-    /* Older names still read by the sections below the hero (not redesigned
-       yet), mapped onto the palette so there is one source of truth. */
-    --bg-surface: color-mix(in srgb, var(--surface) 72%, transparent);
-    --bg-surface-hover: var(--surface);
-    --glass-border: var(--line);
-    --glass-border-hover: var(--sand);
-    --text-primary: var(--ink);
-    --text-secondary: var(--muted);
-    --text-tertiary: var(--muted);
-    --nav-bg: color-mix(in srgb, var(--bg) 88%, transparent);
-    --accent-pink: #ec4899;
-    --accent-purple: #a855f7;
-    --accent-blue: #3b82f6;
-
     /* Type: Fraunces and Inter are loaded by next/font in layout.jsx. */
     --font-display: var(--font-fraunces), Georgia, serif;
-    --font-heading: var(--font-display);
     --font-body: var(--font-inter), system-ui, sans-serif;
     /* Sizes. display/lede/body/small come from the hero; h2/h3 are the steps
        between them for section and item titles on the other pages. */
@@ -204,24 +188,4 @@
 @keyframes reveal-rise {
   from { opacity: 0; transform: translateY(8px); }
   to { opacity: 1; transform: none; }
-}
-
-@layer utilities {
-  /* ScrollReveal (sections below the hero). Content is visible by default; it
-     only starts hidden once script has run (html.js) and motion is allowed. */
-  @media (prefers-reduced-motion: no-preference) {
-    .js .reveal {
-      opacity: 0;
-      transform: translateY(30px);
-      transition: opacity 0.8s var(--ease-out), transform 0.8s var(--ease-out);
-    }
-    .js .reveal.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-    .js .reveal-delay-1 { transition-delay: 0.1s; }
-    .js .reveal-delay-2 { transition-delay: 0.2s; }
-    .js .reveal-delay-3 { transition-delay: 0.3s; }
-    .js .reveal-delay-4 { transition-delay: 0.4s; }
-  }
 }
