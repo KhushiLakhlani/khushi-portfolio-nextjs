@@ -74,11 +74,13 @@ export const experience = [
     ] },
   { company: 'Northeastern University', role: 'Instructional Assistant', period: 'Jan 2026 — Mar 2026', location: 'Boston, MA',
     logo: { src: '/neu-logo.png', width: 750, height: 750, size: 'seal' },
+    tools: ['Canvas', 'Panopto', 'MS Teams', 'Zoom'],
     summary: 'Supporting teaching and students in the Information Systems program.',
     highlights: [1],
     description: ['Supporting teaching and students in the Information Systems program.', 'Provided campus-wide technical troubleshooting support for faculty and staff, resolving system and classroom technology issues to ensure smooth lecture delivery.'] },
   { company: EY, short: 'EY', role: 'Data Analyst Intern', period: 'Jan 2025 — Apr 2025', location: 'Mumbai, India',
     logo: { src: '/logos/ey.svg', width: 392, height: 402, size: 'mark' },
+    tools: ['Python', 'Pandas', 'NumPy', 'SQL', 'Excel', 'Tableau', 'Power BI'],
     summary: 'Data analysis and automation on 44K+ manufacturing time-series records.',
     highlights: [0, 1, 2],
     description: [
@@ -88,6 +90,7 @@ export const experience = [
     ] },
   { company: 'Intel Corporation', role: 'Technical Sales Specialist Intern', period: 'Jul 2022 — Sep 2023', location: 'Swindon, UK',
     logo: { src: '/logos/intel.svg', width: 388, height: 151 },
+    tools: ['Salesforce', 'Python', 'SQL', 'PowerPoint', 'Excel', 'Tableau', 'Power BI'],
     summary: 'Partner and customer data analysis for go-to-market strategy across EMEA.',
     highlights: [0, 1, 2, 3],
     description: [
