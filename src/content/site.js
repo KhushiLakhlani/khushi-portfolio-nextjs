@@ -221,23 +221,10 @@ export const nav = [
 
 const project = (title) => projects.find((p) => p.title === title)
 
-// Featured chapters. Problem / What I did / Result are built only from facts above
-// (for Linedata, only the approved Experience bullets). illustration names the
-// Hairline figure planned for the empty slot.
+// Featured projects. Problem / What I did / Result are built only from facts
+// above. illustration names the Hairline figure planned for the empty slot.
 export const chapters = [
-  { number: '01', name: 'Linedata', title: 'AI evaluation', illustration: 'loupe',
-    rows: [
-      { label: 'Problem', text: 'An AI portfolio assistant had to be accurate, grounded and permission-safe before clients used it.' },
-      { label: 'What I did', text: 'Built the evaluation framework: accuracy, grounding, hallucinations, entitlements and write safety, across 47+ real use cases.' },
-      { label: 'Result', text: 'Recurring failure patterns drove a blocking knowledge-base fix and new high-priority engineering work.' },
-    ],
-    stats: [
-      { figure: '47+', label: 'use cases tested' },
-      { figure: '26', label: 'issues traced to root cause' },
-      { figure: '~50%', label: 'less retest time' },
-    ],
-    links: showLinedataCaseStudy ? [{ label: 'Read the case study', href: '/work/linedata' }] : [] },
-  { number: '02', name: 'AuditLens', title: 'ML-powered fraud detection', illustration: 'sieve',
+  { number: '01', name: 'AuditLens', title: 'ML-powered fraud detection', illustration: 'sieve',
     rows: [
       { label: 'Problem', text: 'In 20 years of SEC filings from 500 S&P 500 companies, fraud is rare: 0.8% of filings.' },
       { label: 'What I did', text: '13 forensic features from the Beneish M-Score, an XGBoost + SMOTE model, and a dashboard ranking each company’s risk.' },
@@ -247,7 +234,7 @@ export const chapters = [
       { label: 'Try the live demo', href: project('AuditLens').demo, external: true },
       { label: 'Code', href: project('AuditLens').github, external: true },
     ] },
-  { number: '03', name: 'ClauseIQ', title: 'Legal contract NLP analytics', illustration: 'drawer',
+  { number: '02', name: 'ClauseIQ', title: 'Legal contract NLP analytics', illustration: 'drawer',
     rows: [
       { label: 'Problem', text: '13,823 clauses in 510 contracts need sorting into legal categories.' },
       { label: 'What I did', text: 'A classifier for 7 categories, with LIME showing the words behind each decision, plus topic clustering.' },
@@ -257,9 +244,34 @@ export const chapters = [
       { label: 'Try the live demo', href: project('ClauseIQ').demo, external: true },
       { label: 'Code', href: project('ClauseIQ').github, external: true },
     ] },
+  { number: '03', name: 'HeatSink', title: 'Ocean heat screening for data centers', illustration: 'thermometer',
+    rows: [
+      { label: 'Problem', text: 'New Massachusetts guidance means towns must evaluate data center proposals, including where a seawater-cooled AI data center’s waste heat would harm the ocean.' },
+      { label: 'What I did', text: 'Co-created a hackathon screening tool with one teammate for planners, state reviewers and fishers, built on fishing-fleet temperature data and a plume model.' },
+      { label: 'Result', text: 'A plain-English verdict per site: habitat newly pushed past lobster and winter flounder limits, and the largest plant size that stays low-impact.' },
+    ],
+    links: [
+      { label: 'Try the live demo', href: project('HeatSink').demo, external: true },
+      { label: 'Code', href: project('HeatSink').github, external: true },
+    ] },
 ]
 
 export const moreWork = { label: 'Explore all projects', href: '/projects' }
+
+// Homepage experience: one line per role (the summaries on /work), Linedata's
+// numbers beside it, then a link to the full list.
+export const homeExperience = {
+  heading: 'Experience',
+  roles: ['Linedata', EY, 'Intel Corporation'].map((company) => experience.find((j) => j.company === company)),
+  stats: {
+    Linedata: [
+      { figure: '47+', label: 'use cases tested' },
+      { figure: '26', label: 'issues traced to root cause' },
+      { figure: '~50%', label: 'less retest time' },
+    ],
+  },
+  link: { label: 'All work experience', href: '/work' },
+}
 
 // Proof: Michael's recommendation on deep burgundy, then the companies line.
 export const proof = {

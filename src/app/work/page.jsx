@@ -38,7 +38,7 @@ export default function WorkPage() {
                       ))}
                     </ul>
                   )}
-                  {job.readMore && <LinkList links={[{ label: 'Read the case study', href: job.readMore }]} />}
+                  {job.readMore && <LinkList links={[{ label: 'Read the full story', href: job.readMore }]} />}
                 </div>
               </Reveal>
             )

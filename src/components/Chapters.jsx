@@ -22,7 +22,7 @@ function Chapter({ chapter, index }) {
     <Reveal
       as="article"
       id={`chapter-${chapter.number}`}
-      className={[styles.chapter, index % 2 === 1 && styles.flip, chapter.stats && styles.withStats].filter(Boolean).join(' ')}
+      className={index % 2 === 1 ? `${styles.chapter} ${styles.flip}` : styles.chapter}
       aria-labelledby={headingId}
     >
       <div className={styles.text}>
@@ -53,23 +53,13 @@ function Chapter({ chapter, index }) {
         {!isProduction && <span className={styles.slotLabel}>[ADD illustration: {chapter.illustration}]</span>}
       </div>
 
-      {chapter.stats && (
-        <ul className={styles.stats} aria-label={`${chapter.name} in numbers`}>
-          {chapter.stats.map((stat) => (
-            <li key={stat.label} className={styles.stat} data-reveal>
-              <span className={styles.figure}>{stat.figure}</span>
-              <span className={styles.statLabel}>{stat.label}</span>
-            </li>
-          ))}
-        </ul>
-      )}
     </Reveal>
   )
 }
 
 export default function Chapters() {
   return (
-    <section id="work" className={`page-width ${styles.section}`} aria-label="Featured work">
+    <section id="work" className={`page-width ${styles.section}`} aria-label="Featured projects">
       {chapters.map((chapter, i) => <Chapter key={chapter.number} chapter={chapter} index={i} />)}
       <p className={styles.more}>
         <a href={moreWork.href} className="text-link">{moreWork.label}</a>

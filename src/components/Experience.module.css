@@ -1,0 +1,108 @@
+/* Homepage experience: dates in a narrow column, the role beside them,
+   hairlines between roles. */
+.section {
+  padding-block: var(--space-8) var(--space-10);
+}
+
+.heading {
+  margin: 0 0 var(--space-7);
+  font-family: var(--font-display);
+  font-size: var(--text-h2);
+  font-weight: var(--weight-medium);
+  line-height: var(--leading-heading);
+  letter-spacing: var(--tracking-heading);
+  color: var(--ink);
+}
+
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.role {
+  display: grid;
+  grid-template-columns: 12rem minmax(0, 1fr);
+  column-gap: var(--gap-columns);
+  padding-block: var(--space-6);
+  border-top: var(--hairline);
+}
+.role:last-child { border-bottom: var(--hairline); }
+
+.period {
+  margin: 0;
+  font-size: var(--text-small);
+  line-height: var(--leading-loose);
+  color: var(--muted);
+}
+
+.body { min-width: 0; }
+
+.title {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-1) var(--space-4);
+  font-family: var(--font-display);
+  font-size: var(--text-h3);
+  font-weight: var(--weight-medium);
+  line-height: var(--leading-heading);
+  letter-spacing: var(--tracking-heading);
+  color: var(--ink);
+}
+.company {
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  font-weight: var(--weight-regular);
+  letter-spacing: 0;
+  color: var(--muted);
+}
+
+.line {
+  margin: var(--space-3) 0 0;
+  max-width: var(--measure);
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+  color: var(--ink);
+}
+
+.stats {
+  margin: var(--space-6) 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-5);
+  max-width: 40rem;
+}
+.stat { display: flex; flex-direction: column; gap: var(--space-1); }
+.figure {
+  font-family: var(--font-display);
+  font-size: var(--text-h2);
+  font-weight: var(--weight-medium);
+  line-height: var(--leading-heading);
+  letter-spacing: var(--tracking-heading);
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+.statLabel {
+  font-size: var(--text-small);
+  line-height: var(--leading-loose);
+  color: var(--muted);
+}
+
+.more {
+  margin: var(--space-7) 0 0;
+}
+
+@media (max-width: 56rem) {
+  .role {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: var(--space-2);
+  }
+}
+
+@media (max-width: 30rem) {
+  .stats { grid-template-columns: minmax(0, 1fr); gap: var(--space-4); }
+}

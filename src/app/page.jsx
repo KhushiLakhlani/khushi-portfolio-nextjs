@@ -1,11 +1,12 @@
 import Navbar from '@/components/Navbar'
 import Hero from '@/components/Hero'
 import Chapters from '@/components/Chapters'
+import Experience from '@/components/Experience'
 import Proof from '@/components/Proof'
 import Closing from '@/components/Closing'
 
-// Hero, three featured chapters, proof, closing. Experience, How I work, About,
-// Education, Leadership, Certifications and the other testimonials move to /about.
+// Hero, three featured projects (then "Explore all projects"), experience,
+// proof, connect, footer. The rest of the story lives on /work and /about.
 export default function Home() {
   return (
     <>
@@ -13,6 +14,7 @@ export default function Home() {
       <main>
         <Hero />
         <Chapters />
+        <Experience />
         <Proof />
         <Closing />
       </main>

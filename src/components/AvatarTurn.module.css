@@ -11,6 +11,16 @@
   mask-composite: intersect;
 }
 
+/* Touch screens: she answers taps and horizontal drags; vertical swipes still
+   scroll the page. (The hero's avatar column ignores the pointer otherwise.) */
+.touch {
+  pointer-events: auto;
+  touch-action: pan-y;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
 .still {
   display: block;
   width: 100%;
