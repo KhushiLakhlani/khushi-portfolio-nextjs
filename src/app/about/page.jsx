@@ -1,7 +1,7 @@
-import Image from 'next/image'
 import Navbar from '@/components/Navbar'
 import Closing from '@/components/Closing'
 import Tags from '@/components/Tags'
+import CompanyLogo from '@/components/CompanyLogo'
 import Reveal from '@/components/Reveal'
 import Testimonial from '@/components/Testimonial'
 import { aboutPage, howIWork, education, leadership, certifications, published, isDraft } from '@/content/site'
@@ -71,8 +71,6 @@ export default function AboutPage() {
             <Paragraphs items={interests.paragraphs} />
             <h3 className={own.minorHeading}>Roles I’m open to</h3>
             <Tags items={interests.roles} label="Roles" />
-            <h3 className={own.minorHeading}>Outside work</h3>
-            <Paragraphs items={interests.outside} />
           </div>
         </Section>
 
@@ -99,7 +97,7 @@ export default function AboutPage() {
               <li key={school.name} className={styles.entry}>
                 <div>
                   <p className={styles.meta}>{school.period}<br />{school.location}</p>
-                  <Image src={school.logo} alt="" width={48} height={48} className={own.logo} />
+                  <CompanyLogo logo={school.logo} name={school.name} under />
                 </div>
                 <div className={styles.body}>
                   <h3 className={styles.entryTitle}>{school.name}</h3>

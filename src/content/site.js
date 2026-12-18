@@ -8,13 +8,13 @@
  * @typedef {{ label: string, href: string }} Link
  * @typedef {{ company: string, role: string, period: string, location: string,
  *   summary?: string, highlights?: number[], tools?: string[],
- *   logo?: { src: string, width: number, height: number, size?: 'seal' },
+ *   logo?: { src: string, width: number, height: number, size?: 'seal' | 'mark' },
  *   description: string[] }} Job
  * @typedef {{ role: string, org: string, period: string }} LeadershipRole
  * @typedef {{ title: string, description: string, points: string[],
  *   tech: string[], github: string, demo?: string }} Project
  * @typedef {{ name: string, degree: string, period: string, location: string,
- *   gpa?: string, logo: string }} School
+ *   gpa?: string, logo: { src: string, width: number, height: number, size?: 'seal' | 'mark' } }} School
  * @typedef {{ name: string, title: string, company?: string, relationship?: string,
  *   initials: string, pullQuote?: string, text: string, linkedin: string,
  *   hidden?: boolean }} Testimonial
@@ -55,8 +55,8 @@ export const about = {
 
 /** @type {School[]} */
 export const education = [
-  { name: 'Northeastern University', degree: 'MS · Information Systems', period: 'Sep 2025 – December 2027', location: 'Boston, MA', gpa: '3.8', logo: '/neu-logo.png' },
-  { name: 'Coventry University', degree: 'BSc · Computer Science (First Class Honours)', period: 'Jan 2021 – Jul 2024', location: 'Coventry, UK', logo: '/coventry-logo.png' },
+  { name: 'Northeastern University', degree: 'MS · Information Systems', period: 'Sep 2025 – Dec 2027', location: 'Boston, MA', gpa: '3.8', logo: { src: '/neu-logo.png', width: 750, height: 750, size: 'seal' } },
+  { name: 'Coventry University', degree: 'BSc · Computer Science (First Class Honours)', period: 'Jan 2021 – Jul 2024', location: 'Coventry, UK', logo: { src: '/logos/coventry.svg', width: 200, height: 56 } },
 ]
 
 /** @type {Job[]} */
@@ -65,20 +65,20 @@ export const experience = [
     logo: { src: '/logos/linedata.svg', width: 647, height: 165 },
     summary: 'Evaluation, issue analysis and reporting for an AI portfolio assistant.',
     highlights: [0, 1, 2],
-    tools: ['Productboard', 'Jira', 'Python', 'Claude Code', 'LLM evaluation', 'Power BI', 'Excel', 'PowerPoint'],
+    tools: ['Productboard', 'Jira', 'Python', 'Claude Code', 'LLM evaluation', 'Excel', 'PowerPoint'],
     description: [
       'Built the evaluation framework for an AI portfolio assistant, covering accuracy, grounding, hallucinations, entitlements, and write safety across 47+ real use cases, and cut retest time per build roughly in half.',
       'Traced 26 issues to recurring failure patterns such as invented capabilities and mixed-up versions, which drove a blocking knowledge-base fix and new high-priority engineering work.',
       'Built an evidence workbook linking tests, issues, and stakeholder feedback to the roadmap, which the team adopted as its working priority list.',
       'Turned a single-owner Python reporting pipeline into a team-run process: automated its AI steps, halved weekly refresh time, and trained teammates to run it.',
     ] },
-  { company: 'Northeastern University', role: 'Instructional Assistant', period: 'Jan 2026 — March 2026', location: 'Boston, MA',
+  { company: 'Northeastern University', role: 'Instructional Assistant', period: 'Jan 2026 — Mar 2026', location: 'Boston, MA',
     logo: { src: '/neu-logo.png', width: 750, height: 750, size: 'seal' },
     summary: 'Supporting teaching and students in the Information Systems program.',
     highlights: [1],
     description: ['Supporting teaching and students in the Information Systems program.', 'Provided campus-wide technical troubleshooting support for faculty and staff, resolving system and classroom technology issues to ensure smooth lecture delivery.'] },
   { company: EY, short: 'EY', role: 'Data Analyst Intern', period: 'Jan 2025 — Apr 2025', location: 'Mumbai, India',
-    logo: { src: '/logos/ey.svg', width: 392, height: 402 },
+    logo: { src: '/logos/ey.svg', width: 392, height: 402, size: 'mark' },
     summary: 'Data analysis and automation on 44K+ manufacturing time-series records.',
     highlights: [0, 1, 2],
     description: [
@@ -278,10 +278,6 @@ export const aboutPage = {
       'I’m drawn to technology and finance, where products have to earn people’s trust. I want to be part of something meaningful, from discovering what customers truly need to building the right product for them. Lately, I’ve been learning how the best teams decide what’s worth building before they build it.',
     ],
     roles: about.roleTags,
-    outside: [
-      'At Intel I took part in Intel One Volunteering, raising funds for cancer awareness and leading STEM sessions.',
-      'Outside work, I volunteer with community initiatives that make a positive difference. I’m also a big dog lover, and I’m hoping to volunteer at a local dog shelter.',
-    ],
   },
   testimonials, // Michael, David, Georgios, Patricia (Karolina hidden)
 }

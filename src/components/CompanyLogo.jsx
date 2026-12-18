@@ -1,8 +1,9 @@
 import Image from 'next/image'
 import styles from './CompanyLogo.module.css'
 
-/** A company's logo in its own colours, at one height, never cropped or stretched. */
-export default function CompanyLogo({ logo, name }) {
+/** A logo in its own colours, sized by its shape, never cropped or stretched.
+ *  under: it sits below the dates (Education) rather than above them. */
+export default function CompanyLogo({ logo, name, under = false }) {
   if (!logo) return null
   return (
     <Image
@@ -11,7 +12,7 @@ export default function CompanyLogo({ logo, name }) {
       width={logo.width}
       height={logo.height}
       unoptimized // SVG, served as it is
-      className={logo.size === 'seal' ? `${styles.logo} ${styles.seal}` : styles.logo}
+      className={[styles.logo, logo.size && styles[logo.size], under && styles.under].filter(Boolean).join(' ')}
     />
   )
 }

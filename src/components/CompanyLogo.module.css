@@ -1,12 +1,25 @@
-/* Logos sit at one height beside the role; width follows each logo's own shape. */
+/* Logos in Experience and Education share these sizes; width follows each
+   logo's own shape. Wordmarks by height; square marks and seals taller, since
+   they read smaller than a wordmark at the same height. */
 .logo {
   display: block;
-  height: 28px;
+  height: 40px;
   width: auto;
-  max-width: 7.5rem;
+  max-width: 10rem;
   object-fit: contain;
+  object-position: left center;
   margin-bottom: var(--space-3);
 }
+.mark { height: 56px; }
+.seal { height: 88px; }
 
-/* A round, detailed seal reads smaller than a wordmark at the same height. */
-.seal { height: 48px; }
+/* Below the dates instead of above them. */
+.under {
+  margin: var(--space-2) 0 0;
+}
+
+@media (max-width: 56rem) {
+  .logo { height: 32px; }
+  .mark { height: 44px; }
+  .seal { height: 72px; }
+}
