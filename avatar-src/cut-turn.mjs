@@ -128,7 +128,6 @@ config.still = '/avatar/turn/still.webp'
 config.frameWidth = box.width
 config.frameHeight = box.height
 config.leftFrames ??= null
-config.rightFrames ??= null
 config[`${side}Frames`] = {
   sheet: `/avatar/turn/${side}.webp`,
   count: picks.length,
