@@ -34,3 +34,16 @@
   visibility: hidden;
   background-repeat: no-repeat;
 }
+
+/* Phones and tablets: the one-time wave, laid exactly over the still. Hidden until
+   it is actually playing, and hidden again when it ends (its first and last frames
+   match the still, so nothing jumps). */
+.wave {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  visibility: hidden;
+  pointer-events: none;
+}
