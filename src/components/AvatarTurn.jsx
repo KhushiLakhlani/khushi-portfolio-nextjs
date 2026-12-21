@@ -9,20 +9,14 @@ import styles from './AvatarTurn.module.css'
 // Higher is snappier, lower glides longer.
 export const EASE = 0.12
 
-// A welcome glance WELCOME ms after the page starts loading, or as soon as every
-// frame is decoded if that is later. On touch screens (no cursor) an idle glance
-// then follows every IDLE_MIN–IDLE_MAX ms. Each glance holds for IDLE_HOLD ms; a
-// tap holds the look for TAP_HOLD ms.
+// Every visitor gets one welcome glance WELCOME ms after the page starts loading,
+// or as soon as every frame is decoded if that is later. It holds for IDLE_HOLD ms.
+// On a laptop the cursor takes over afterwards; on touch screens she then rests,
+// and a tap holds the look for TAP_HOLD ms.
 const WELCOME = 1500
-const IDLE_MIN = 8000
-const IDLE_MAX = 12000
 const IDLE_HOLD = 1200
 const TAP_HOLD = 900
 const DRAG_START = 8 // px of horizontal travel before a touch counts as a drag
-
-// Phones and tablets (no cursor) get a one-time wave instead of the head turn: a short
-// muted clip that starts and ends on the still. Tapping her waves again.
-const WAVE_SRC = '/avatar/turn/wave.mp4'
 
 // The left turn, written by avatar-src/cut-turn.mjs. She only ever turns left;
 // anything to her right keeps the centre frame.
@@ -43,10 +37,8 @@ function spriteStyle(frame) {
 export default function AvatarTurn({ alt, sizes }) {
   const boxRef = useRef(null)
   const spriteRef = useRef(null)
-  const videoRef = useRef(null)
   const [ready, setReady] = useState(false)
   const [touch, setTouch] = useState(false)
-  const [wave, setWave] = useState(false)
 
   // Fetch the sheet right after first paint, at high priority, so the headline
   // and the still are never held up; ready only once every frame is decoded, so
@@ -55,10 +47,6 @@ export default function AvatarTurn({ alt, sizes }) {
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
     const net = navigator.connection
     if (net && (net.saveData || /(^|-)2g$/.test(net.effectiveType ?? ''))) return
-    if (matchMedia('(hover: none), (pointer: coarse)').matches) {
-      setWave(true) // phones and tablets: the wave, no sprite sheet to download
-      return
-    }
 
     let cancelled = false
     const sheet = new window.Image() // held so the decoded frames stay in memory
@@ -81,33 +69,6 @@ export default function AvatarTurn({ alt, sizes }) {
       cancelAnimationFrame(raf)
     }
   }, [])
-
-  // Phones and tablets: wave once WELCOME ms after the page starts loading, then rest
-  // on the still. A tap waves again. If the browser blocks playback (e.g. Low Power
-  // Mode), the still simply stays.
-  useEffect(() => {
-    if (!wave) return
-    const box = boxRef.current
-    const video = videoRef.current
-    const show = () => { video.style.visibility = 'visible' }
-    const hide = () => { video.style.visibility = 'hidden' }
-    const play = () => {
-      if (!video.paused && !video.ended) return
-      try { video.currentTime = 0 } catch {}
-      const p = video.play()
-      if (p) p.catch(hide)
-    }
-    video.addEventListener('playing', show)
-    video.addEventListener('ended', hide)
-    box.addEventListener('click', play)
-    const timer = setTimeout(play, Math.max(0, WELCOME - performance.now()))
-    return () => {
-      clearTimeout(timer)
-      video.removeEventListener('playing', show)
-      video.removeEventListener('ended', hide)
-      box.removeEventListener('click', play)
-    }
-  }, [wave])
 
   useEffect(() => {
     if (!ready) return
@@ -154,53 +115,67 @@ export default function AvatarTurn({ alt, sizes }) {
     const welcomeDelay = Math.max(0, WELCOME - performance.now())
 
     if (!touch) {
-      // A welcome glance only while the mouse hasn't moved; the first move hands
-      // over to cursor tracking.
+      // The welcome glance always plays once; mouse movement doesn't cancel it.
+      // Cursor tracking starts when she is back from the greeting.
       let welcomeTimer = 0
       let backTimer = 0
-      let moved = false
+      let tracking = false
+      let lastX = null
+      const follow = (x) => {
+        const r = box.getBoundingClientRect()
+        const cx = r.left + r.width / 2
+        aim(clamp((cx - x) / Math.max(cx, 1)))
+      }
+      const startTracking = () => {
+        tracking = true
+        if (lastX !== null) follow(lastX) // pick up wherever the cursor is now
+      }
       welcomeTimer = setTimeout(() => {
-        if (moved || document.hidden) return
+        if (document.hidden) { startTracking(); return }
         glance()
-        backTimer = setTimeout(() => { if (!moved) home() }, IDLE_HOLD)
+        backTimer = setTimeout(() => { home(); startTracking() }, IDLE_HOLD)
       }, welcomeDelay)
       // Left of the avatar's centre: fully turned at the window's left edge.
       // Right of it: the centre frame.
       const onMove = (e) => {
-        if (!moved) { moved = true; clearTimeout(welcomeTimer); clearTimeout(backTimer) }
-        const r = box.getBoundingClientRect()
-        const cx = r.left + r.width / 2
-        aim(clamp((cx - e.clientX) / Math.max(cx, 1)))
+        lastX = e.clientX
+        if (tracking) follow(e.clientX)
       }
-      const onOut = (e) => { if (!e.relatedTarget) home() } // the cursor left the window
+      const onOut = (e) => { if (tracking && !e.relatedTarget) home() } // the cursor left the window
       window.addEventListener('mousemove', onMove, { passive: true })
       document.addEventListener('mouseout', onOut)
-      window.addEventListener('blur', home)
+      const onBlur = () => { if (tracking) home() }
+      window.addEventListener('blur', onBlur)
       return () => {
         clearTimeout(welcomeTimer)
         clearTimeout(backTimer)
         window.removeEventListener('mousemove', onMove)
         document.removeEventListener('mouseout', onOut)
-        window.removeEventListener('blur', home)
+        window.removeEventListener('blur', onBlur)
         cancelAnimationFrame(raf)
       }
     }
 
-    // Touch: an idle glance now and then; a tap on her left turns her that way, a
-    // drag to the left scrubs the turn; letting go eases back to centre.
+    // Touch: one welcome glance, then she rests. A tap on her left turns her that
+    // way, a drag to the left scrubs the turn; letting go eases back to centre.
     let idleTimer = 0
     let holdTimer = 0
     let inView = true
     let touching = null // { id, x, dragging }
+    let welcomed = false
 
     const clearTimers = () => { clearTimeout(idleTimer); clearTimeout(holdTimer) }
     const canIdle = () => inView && !document.hidden && !touching
-    const scheduleIdle = (delay = IDLE_MIN + Math.random() * (IDLE_MAX - IDLE_MIN)) => {
+    // The welcome glance happens once; if she is out of view or the tab is hidden at
+    // that moment, it waits until she is back.
+    const scheduleIdle = (delay = 0) => {
+      if (welcomed) return
       clearTimeout(idleTimer)
       idleTimer = setTimeout(() => {
-        if (!canIdle()) return // resumes when she is back in view
+        if (!canIdle()) return
+        welcomed = true
         glance()
-        holdTimer = setTimeout(() => { home(); scheduleIdle() }, IDLE_HOLD)
+        holdTimer = setTimeout(home, IDLE_HOLD)
       }, delay)
     }
     const pause = () => { clearTimers(); home() }
@@ -265,7 +240,7 @@ export default function AvatarTurn({ alt, sizes }) {
   }, [ready, touch])
 
   return (
-    <div ref={boxRef} className={(touch && ready) || wave ? `${styles.stack} ${styles.touch}` : styles.stack}>
+    <div ref={boxRef} className={touch && ready ? `${styles.stack} ${styles.touch}` : styles.stack}>
       <Image
         src={turn.still}
         alt={alt}
@@ -277,19 +252,6 @@ export default function AvatarTurn({ alt, sizes }) {
         className={styles.still}
       />
       <div ref={spriteRef} className={styles.sprite} aria-hidden="true" />
-      {wave && (
-        <video
-          ref={videoRef}
-          className={styles.wave}
-          src={WAVE_SRC}
-          muted
-          playsInline
-          preload="auto"
-          disablePictureInPicture
-          aria-hidden="true"
-          tabIndex={-1}
-        />
-      )}
     </div>
   )
 }
