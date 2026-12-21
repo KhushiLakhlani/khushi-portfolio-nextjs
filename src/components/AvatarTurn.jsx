@@ -20,6 +20,10 @@ const IDLE_HOLD = 1200
 const TAP_HOLD = 900
 const DRAG_START = 8 // px of horizontal travel before a touch counts as a drag
 
+// Phones and tablets (no cursor) get a one-time wave instead of the head turn: a short
+// muted clip that starts and ends on the still. Tapping her waves again.
+const WAVE_SRC = '/avatar/turn/wave.mp4'
+
 // The left turn, written by avatar-src/cut-turn.mjs. She only ever turns left;
 // anything to her right keeps the centre frame.
 const FRAMES = turn.leftFrames
@@ -39,8 +43,10 @@ function spriteStyle(frame) {
 export default function AvatarTurn({ alt, sizes }) {
   const boxRef = useRef(null)
   const spriteRef = useRef(null)
+  const videoRef = useRef(null)
   const [ready, setReady] = useState(false)
   const [touch, setTouch] = useState(false)
+  const [wave, setWave] = useState(false)
 
   // Fetch the sheet right after first paint, at high priority, so the headline
   // and the still are never held up; ready only once every frame is decoded, so
@@ -49,6 +55,10 @@ export default function AvatarTurn({ alt, sizes }) {
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
     const net = navigator.connection
     if (net && (net.saveData || /(^|-)2g$/.test(net.effectiveType ?? ''))) return
+    if (matchMedia('(hover: none), (pointer: coarse)').matches) {
+      setWave(true) // phones and tablets: the wave, no sprite sheet to download
+      return
+    }
 
     let cancelled = false
     const sheet = new window.Image() // held so the decoded frames stay in memory
@@ -71,6 +81,33 @@ export default function AvatarTurn({ alt, sizes }) {
       cancelAnimationFrame(raf)
     }
   }, [])
+
+  // Phones and tablets: wave once WELCOME ms after the page starts loading, then rest
+  // on the still. A tap waves again. If the browser blocks playback (e.g. Low Power
+  // Mode), the still simply stays.
+  useEffect(() => {
+    if (!wave) return
+    const box = boxRef.current
+    const video = videoRef.current
+    const show = () => { video.style.visibility = 'visible' }
+    const hide = () => { video.style.visibility = 'hidden' }
+    const play = () => {
+      if (!video.paused && !video.ended) return
+      try { video.currentTime = 0 } catch {}
+      const p = video.play()
+      if (p) p.catch(hide)
+    }
+    video.addEventListener('playing', show)
+    video.addEventListener('ended', hide)
+    box.addEventListener('click', play)
+    const timer = setTimeout(play, Math.max(0, WELCOME - performance.now()))
+    return () => {
+      clearTimeout(timer)
+      video.removeEventListener('playing', show)
+      video.removeEventListener('ended', hide)
+      box.removeEventListener('click', play)
+    }
+  }, [wave])
 
   useEffect(() => {
     if (!ready) return
@@ -228,7 +265,7 @@ export default function AvatarTurn({ alt, sizes }) {
   }, [ready, touch])
 
   return (
-    <div ref={boxRef} className={touch && ready ? `${styles.stack} ${styles.touch}` : styles.stack}>
+    <div ref={boxRef} className={(touch && ready) || wave ? `${styles.stack} ${styles.touch}` : styles.stack}>
       <Image
         src={turn.still}
         alt={alt}
@@ -240,6 +277,19 @@ export default function AvatarTurn({ alt, sizes }) {
         className={styles.still}
       />
       <div ref={spriteRef} className={styles.sprite} aria-hidden="true" />
+      {wave && (
+        <video
+          ref={videoRef}
+          className={styles.wave}
+          src={WAVE_SRC}
+          muted
+          playsInline
+          preload="auto"
+          disablePictureInPicture
+          aria-hidden="true"
+          tabIndex={-1}
+        />
+      )}
     </div>
   )
 }
