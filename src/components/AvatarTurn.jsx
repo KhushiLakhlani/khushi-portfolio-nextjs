@@ -9,22 +9,24 @@ import styles from './AvatarTurn.module.css'
 // Higher is snappier, lower glides longer.
 export const EASE = 0.12
 
-// Every visitor gets one welcome glance WELCOME ms after the page starts loading,
-// or as soon as every frame is decoded if that is later. It holds for IDLE_HOLD ms.
-// On a laptop the cursor takes over afterwards; on touch screens she then rests,
-// and a tap holds the look for TAP_HOLD ms.
+// Every visitor gets one greeting WELCOME ms after the page starts loading, or as
+// soon as every frame is decoded if that is later. On a laptop it is a glance that
+// holds for IDLE_HOLD ms, then the cursor takes over. On phones and tablets she
+// waves once, then rests on the still; a tap waves again.
 const WELCOME = 1500
 const IDLE_HOLD = 1200
-const TAP_HOLD = 900
-const DRAG_START = 8 // px of horizontal travel before a touch counts as a drag
 
 // The left turn, written by avatar-src/cut-turn.mjs. She only ever turns left;
 // anything to her right keeps the centre frame.
 const FRAMES = turn.leftFrames
+// The wave, written by avatar-src/cut-wave.mjs: the still for lead ms, then each
+// frame for its hold, then the still again.
+const WAVE = turn.waveFrames
 
-// Where frame n sits in the sheet, as background-size and background-position.
-function spriteStyle(frame) {
-  const { count, cols } = FRAMES
+const TOUCH = '(hover: none), (pointer: coarse)'
+
+// Where frame n of a sheet sits, as background-size and background-position.
+function spriteStyle(frame, { count, cols } = FRAMES) {
   const rows = Math.ceil(count / cols)
   const col = frame % cols
   const row = Math.floor(frame / cols)
@@ -42,22 +44,24 @@ export default function AvatarTurn({ alt, sizes }) {
 
   // Fetch the sheet right after first paint, at high priority, so the headline
   // and the still are never held up; ready only once every frame is decoded, so
-  // no glance can stall or jump. Reduced motion keeps the still only.
+  // no greeting can stall or jump. Touch screens fetch only the wave, laptops only
+  // the turn. Reduced motion and save-data keep the still only.
   useEffect(() => {
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
     const net = navigator.connection
     if (net && (net.saveData || /(^|-)2g$/.test(net.effectiveType ?? ''))) return
 
     let cancelled = false
+    const isTouch = matchMedia(TOUCH).matches
     const sheet = new window.Image() // held so the decoded frames stay in memory
     const load = () => {
       sheet.fetchPriority = 'high'
       sheet.decoding = 'async'
-      sheet.src = FRAMES.sheet
+      sheet.src = isTouch ? WAVE.sheet : FRAMES.sheet
       sheet.decode()
         .then(() => {
           if (cancelled) return
-          setTouch(matchMedia('(hover: none), (pointer: coarse)').matches)
+          setTouch(isTouch)
           setReady(true)
         })
         .catch(() => {}) // the still stays
@@ -156,62 +160,61 @@ export default function AvatarTurn({ alt, sizes }) {
       }
     }
 
-    // Touch: one welcome glance, then she rests. A tap on her left turns her that
-    // way, a drag to the left scrubs the turn; letting go eases back to centre.
-    let idleTimer = 0
-    let holdTimer = 0
-    let inView = true
-    let touching = null // { id, x, dragging }
+    // Phones and tablets: one wave, then she rests on the still. A tap waves again
+    // (a tap during a wave is ignored). The welcome wave waits until she is in view
+    // with the tab showing; leaving view or hiding the tab mid-wave stops it on the
+    // still.
+    let waveRaf = 0
+    let waveStart = 0
+    let welcomeTimer = 0
     let welcomed = false
+    let inView = true
+    const ends = [] // when each frame stops showing, in ms from the start of the wave
+    WAVE.holds.reduce((t, h) => { ends.push(t + h); return t + h }, WAVE.lead)
+    let waveShown = -1
 
-    const clearTimers = () => { clearTimeout(idleTimer); clearTimeout(holdTimer) }
-    const canIdle = () => inView && !document.hidden && !touching
-    // The welcome glance happens once; if she is out of view or the tab is hidden at
-    // that moment, it waits until she is back.
-    const scheduleIdle = (delay = 0) => {
+    const showWave = (i) => {
+      if (i === waveShown) return
+      waveShown = i
+      if (i < 0) { sprite.style.visibility = 'hidden'; return }
+      const { size, position } = spriteStyle(i, WAVE)
+      sprite.style.backgroundImage = `url(${WAVE.sheet})`
+      sprite.style.backgroundSize = size
+      sprite.style.backgroundPosition = position
+      sprite.style.visibility = 'visible'
+    }
+    const stopWave = () => {
+      cancelAnimationFrame(waveRaf)
+      waveRaf = 0
+      showWave(-1)
+    }
+    const step = (now) => {
+      const t = now - waveStart
+      if (t >= ends[ends.length - 1]) { stopWave(); return }
+      showWave(t < WAVE.lead ? -1 : ends.findIndex((e) => t < e))
+      waveRaf = requestAnimationFrame(step)
+    }
+    const wave = () => {
+      if (waveRaf) return
+      waveStart = performance.now()
+      waveRaf = requestAnimationFrame(step)
+    }
+
+    const canWave = () => inView && !document.hidden
+    const welcome = (delay = 0) => {
       if (welcomed) return
-      clearTimeout(idleTimer)
-      idleTimer = setTimeout(() => {
-        if (!canIdle()) return
+      clearTimeout(welcomeTimer)
+      welcomeTimer = setTimeout(() => {
+        if (!canWave()) return // tried again when she is back
         welcomed = true
-        glance()
-        holdTimer = setTimeout(home, IDLE_HOLD)
+        wave()
       }, delay)
     }
-    const pause = () => { clearTimers(); home() }
-    const resume = () => { if (canIdle()) scheduleIdle() }
+    const pause = () => { clearTimeout(welcomeTimer); stopWave() }
+    const resume = () => { if (canWave()) welcome() }
 
-    const centre = () => {
-      const r = box.getBoundingClientRect()
-      return { cx: r.left + r.width / 2, half: r.width / 2 }
-    }
-    const onDown = (e) => {
-      if (touching) return
-      clearTimers()
-      touching = { id: e.pointerId, x: e.clientX, dragging: false }
-    }
-    const onMovePointer = (e) => {
-      if (!touching || e.pointerId !== touching.id) return
-      if (!touching.dragging && Math.abs(e.clientX - touching.x) < DRAG_START) return
-      touching.dragging = true
-      const { cx, half } = centre()
-      aim(clamp((cx - e.clientX) / Math.max(half, 1)))
-    }
-    const onUp = (e) => {
-      if (!touching || e.pointerId !== touching.id) return
-      const wasTap = !touching.dragging && e.type === 'pointerup'
-      touching = null
-      if (wasTap) {
-        const { cx } = centre()
-        aim(e.clientX < cx ? 1 : 0)
-        holdTimer = setTimeout(() => { home(); resume() }, TAP_HOLD)
-      } else {
-        home()
-        resume()
-      }
-    }
-
-    let firstReport = true // the welcome glance keeps its own timing
+    const onTap = () => wave()
+    let firstReport = true // the welcome wave keeps its own timing
     const io = new IntersectionObserver(([entry]) => {
       inView = entry.isIntersecting
       if (firstReport) { firstReport = false; if (inView) return }
@@ -221,21 +224,15 @@ export default function AvatarTurn({ alt, sizes }) {
     io.observe(box)
     const onVisibility = () => (document.hidden ? pause() : resume())
 
-    box.addEventListener('pointerdown', onDown)
-    box.addEventListener('pointermove', onMovePointer)
-    box.addEventListener('pointerup', onUp)
-    box.addEventListener('pointercancel', onUp)
+    box.addEventListener('click', onTap)
     document.addEventListener('visibilitychange', onVisibility)
-    scheduleIdle(welcomeDelay)
+    welcome(welcomeDelay)
     return () => {
-      clearTimers()
+      clearTimeout(welcomeTimer)
+      cancelAnimationFrame(waveRaf)
       io.disconnect()
-      box.removeEventListener('pointerdown', onDown)
-      box.removeEventListener('pointermove', onMovePointer)
-      box.removeEventListener('pointerup', onUp)
-      box.removeEventListener('pointercancel', onUp)
+      box.removeEventListener('click', onTap)
       document.removeEventListener('visibilitychange', onVisibility)
-      cancelAnimationFrame(raf)
     }
   }, [ready, touch])
 

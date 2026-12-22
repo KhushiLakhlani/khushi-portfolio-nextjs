@@ -45,3 +45,4 @@ next-env.d.ts
 # clips and frames stay local; the cutting script is tracked
 /avatar-src/*
 !/avatar-src/cut-turn.mjs
+!/avatar-src/cut-wave.mjs

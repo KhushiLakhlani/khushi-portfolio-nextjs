@@ -15,16 +15,19 @@ let asset = AVURLAsset(url: URL(fileURLWithPath: args[1]))
 let outDir = URL(fileURLWithPath: args[2], isDirectory: true)
 try FileManager.default.createDirectory(at: outDir, withIntermediateDirectories: true)
 
-let sema = DispatchSemaphore(value: 0)
+// The loaders run off the main actor and finish on the main run loop, so the wait
+// below keeps that loop turning (blocking it with a semaphore deadlocks on newer
+// Swift toolchains).
+var loaded = false
 var fps: Float = 0
 var duration = CMTime.zero
-Task {
+Task.detached {
   let track = try await asset.loadTracks(withMediaType: .video).first!
   fps = try await track.load(.nominalFrameRate)
   duration = try await asset.load(.duration)
-  sema.signal()
+  loaded = true
 }
-sema.wait()
+while !loaded { RunLoop.main.run(until: Date().addingTimeInterval(0.01)) }
 
 let gen = AVAssetImageGenerator(asset: asset)
 gen.appliesPreferredTrackTransform = true

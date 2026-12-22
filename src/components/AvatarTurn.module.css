@@ -11,11 +11,11 @@
   mask-composite: intersect;
 }
 
-/* Touch screens: she answers taps and horizontal drags; vertical swipes still
-   scroll the page. (The hero's avatar column ignores the pointer otherwise.) */
+/* Touch screens: a tap on her plays the wave again; scrolling and pinch-zoom
+   work as usual. (The hero's avatar column ignores the pointer otherwise.) */
 .touch {
   pointer-events: auto;
-  touch-action: pan-y;
+  touch-action: manipulation;
   -webkit-user-select: none;
   user-select: none;
   -webkit-touch-callout: none;
